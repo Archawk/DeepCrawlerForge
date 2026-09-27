@@ -23,7 +23,7 @@
   },
   "identity": {
     "masterHtmlSha256": "0f5a668064d4f39adefc3fdeec6ff7f7e627774cb9128aa040f8097147571403",
-    "indexHtmlSha256": "ca36f0ea5c1c0e2991c92cc7a851765e54a5a3c13de6d6fd74c1faa0d64cf426",
+    "indexHtmlSha256": "267be5fb2ca51b45cf2800888f848ab220cf61f846e2d5b2549e31fa3c1db03f",
     "transform": "legacy-anchored-v1"
   },
   "verification": {
