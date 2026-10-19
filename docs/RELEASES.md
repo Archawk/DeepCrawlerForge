@@ -30,6 +30,8 @@ The packager writes the copyright, GPL and attribution notice into the head of `
 
 Public versions are `0.<candidate>.0`. For example, `0.176.0` is the public build of development candidate 176. Tags use the same number with a `v` prefix.
 
+The 0.x versions are previews. Version 1.0 will be the first full release of the first game, once every spell, item and screen has been checked against the original DOS game and a full checked playthrough has run; 2.0 will add the second game.
+
 ## Verifying a download
 
 ```sh

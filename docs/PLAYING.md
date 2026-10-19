@@ -6,7 +6,7 @@ Authentic presents the original 320×200 game screen with the original rules, ti
 
 ## Enhanced
 
-Enhanced keeps the complete original screen and rules, and adds optional features on top. The Enhanced menu on the start screen groups them into five categories, and each option can be switched on or off separately. Every option has a full description in the menu (Tab, or a click on the text, shows the next page of a long one).
+Enhanced keeps the complete original screen and rules, and adds optional features on top. The Enhanced menu on the start screen groups them into five categories, and each option can be switched on or off separately. Every option has a full description in the menu (Tab, or a click on the text, shows the next page of a long one). [ENHANCED.md](ENHANCED.md) lists every option with its default and explains each one; for the bug fixes it says what the original does and what the fix changes.
 
 ### Quality of life
 
@@ -25,7 +25,7 @@ Enhanced keeps the complete original screen and rules, and adds optional feature
 
 ### Bug fixes
 
-Corrections for bugs of the original game, for example hit points above 127, the ring that should stop hunger, the Potion of Speed, the moment the whole game freezes while a monster attack plays, and a party that lies unconscious for ever. Authentic mode always keeps the original behaviour. The choices are part of your game: a saved game or timeline plays back the same whatever your current settings.
+Corrections for bugs of the original game, for example hit points above 127, the ring that should stop hunger, the Potion of Speed, the moment the whole game freezes while a monster attack plays, a party that lies unconscious for ever, and magic arrows and bows that add nothing to the hit roll. Authentic mode always keeps the original behaviour. The choices are part of your game: a saved game or timeline plays back the same whatever your current settings. Each fix is explained in [ENHANCED.md](ENHANCED.md).
 
 ### Restored content
 
