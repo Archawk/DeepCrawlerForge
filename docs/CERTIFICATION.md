@@ -8,12 +8,12 @@ Certification covers more than "it looks right". It includes state transitions s
 
 ## Levels, the frontier and this release
 
-| | Dev95SP-Candidate213 |
+| | Dev95SX-Candidate221 |
 |---|---|
-| Fully certified levels | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
-| Certification frontier | Level 10 |
-| Frontier policy for this build | levels 1, 2, 3, 4, 5, 6, 7, 8, 9 (fully certified only) |
-| Highest playable level | 9 |
+| Fully certified levels | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
+| Certification frontier | Level 12 |
+| Frontier policy for this build | levels 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (fully certified only) |
+| Highest playable level | 12 |
 
 The **certification frontier** is where automated certification currently stands, at the first interaction that has not yet been validated against the original.
 
@@ -28,9 +28,9 @@ This limit is a courtesy boundary that keeps the public preview honest. It is no
 
 | Check | Result |
 |---|---|
-| Engine regression suite | 845 tests: 586 pass, 0 fail, 259 skipped |
+| Engine regression suite | 1277 tests: 974 pass, 0 fail, 303 skipped |
 | Mounted start-up self-test | 28/28 PASS |
-| Intro / DOS presentation parity | intro, menus, setup and character creation match DOS; combat rules, turn undead, the presentation hold, the stairs manual check, the level maintenance schedule, the encounters and their pictures, a member's death, magic projectiles and monster spells match the original; the certified campaign runs through Level 9 to the Level 10 arrival |
+| Intro / DOS presentation parity | intro, menus, setup and character creation match DOS; combat rules (the melee hit roll too), saving throws, turn undead, the presentation holds and hit flashes, the level maintenance schedule, the encounters, companions, a member's death and raising, magic projectiles and monster spells, traps, stone portals, potions, scrolls read in hand, the dialogues and the special quests of Levels 6 to 12, and the original ending match the original; the certified campaign has played the first game from the start to its ending |
 | Public-build smoke test (headless browser) | see `BUILD-INFO.json` → `verification.publicSmoke` |
 | Clean audit (no game data in the repo) | see `BUILD-INFO.json` → `verification.cleanAudit` |
 

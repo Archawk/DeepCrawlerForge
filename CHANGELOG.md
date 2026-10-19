@@ -7,6 +7,132 @@ Public releases of DeepCrawlerForge. Each entry is written for players. The deve
 <!-- Release sessions: add the new entry at the top. The heading MUST contain the development
      release id (e.g. Dev95RG-Candidate176); the packager refuses a final build otherwise. -->
 
+## 0.221.0 — Dev95SX-Candidate221 (preview)
+- **Now plays to the end of the first game.** The certified campaign crossed Level 12, pushed the end monster onto its trap and
+  played the original ending, each step checked against the original DOS game, the ending's pictures, sounds, text pages and its
+  exit included. Killing the end monster with a blow instead plays the ending as the original does then.
+- **More of the original's rules** (each checked against the DOS game): a door that a level makes a solid wall stays solid; a step
+  out of a block asks the wall the party walks into, as the original does; a scroll used from the hand is read; the game's
+  bookkeeping after a spell's picture runs as the original runs it; a magic weapon's plus helps it hit only where the original lets
+  it (new games; recordings replay as recorded).
+- **The Enhanced ending** (Restored content): after the trap, the escape the original never finished. Pick up the gem, find the
+  sealed region open, return to the hub by the portals, open its last portal, climb out, and at the rubble at the exit the
+  opening tunnel plays backwards with the opening music, then the original's ending text, then the end-of-game menu.
+- **The end of the game:** after the original ending, and after the Enhanced ending's text, a menu: save the game, save the
+  timeline, save the original game's save file (for the DOS game), or return to the main menu.
+- **Enhanced options:** **"Magic weapons add their bonus to hit"** (the former launcher fix) now covers melee too: a magic axe,
+  dagger, mace or halberd adds its plus to hit; "Use the latest rules in this game" on for players; option titles that fit their rows;
+  a tab to hide the small map; a level-up summary; Reroll to targets.
+- **Horizon (the autoplayer)** reads a raise scroll the party carries, finishes a care round before it walks, pushes the end
+  monster onto the trap in a plan that keeps the party alive, and plays both endings.
+
+## 0.220.0 — Dev95SW-Candidate220 (preview)
+- **Now plays through Level 11.** The certified campaign solved Level 11's special, carried the cure back to the hub on Level 5,
+  took the stone portals back to Level 11 and reached Level 12, each step checked against the original DOS game.
+- **More of the original's rules** (each checked against the DOS game; new games take them, recordings replay as recorded):
+  a dialogue page takes the item it asks for when the page shows; a companion who joins brings the spellbook and prepared spells of
+  the character it was; the stone portal's opening and similar sequences count the game's own clock; a wall niche takes exactly the
+  items the original lets it take.
+- **Shown as in the original:** items are named as the original names them, identified or not; the small inventory slots are drawn
+  as the original draws them; an invisible character's portrait is filled the way the original fills it.
+- **New Enhanced options:** **"The first belt slot takes belt items only"** (Bug fixes; in the original it takes any item, a body
+  armour included), **Quick stone portals** (Quality of life), the hub's cheer when the cure is delivered (Restored content); the
+  Sustenance ring fix now finds its wearers by the original's own ring check; the effect badges count paralysis down and show an
+  endless ring for an effect with no end.
+- **Horizon (the autoplayer) is much faster** on a fresh game: a step that took half a minute takes a few seconds, and the view
+  draws about twice as fast while it plays.
+- **Horizon's choices:** it cuts through webs, leaves sleeping monsters asleep, never puts a sling on a pressure plate, takes the
+  stone portals when they make the way shorter (fetching a portal key from a wall niche), finds its way out of rooms whose ways
+  open only when wall pieces line up, and no longer walks back and forth at buried items, monsters' lines of fire or portal walls.
+
+## 0.219.0 — Dev95SV-Candidate219 (preview)
+- **Still plays through Level 10.** The certified campaign went on from Level 10 down into Level 11, each step checked against the
+  original DOS game.
+- **One more of the original's rules:** a character with two or three classes makes its saving throws as its first class, at that
+  class's level, as in the original. A new Enhanced bug fix, **"Multiclass saves use the best class"** (on in a new Enhanced game),
+  lets such a character save with the best of its classes instead.
+- **Horizon (the autoplayer) minds the food:** with the Rest food fix on, it rests only for what a rest buys, so the party no longer
+  sleeps its food away; when someone is hungry it casts a prepared food spell before anyone eats a ration, and when food runs short
+  it prepares the spell for a caster who can cast it.
+- **Horizon is faster on the early levels**, with the same choices: about a third faster on Level 3, and its slowest decisions on
+  Levels 1 and 2 take seconds instead of over a minute.
+- **Horizon's choices:** it turns toward stairs the short way, takes the levels its trips pass for spare items, and no longer walks
+  back and forth when its packs are full or steps that do not move it; it no longer flips switches that close off the way it came.
+- **The Enhanced features page** says what the original's rest check does with the sustenance ring (it is meant to spare a ring
+  wearer from the rest's hunger and never runs) and what the fixes do today.
+
+## 0.218.0 — Dev95SU-Candidate218 (preview)
+- **Still plays through Level 10.** The certified campaign went on from Level 9 to Level 10, through the stone portal to the
+  dwarves' camp and back down, each step checked against the original DOS game.
+- **One more of the original's rules:** a spell's impact sparkles only for the spells whose impact the original sparkles (a hold
+  spell's impact does not), and a hold spell's resistance roll is the original's.
+- **The original's sparkles on the view:** when undead are turned away, when the push wand is used and for one spell, the view
+  sparkles as in the original, and the game pauses for it as the original does.
+- **Doors keep their look:** a locked door is drawn as the kind of door it opens into, as in the original, so it no longer
+  changes its look while it opens.
+- **Horizon (the autoplayer) is about twice as fast**, and loading a long timeline takes seconds instead of about twenty.
+- **Horizon's choices:** it no longer moves a weight off a door's plate to make room; it takes the items at the party's feet
+  first; it fetches food first when the party is starving and eats it instead of keeping it; it gives arrows to the member with
+  the bow; it keeps the back row's hands as they were set up; it puts into a hand only what that member can use there; and it no
+  longer walks back and forth at niches, switches, stairs and stone portals.
+- **The map:** the level is drawn beside its legend, and where the quick map walk stops short (for example at a door held by a
+  pressure plate), the map offers Horizon's route to that square.
+- **Loading a timeline** from the start screen no longer shows the starting party first.
+
+## 0.217.0 — Dev95ST-Candidate217 (preview)
+- **Still plays through Level 10.** The certified campaign went on from Level 8 down through Level 9 toward Level 11.
+- **Horizon (the autoplayer) thinks in seconds instead of minutes.** It prepares each level in the background while you play, so
+  entering a level or starting Horizon no longer pauses the game for a minute.
+- **Horizon's eye shows when it is ready:** it sparkles while Horizon prepares and flashes when it is ready. Click it while it
+  sparkles and Horizon starts by itself at the flash.
+- **Map routes by Horizon:** where the quick map walk cannot reach a square, the map offers Horizon's route, even across levels,
+  checks it before offering it and draws it before the walk starts. Simple routes still use the quick map walk.
+- **The map shows the other levels you have been to:** PageUp and PageDown, or the arrows beside the level's number, switch
+  between them. Click a known square on another level and Horizon offers to take the party there.
+- **Horizon's choices:** a companion's bones that the priests could raise are never used as a weight on a pressure plate; spare
+  scrolls are weighed by whether anyone can still use them (a mage spell is kept while a mage may still join); Horizon heads on
+  down instead of trying every switch on a level it has finished, and no longer walks back and forth in a few corridors.
+- Nothing in the game's rules changed: recordings replay exactly, and the single simulation clock is unchanged.
+
+## 0.216.0 — Dev95SS-Candidate216 (preview)
+- **Still plays through Level 10.** The certified campaign went back up to the dwarves' camp and down again, doing the special quests of Levels 6 to 10 on the way; checking Level 11 comes next.
+- **More of the original's rules:**
+  - the stone portals play their sequence with the original's timing;
+  - a thrown or fired item stops at the wall it hits as the original's walls decide, and a wall that answers a thrown item runs its mechanism;
+  - a potion's portrait flash takes its time before the potion works;
+  - a magic arrow, dart or dagger hits like a plain one (the original adds the bonus only to a few item types, and never the bow's);
+  - trap and script items appear up to the original's full item table;
+  - a large monster's spell starts where the original starts it; a dying monster drops its loot before the party's experience is counted;
+  - the timers due in the tick of a move, a monster's hit flash in the last tick of an action, and the monsters' visual timer during a pause keep the original's timing.
+- **Very long games:** the game clock stays exact however long a campaign runs (spells with a presentation and doors failed after very many game days).
+- **New Enhanced options**, all explained on the new page `docs/ENHANCED.md` (every Enhanced option: what it does, its default, and for a bug fix what the original does and what the fix changes):
+  - *Large monsters cast from the front* (bug fix);
+  - *Items appear on a full item table* (bug fix);
+  - *Enchanted items glow under Detect Magic* (bug fix, display only);
+  - *Magic launcher and projectile add their bonus to hit* (bug fix, after the second edition's rules);
+  - *Stash beyond the stone portals* (extended content).
+- **Horizon (the autoplayer)** equips the party and stands it by role, keeps its weapons and collects better ones, raises the dead before going deeper, travels through the stone portals, fights monsters it cannot beat in melee from range (and with wands), keeps the items the game still asks for and lets go of the rest, keeps off trap squares, finds the keys and weights a locked way needs, collects a special quest's items from where the level puts them, and keeps a copy of a magic item for each member who would use it, leaving the spare copies beside the stairs.
+- Games started with this version follow the new rules. Recordings made before keep the behaviour they were recorded with, so they still replay exactly. The single simulation clock is unchanged.
+
+## 0.215.0 — Dev95SR-Candidate215 (preview)
+**Since 0.213.0** (the last published release; 0.214.0 was not published, and its entry below gives the details):
+- **Level 10 is open.** The certified campaign has played it through to the way down to Level 11: it now plays through Level 10.
+- **More of the original's rules:**
+  - a monster's poisonous or paralysing attacks strike once per attack sequence, and a member who already has the condition makes no saving throw for it;
+  - forcing a door works on the doors the original lets you force; on the deeper levels a keyhole or a button runs its own mechanism and is no longer forced open;
+  - when a companion offers to join a full party, the story moves on when you choose who leaves (or cancel), as in the original;
+  - a member who leaves the party drops their items on the squares the original uses (east and west were swapped);
+  - a monster's hit flash ends the pause after its attack, as the original's single countdown does.
+- **A saved game in the original's format** now holds each member's current Armor Class, their invisibility and similar states, poison, paralysis and Slow Poison with their timers, and the spells' expiry times.
+- **Horizon (the autoplayer)** digs out a quest item buried under other items on the floor, waits for a fetch before walking on, and no longer puts an item it just took from a niche straight back.
+- Games started with this version follow the new rules. Recordings made before keep the behaviour they were recorded with, so they still replay exactly. The single simulation clock is unchanged.
+
+## 0.214.0 — Dev95SQ-Candidate214 (not published)
+- A monster's poisonous or paralysing attacks now strike once per attack sequence, as in the original: after all its attacks, and only when they did damage, the member makes one saving throw for each effect. It used to be one per hit.
+- A saved game in the original's format now holds each member's current Armor Class (a joined companion's or a re-equipped member's value used to stay as it was).
+- Internal: the game's program is found by what it is, not by its file name, and the number of levels comes from your game files. Your game files and recordings load and replay as before.
+- It still plays through Level 9. Games started with this version follow the new rule; recordings made before keep the behaviour they were recorded with, so they still replay exactly. The single simulation clock is unchanged.
+
 ## 0.213.0 — Dev95SP-Candidate213 (preview)
 **Since 0.208.0** (the last published release; 0.209.0 to 0.212.0 were not published, and their entries below give the details):
 - **Levels 7, 8 and 9 are open.** The drow levels and the level below them are certified against the original and playable: it now plays through Level 9.
