@@ -7,6 +7,208 @@ Public releases of DeepCrawlerForge. Each entry is written for players. The deve
 <!-- Release sessions: add the new entry at the top. The heading MUST contain the development
      release id (e.g. Dev95RG-Candidate176); the packager refuses a final build otherwise. -->
 
+## 1.0.0
+- **Autosave** (Enhanced, on by default): each game is saved in your browser as you play, under its own entry, and the last
+  five games are kept. The main menu's Load Game continues the most recent one with its whole timeline, or lists them to pick
+  from. A game saved by an earlier version loads and takes the newer rules.
+- **The restored ending, complete** (Enhanced restored content): the finale, the way back up and an epilogue, with the ending's
+  pages in the original's text box. The Cloudkill scroll lies at its end.
+- **Seven more bug fixes** (Enhanced, each on by default, each reproduced in the original first): the Level 9 dart trap whose
+  darts never left the walls; a saving throw against a monster's disintegrate that was rolled and ignored; spells that fell
+  short of the manual or wrapped round to heal the monster; multiclass hit points that lost their fraction at every level;
+  the elves' bonus with swords and bows; the limit of ten flying objects, past which a throw, a shot or a trap's dart was
+  lost; and the to-hit progression, whose four rates the original gives to the wrong classes (a cleric improved every level,
+  a fighter only two points in three levels).
+- **2e rules for Disintegrate** (Enhanced extended content, on by default): a member a monster disintegrates turns to dust;
+  Raise Dead fails, the dwarves' cleric still helps.
+- **More of the original's rules**, each found by checking play against the original: a spell's remaining time stays with the
+  member through a swap; Dispel Magic ends each spell as its own expiry would; resting ends party-wide spells for the whole
+  party; Raise Dead's race test; the paladin's prayers; the Ring of Wizardry's 4th and 5th level slots; a paralysed member
+  does not attack, throw or use an item; which member a monster's spell strikes, and what the party's own area spell does
+  when it bursts on the party's square; a companion who joins when the item table is full; items no longer lost at the
+  portal stash.
+- **Screens and clicks as the original's:** the dialogue, camp, defeat and Drop Character pages; the view's buttons and click
+  margins (a Stone item clicked at a portal stays in hand); the spell menu opening at the first rank; monsters keeping their
+  place in a square until the game moves them. The party no longer moves while the Camp menu is open, and a spell's animation
+  no longer stalls in turn-based mode.
+- **The timeline on long games:** a branch list with a main line, pins and pruning; a turn typed into the counter; scrubbing
+  by keyframes; one button to show or hide the controls; a loaded game keeps its history. Faster and smaller on games of tens
+  of thousands of steps.
+- **The map offers the runner's route** wherever autorun cannot get there by itself: behind a door it cannot open, or on
+  another level. Accepting it turns the campaign runner on.
+- **The automap marks where a teleporter sets the party down.** Until now a square counted as visited only when the party
+  stepped into it, so a landing square inside a teleporter maze never showed on the map. New games take this; a game saved
+  by an earlier version takes it when loaded.
+- **The Enhanced menu** shows what the running game chose for each option that is part of the game's rules, and the version
+  is shown beside the title.
+- **Companions:** the fighter/thief of More companions is made with the highest constitution her race allows; a new option,
+  Runner replaces your characters (Tools & automation, off by default), lets the runner take a companion who rates better
+  for the role in place of a character you created.
+- **Headless runs page:** a run can be paused, resumed, stopped and continued; its timeline and its timing (where each step's
+  time went) are saved with it; Save all also saves stopped runs.
+- **Horizon, the automatic player** (the campaign runner, off by default): it gains experience where monsters keep coming when
+  the party is too weak to go on (Runner farms experience, on by default), leaves an area for later when it is too dangerous
+  now, handles paralysis, judges what a shot or spell would do before it uses one, makes Level 9's offering, and says under
+  the game what it is heading for. Horizon keeps improving after 1.0: it does not yet work out Level 4's moving walls (so it
+  does not reach the companion there from the pit's side), Level 3's field of pits or Level 2's lift by itself, it can
+  stall on Levels 7, 9 and 11, and on some levels a step takes seconds.
+
+## 0.227.0 — Dev95TH-Candidate227 (preview, not published; carried into 1.0)
+- **One set of rules:** every rule found by checking the original game is now part of every game. The Enhanced tool "Use the
+  latest rules in this game" is gone: there is nothing left to switch on. A timeline recorded by an earlier version without some
+  of those rules plays on with them, so its recorded checks no longer match.
+- **Items in a doorway** lie where the original draws them, in front of the door leaf and behind it.
+- **The start page asks which folder to play** when your ZIP holds more than one game folder.
+- **The timeline's replay** prints the messages of each step again, and the history shows a long wait in ticks.
+- **The Enhanced Level-up summary** shows again (with the default options it never did).
+- **Clearer option names and descriptions** in the Enhanced menus and the guide.
+- **Horizon, the automatic player:** it cuts its way out when webs close behind it, walks around squares that move it elsewhere,
+  takes a pit that is the only way on (and never one that leads nowhere), rests before a drop it would not survive and away from
+  monsters, waits to heal before it steps onto unexplored ground, stops casting a spell that does nothing to a monster, gives up
+  an item it cannot reach or pick up, no longer walks the stairs up and down between two goals, finds its way past Level 12's
+  mirror walls, fights a spellcasting monster from the square next to it (or out of its line) instead of two or three squares in
+  front of it, and decides a little faster. Its planning no longer leaves entries in the timeline.
+- **The campaign runner is off by default:** turn it on under Tools & automation to hand the game to Horizon.
+
+## 0.226.0 — Dev95TG-Candidate226 (preview, not published; carried into 1.0)
+- **More companions** (Enhanced extended content, on in new Enhanced games): two characters the original lets you only fight or
+  let go can join the party instead.
+- **Thief's eye** (Enhanced extended content): a thief who is awake may notice, in view, what the original never shows; a line in
+  the message window and a mark on the map, once per find.
+- **The message window and the party panels' frames** as the original draws them.
+- **More of the original's rules** (new games, and a running game through "Use the latest rules in this game"): a spell that hits
+  one monster hits the one the original picks; the sparks of a spell's impact take the place of the hit flash's pause; each
+  character's timed effects keep the original's slots. Each was found by checking a new game's first uses against the original.
+- **Horizon, the automatic player:** it takes the companions a level offers, gains levels where monsters return when the party
+  is clearly too weak to go on, keeps out of the line of monsters that attack from a distance, does not walk past a monster it
+  cannot beat in melee to fetch an item, and leaves alone a wall niche whose item costs the party some of its own things.
+- **Smaller and cleaner:** code the game never runs was removed, measured over every check the release runs.
+
+## 0.225.0 — Dev95TF-Candidate225 (preview, not published; carried into 1.0)
+- **The defeat screen as the original draws it:** its window, text and wrapping come from the game's own text printer.
+- **Party spells and who cast them:** a party spell's duration is kept per caster, as in the original. The original's flaw (the
+  spell ends with the first caster's time even when a second caster recast it) is kept in Classic. The new Enhanced bug fix
+  "Party spells last for every caster" (on in new Enhanced games) makes it last until the last caster's time ends.
+- **The holy symbol beside a weapon** opens the spell page as in the original.
+- **A smarter Smart party:** two fighters or paladins in front, a cleric and a mage behind, each rolled favourably for its class.
+- **Horizon, the automatic player, plays new games further:** it rests for as little food as it can (and casts a ready cure
+  instead of resting past it), fetches food lying in a wall niche when the party is hungry, walks around squares that move the
+  party, looks again before giving up on an area, and decides faster. In a test game it played from a new party through the
+  special quests of Levels 3, 4 and 5 to Level 6.
+- **Smaller downloads:** the packages carry no bytes of the original game; the files that held them are restored from your own
+  game archive.
+
+## 0.224.4 — Dev95TE-Candidate224e (preview, not published; carried into 1.0)
+- **Resting as the original rests, also with a hungry party** (new games, and a running game through "Use the latest rules in
+  this game"): the healers spend every cure of an eight-hour stretch on the member they chose when it began; a cleric whose cures
+  are still coming back holds the healers until they are all back, and they are then cast together; a member without food
+  memorizes nothing; the healers' question comes when a cleric has hit points and food; the starving question comes with the
+  food the eighth hours bring, not when the rest begins; and the question whether to rest until healed comes in the hour in which
+  nothing is left to memorize, so a rest ends where the original's ends. Checked against the original game, hour by hour.
+- **Horizon, the automatic player:** hunger, feeding and resting are one plan, taken before exploring: it feeds the clerics first
+  (a cleric without food memorizes nothing), may give a starving cleric a ration kept for a special, rests on through the
+  starving question while the rest still heals someone or brings spells back and ends a rest that no longer helps, and while
+  food is short rests for wounds only through cures or for a member in danger. It fetches food past a trap square that has
+  already sprung, fights before walking off beside monsters, takes a portal's key and what lies at hand before walking away,
+  and decides faster.
+- **Scribe as the original's:** choose the mage, then the scroll; each choice writes that scroll at once.
+- **The character pages as the original's** with poisoned, paralysed, unconscious and dead members (the Character Info page's
+  title and numbers, which hands are shaded, the item pictures).
+- **New Enhanced bug fix "Item icons in all their colours":** the original drops colours its picture format has no room for (a
+  few pixels of one axe); the fix draws every colour. On in a new Enhanced game.
+- **Saves for the original game** keep a running Prayer, Bless or Detect Magic's end in the caster's record, where the original
+  keeps it.
+- Recordings replay exactly as they were recorded.
+
+## 0.224.3 — Dev95TD-Candidate224d (preview, not published; carried into 1.0)
+- **Horizon, the automatic player, plays on where it stopped on Level 2:** it no longer walks one corridor up and down for an
+  item it cannot reach (its routes now go round every square that moves the party or changes the level), and in the rooms
+  where wall controls carry the party from pocket to pocket it uses the control that opens the way to the stairs.
+- **Horizon decides faster:** two checks it ran at every simulated step and one drawing step now reuse what they already
+  know; on Level 2 its slowest decisions take about a third of the time they took.
+- Recordings replay exactly as they were recorded; no game rule changed.
+
+## 0.224.2 — Dev95TC-Candidate224c (preview, not published; carried into 1.0)
+- **The game starts straight with the intro.** The setup questions (graphics, sound, mouse) are no longer asked: the game uses
+  VGA, the mouse and sound, and sound and mouse can be switched in the camp's Preferences.
+- **A sound switch on the game bar.** The speaker next to the volume slider turns the sound off and on. It is the same switch
+  as the sound setting in the camp's Preferences, your browser remembers it, and a new game starts with it.
+- **Resting as in the original:** a rest begun at the camp ends back at the camp; when no rest is needed the original's box
+  says so; the questions before a rest stand on the camp's window; the message line keeps quiet while the party rests; and in a
+  new game, when no spell is left to memorize and someone is still hurt, the game asks at once whether to rest until healed.
+- **The camp's choosing pages** (Memorize, Pray, Scribe) mark the members who cannot be chosen, as the original does.
+- **The Enhanced overview:** a click on a category's name opens its options; its box switches the whole category (with the
+  keyboard: Enter opens, Space switches).
+- **Saves:** a saved game you load and save again keeps its items exactly, including items the game made and the item stacks of
+  the other levels.
+- **Character creation** uses the normal mouse pointer, as the rest of the game does. The Enhanced EDIT and REMAKE controls are
+  the game's own buttons where Reroll and Modify stand, CANCEL is on the Play button, and the Reroll-to-targets boxes sit beside
+  the ability scores.
+- **Quitting** asks the original's question in its own box over the Game Options page.
+- Recordings replay exactly as they were recorded; the new rest question applies to new games (and to a running game through
+  "Use the latest rules in this game").
+
+## 0.224.1 — Dev95TB-Candidate224b (preview, not published; carried into 1.0)
+- **The setup and the character creation are DCF's own screens.** They are drawn from your game's files and checked against the
+  original: the same pages, the same rolls and the same characters. The keyboard and the mouse work as in the original.
+- **Enhanced creation:** Smart and Random parties, Reroll to targets, Rename, and editing a made character before the game:
+  EDIT reopens the stats page (reroll, modify, faces), REMAKE goes through race, class and alignment again with your current
+  choices selected; CANCEL or Esc leaves the character as it was (the option "Edit characters in creation").
+- **The Enhanced options** are named in plain words and listed alphabetically within each category; a DEFAULTS row sets every
+  option to a new game's default, and the overview always shows the line to the guide.
+- **The camp looks as in the original:** its outlined text and each page title in its own colour, the row the original keeps
+  focused, the Memorize and Pray pages, the page where you choose a member, and the rest: the resting line in its colour, the
+  panel's frame and the hours line, the framed box when the party has rested and the framed questions before a rest (someone
+  poisoned, starving or still injured, or the healers' offer).
+- **Saves:** a save written by DCF keeps the spells a mage scribed since the game began; loading a save of the original keeps the
+  party's spells and conditions with their time left (Aid, Stone Skin, Armor, poison, paralysis, Slow Poison).
+- **Horizon, the campaign runner,** gets past the second level's locks in a new game: a key it has proven is the goal it keeps,
+  and it notices when it goes round in long circles.
+- Nothing about the game itself changes: recordings replay exactly as they were recorded.
+
+## 0.224.0 — Dev95TA-Candidate224 (preview, not published; carried into 1.0)
+- **Volume control.** A ♪ slider on the bar above the game sets the volume from silent to twice the original's level (100% is
+  the original's). Your browser remembers it; it is never part of a game or a save.
+- **What to put in the ZIP.** The start page says: ZIP the whole game folder (a folder inside the ZIP is fine), and lists the
+  files a game needs. A ZIP missing one of them is refused at once, naming the file; a ZIP of something else says so instead of
+  going quiet. Players report that a ZIP of the GOG release's game folder works as well as one of the original DOS files.
+- **Short descriptions in the Enhanced menu.** Every option has a short description that fits the box under the list on one
+  page; ? GUIDE, the ? key, Tab or a click on the box open the full guide at that option, marked.
+- **The Modern keyboard description** names the strafe keys right: A and D.
+- **Horizon, the campaign runner,** plays on past Level 2 of a new game (it used to stop there when run without a screen), solves
+  the special quests of a new game's first two levels by itself (the quests' controls and the items they take are read from
+  each level's own programs), no longer swaps a weapon in and out of a hand, and no longer walks back to a level it was sent to earlier.
+- **Autosave:** a saved game with a missing piece no longer stops later autosaves; it loads its backup instead and says so.
+- Nothing about the game itself changes: recordings replay exactly as they were recorded.
+
+## 0.223.0 — Dev95SZ-Candidate223 (preview, not published; carried into 1.0)
+- **Easier to find your way in the Enhanced options.** The start screen's Enhanced menu opens on an overview of its five
+  categories, each with its state and what it is for; click a category to switch it as a whole, or go through its options one
+  by one. Long descriptions show MORE >> and turn the page with a click or tap.
+- **The Enhanced options guide in the game:** the full page of every Enhanced option, with contents, a filter and the options that
+  are on now marked, opens from the start page, the ? button above the game, the Enhanced menu's ? GUIDE button and the camp's
+  Enhancements menu.
+- **Fullscreen** fits the game below the bar at the top: the top of the picture is no longer hidden.
+- **The start page** says which files the game folder's ZIP needs.
+- **The camp's Preferences and Game Options pages** look as in the original (the same panel and buttons as the camp's first page).
+- **More of the original's rules** (each checked against the DOS game; new games take them, recordings replay as recorded): the
+  party-wide spells reach every member's record as in the original, a fallen member's included; one cleric blessing also makes
+  the monsters' attacks miss more often while it lasts; the touch spells are held in the hand as the original's own item; a cured
+  poison or paralysis leaves its timer to run out harmlessly; the poison potion allows the saving throw the original allows.
+
+## 0.222.0 — Dev95SY-Candidate222 (preview, not published; carried into 1.0)
+- **Spells checked one by one against the original DOS game.** Each spell is cast from a prepared game state and compared with
+  the original: the casting, its picture and timing, its random roll, and every byte of the party's records afterwards. The
+  differences found are fixed below; the table of what is checked so far ships with the development workspace.
+- **More of the original's rules** (each checked against the DOS game; new games take them, recordings replay as recorded): a
+  cleric spell that the original turns into an armour class limit scaled by the cleric's level works as that limit, not as a flat
+  bonus; a protection spell no longer improves the armour class on the character sheet: as in the original, it lowers the monsters'
+  attack rolls against the protected character instead, so the chance of being hit stays the same.
+- **Saved games:** the extra hit points of a temporary hit point spell, a stone protection's charges and the armour spell's protection pool are
+  written into the original game's save file, as the original writes them.
+- **New Enhanced option:** **"Magical vestment improves with level"** (Bug fixes): in the original the vestment's armour class
+  limit gets worse above the cleric's fifth level; with the fix it gets better.
+
 ## 0.221.0 — Dev95SX-Candidate221 (preview)
 - **Now plays to the end of the first game.** The certified campaign crossed Level 12, pushed the end monster onto its trap and
   played the original ending, each step checked against the original DOS game, the ending's pictures, sounds, text pages and its

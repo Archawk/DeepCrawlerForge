@@ -6,43 +6,63 @@ Authentic presents the original 320×200 game screen with the original rules, ti
 
 ## Enhanced
 
-Enhanced keeps the complete original screen and rules, and adds optional features on top. The Enhanced menu on the start screen groups them into five categories, and each option can be switched on or off separately. Every option has a full description in the menu (Tab, or a click on the text, shows the next page of a long one). [ENHANCED.md](ENHANCED.md) lists every option with its default and explains each one; for the bug fixes it says what the original does and what the fix changes.
+Enhanced plays the same original screen and rules, and lets you switch on extras. The Enhanced menu on the start screen sorts
+them into five groups, and each option can be switched on or off by itself. The box under the list gives a short description of
+the highlighted option; ? GUIDE (or Tab, or a click on that box) opens the full guide at that option. The guide is the same text
+as [ENHANCED.md](ENHANCED.md): every option with its default and, for the bug fixes, what the original does and what the fix
+changes.
 
 ### Quality of life
 
 | Option | What it does |
 |---|---|
-| Automap + autorun | Full automap and a small HUD map, built only from squares the party has visited. Click a known square to walk there; autorun stops at combat, input or anything new. |
-| Timeline | Step backwards and forwards through your game and branch from any earlier point. Every action is recorded deterministically. |
-| Enemy HP | Shows each visible monster's hit points. |
+| Automap + autorun | A full map and a small corner map, drawn from the squares the party has visited. Click a known square and the party walks there; it stops at a fight, at your input or at anything in the way. Where autorun cannot get there by itself (behind a door it cannot open, or on another level), the map offers the runner's route instead; accepting it turns the campaign runner on. |
+| Timeline | Step back and forward through your game and branch off from any earlier point. Every action is recorded, and the same actions always give the same result. |
+| Autosave | Saves each game in the browser as you play, each under its own entry, so a new game never replaces another; the last five games are kept. The main menu's Load Game continues the most recent game with its whole timeline. |
+| Monster hit points | Shows each visible monster's hit points. |
 | Turn-based mode | The world waits for your action instead of running live. Space switches between live and turn-based at any time. |
-| Attack All | One command (or Tab) attacks with every ready party member. |
-| Modern keyboard | W/S forward and back, A/F strafe, Q/E turn, F1–F6 select characters, plus keys for inventory, spells and the automap. |
-| Smart pickup | Shift+G puts the floor item into the first free pack slot of the selected character. |
-| Status below the screen | Which levels' special quests are complete, and how much of each visited level the party has explored. |
-| Character creation | Autoroll a chosen stat, and rename party members. |
-| Smaller helpers | Effect timers on portraits, door auto-wait, thrown-item auto-pickup, buff refresh, a direct HP bars/numbers switch, the touch input switch, the manual word entered for you, and encounter notices. |
+| Attack All | One button (or Tab) attacks with every ready hand in the front row, then the ranged attacks. |
+| Modern keyboard | W/S forward and back, A/D strafe, Q/E turn, F1-F6 select a character, and keys for the inventory, spells and the automap. |
+| Smart pickup | Shift+G puts the item on the floor into the first free pack slot of the selected character. |
+| Below the screen | Which levels' special quests are done, and how much of each visited level the party has seen. |
+| Character creation | Reroll until the abilities you mark improve, rename characters, and edit a finished character. |
+| Smaller helpers | Spell and condition timers on the portraits, waiting out moving doors, picking up what was thrown, recasting that renews a blessing, the HP display switched with a click, a touch-screen input mode, the manual's word typed for you, a level-up summary and a notice when the camp's cleric is ready again. |
 
 ### Bug fixes
 
-Corrections for bugs of the original game, for example hit points above 127, the ring that should stop hunger, the Potion of Speed, the moment the whole game freezes while a monster attack plays, a party that lies unconscious for ever, and magic arrows and bows that add nothing to the hit roll. Authentic mode always keeps the original behaviour. The choices are part of your game: a saved game or timeline plays back the same whatever your current settings. Each fix is explained in [ENHANCED.md](ENHANCED.md).
+Fixes for bugs of the original game: hit points above 127, the sustenance ring that does not stop hunger, the Potion of Speed
+that does nothing, the game freezing while a monster's attack animation plays, a party that lies unconscious for ever, magic
+arrows and bows that add nothing to the hit roll, a dart trap whose darts never leave the walls, spells that fall short of
+the manual, and more. Each bug was reproduced in the original first, and Authentic always
+keeps the original behaviour. The choices are part of your game: a saved game or timeline plays back the same whatever your
+current settings are. [ENHANCED.md](ENHANCED.md) explains each fix.
 
 ### Restored content
 
-Content that exists in the game but can't be reached or doesn't work in the original: the Burning Hands scroll, the unfinished Read Magic and Knock spells, the empty Stinking Cloud, Cloudkill and lightning-protection spells, and a restored ending with an escape route.
+Things the game's files contain but the original never lets you reach, or that do not work in it: the Burning Hands scroll,
+the unfinished Read Magic and Knock spells, the empty Stinking Cloud, Cloudkill and lightning-protection spells, a companion's
+class from the item its bones lie with, and the restored ending with its way back to the surface.
+The Cloudkill scroll lies on that way back, so it needs the restored ending on.
 
 ### Extended content
 
-Options that build on the original design, such as encounters that remember what happened in them.
+New rules in the spirit of the original. They change the game's balance, so they are worth leaving off for a first, original
+playthrough: Balanced Stoneskin, two extra characters who can join the party, a thief who may spot hidden features, a stash
+between the stone portals, the second edition's rule for a monster's disintegrate, and a few changes to the dwarves'
+cleric and the bribed patrol.
 
 ### Tools & automation
 
 | Option | What it does |
 |---|---|
 | Campaign runner | Hand the game to the runner: it plays on (for example to the start of a level) and stops at once when you take over. Its moves are ordinary timeline actions, so they can be rewound like your own. |
-| Campaign seed | Choose or reuse the seed of a deterministic campaign. |
+| Runner does special quests | The runner also does each level's special quest, read from the level's own scripts. |
+| Runner farms experience | When the party is clearly weaker than a level's monsters, the runner fights the monsters that keep coming at one spot until the party reaches their level. |
+| Runner replaces your characters | Off by default. When on, the runner may take a companion who rates better for the role in place of a character you created, as long as the party keeps a healer and two front-line fighters; off, it only ever replaces another companion. |
+| Campaign seed | Shows the campaign's seed and lets you start a new game from a chosen seed. |
 
-Live mode in Enhanced is the same turn system as turn-based mode, with turns advanced automatically every 250 ms. Switching between the two never changes the outcome of the same inputs.
+Live mode in Enhanced is the same turn system as turn-based mode, with a turn taken automatically every 250 ms. Switching between
+the two never changes the outcome of the same inputs.
 
 ## Screen shape, scaling and fullscreen
 
@@ -57,9 +77,15 @@ In the window the picture is 640 pixels wide, exactly twice the original's width
 
 Use the ⛶ button in the game bar for fullscreen. The game scales to fit the screen in the chosen shape.
 
+## Sound volume
+
+The 🔊 button in the game bar turns the sound off (🔇) and on again. It is the same switch as the sound row in the camp's Preferences, so the two always agree, and the start of a game takes its setting. The slider beside it sets the volume from 0 to 200 percent. 100 percent (the default) is the level the game has always played; above it a limiter keeps loud sounds from distorting. Both settings are remembered in your browser and are not part of a game or a save.
+
 ## Saving
 
-Progress is kept in your browser's local storage (see [PRIVACY-AND-STORAGE.md](PRIVACY-AND-STORAGE.md)). Where the in-game menus offer it, games can be exported and imported. In the public build, imports are limited to the playable level range.
+Progress is kept in your browser's local storage (see [PRIVACY-AND-STORAGE.md](PRIVACY-AND-STORAGE.md)). In Enhanced, Autosave
+(on by default) keeps the last five games, and the main menu's Load Game continues the most recent one or lists them to pick
+from; with Autosave off, Load Game reads the camp's Save Game or the game folder's own save file. Where the in-game menus offer it, games can be exported and imported. In the public build, imports are limited to the playable level range.
 
 ## The preview limit
 
