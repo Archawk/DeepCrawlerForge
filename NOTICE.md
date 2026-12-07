@@ -30,10 +30,6 @@ This is a technical provenance assessment, not a formal legal clean-room certifi
 
 Every release runs a provenance audit over the exact public `index.html`: byte-pattern locators, addresses of the original program, identifiers removed earlier, and reviewed authored constants. The result is in `BUILD-INFO.json` under `verification.provenanceAudit`. Since Dev95SE Candidate200 the audit reports no open item (`claimReady: true`): code in your copy of the program is found by decoding its instructions, not by stored byte patterns; no address of the original program is embedded; and the engine's event names and interface record layout are read from your program rather than written into the engine. Every earlier finding is registered as removed, and a release in which one reappears fails the audit and is not published.
 
-## Third-party components
-
-The studio intro embeds the **Orbitron** typeface (© 2018 The Orbitron Project Authors) under the SIL Open Font License 1.1. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
 ## Trademarks
 
 *Eye of the Beholder*, *Dungeons & Dragons*, *Forgotten Realms* and related names and logos are trademarks of their respective owners, including Wizards of the Coast LLC. The original game was developed by Westwood Associates and published by Strategic Simulations, Inc. These names are used only to describe which game data this program is compatible with.

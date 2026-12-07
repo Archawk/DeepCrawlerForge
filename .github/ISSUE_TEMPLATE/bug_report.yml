@@ -11,7 +11,7 @@ body:
     attributes:
       label: Build
       description: "`release` and `buildId` from BUILD-INFO.json (also shown in the page's <meta name=dcf-build>)."
-      placeholder: "Dev95SX-Candidate221 / H10-B2R79-Dev95SX-Candidate221"
+      placeholder: "1.0.0 / 1.0.0"
     validations:
       required: true
   - type: dropdown

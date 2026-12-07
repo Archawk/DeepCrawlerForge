@@ -20,7 +20,7 @@ Package 5 is generated mechanically from package 3 by a packager that lives in t
 
 ## Studio intro
 
-When enabled in the release config, the packager places the Archawk Games intro directly after `<body>`, with its font embedded. It then adds `THIRD-PARTY-NOTICES.md`. The smoke test checks that the intro finishes by itself, can be skipped with a key, and leaves the page usable.
+When enabled in the release config, the packager places the Archawk Games intro directly after `<body>`. Its text is drawn as outlines, so no font ships with it, and the packager stops if a font is embedded. The smoke test checks that the intro finishes by itself, can be skipped with a key, and leaves the page usable.
 
 ## Licence notices in the build
 

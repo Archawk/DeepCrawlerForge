@@ -39,7 +39,7 @@ When the page loads, a short intro (about 8 s) plays in its own full-screen over
 - A click, tap or any key skips it. It is not shown at all when the system asks for reduced motion.
 - It removes itself completely afterwards.
 - It has no connection to the game: it doesn't read or change engine state, and it has no gameplay clock, timer or randomness.
-- Its font (Orbitron, OFL) is embedded, so it also makes no network requests.
+- Its text is drawn as outlines, so it loads no font and makes no network requests.
 
 ## 5. Profiles
 

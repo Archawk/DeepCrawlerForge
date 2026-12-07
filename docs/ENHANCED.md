@@ -1,56 +1,66 @@
 # Enhanced features
 
-DeepCrawlerForge has two profiles. **Authentic** plays the original game exactly: its screen, rules, timing, input and its
-bugs. **Enhanced** keeps the same original game underneath and adds options on top. This page lists every Enhanced option and
-explains what it changes, and for the bug fixes, what the original does and what the fix does instead.
+DeepCrawlerForge has two profiles. **Authentic** plays the original game as it is: its screen, rules, timing, controls and
+bugs. **Enhanced** plays the same game underneath and lets you switch on extras. This page explains every Enhanced option. For
+the bug fixes it also says what the original does wrong and what changes with the fix.
 
-This page is kept current with every release: each option in the Enhanced menu appears here, with its default, and every
-release is checked against the menu before it is published.
+The list is checked against the game's own menu before each release, so every option in the menu is on this page with its
+default.
 
 ## How the options work
 
-- The Enhanced menu on the start screen groups the options into five categories (Quality of life, Bug fixes, Restored
-  content, Extended content, Tools & automation). Each option can be switched on or off on its own, and each category can be
-  switched as a whole. The default shown below is what a new Enhanced game starts with.
-- **Authentic never uses any of them.** Every original behaviour described below is what Authentic plays.
-- **Options that change the game's rules are part of the game.** A bug fix, a restored spell or an extended rule is stored in
-  the game's state when the game starts or when you change it, and the change is an event on the timeline. A saved game or a
-  timeline replays the same way whatever your current settings are. Display and convenience options (the automap, the HP
-  display, the keyboard) do not touch the game's state.
-- **How the original's behaviour is known.** Each bug fix describes a behaviour of the original DOS program that was
-  reproduced in the original running in an emulator and read from its own code. DeepCrawlerForge plays the original
-  behaviour by default (and always in Authentic); the fix is offered on top. Nothing from the original game is shipped: every
-  rule is read from the game files you provide, when the game starts.
-- **Menu titles.** The in-game Enhancements menu has one row per option, its state box at the right; an option whose name is
-  longer than the row allows is shown there by a short menu title (the Option keys table lists them). The full name is the one
-  used on the start screen and in this document.
+- The Enhanced menu on the start screen sorts the options into five groups: Quality of life, Bug fixes, Restored content,
+  Extended content, and Tools & automation. It opens on an overview of the groups. Each group's box shows whether all of its
+  options are on ([X]), some are ([-]) or none ([ ]). Click a group's name to see its options, or its box to switch the whole
+  group (Enter and Space do the same from the keyboard). NEXT > steps through the options one by one, in the same alphabetical
+  order as the tables below. DEFAULTS on the overview puts every option back to the default listed here.
+- Under the list, a box shows a short description of the highlighted option. ? GUIDE, the ? key, Tab, or a click on that box
+  opens this page at that option.
+- **This page in the game.** It opens in a window from the start screen's Enhanced menu (? GUIDE or the ? key), from the ?
+  button above the game screen, from the link on the start page, and with the ? key in the camp's Enhancements menu. It has a
+  contents list, a filter, and a dot beside each option that is on right now. Esc or the X closes it.
+- **Authentic uses none of them.** Wherever this page describes the original's behaviour, that is what Authentic plays.
+- **Options that change the rules are saved with the game.** A bug fix, a restored spell or an extended rule becomes part of
+  the game when you start it or switch the option, and the switch is recorded on the timeline. A saved game or timeline
+  therefore plays back the same whatever your current settings are. Display and convenience options (the automap, the HP
+  display, the keyboard) never touch the game itself.
+- **How we know what the original does.** Every bug described here was reproduced in the original DOS game running in an
+  emulator, and read in the program's own code. DeepCrawlerForge plays the original behaviour unless you switch the fix on.
+  Nothing from the original game is included: every rule is read from the game files you provide when the game starts.
+- **Short names in the camp.** The camp's Enhancements menu has one row per option with its box on the right. Where an
+  option's name does not fit the row, the menu uses a shorter title (listed in the Option keys table at the end).
 
 ## Quality of life
 
 | Option | Default | What it does |
 |---|---|---|
-| Automap + autorun | On | A full automap and a small map below the screen, built only from squares the party has visited. Click a known square to see the way there, confirm, and the party walks it over known safe squares and through ordinary button doors. Autorun stops at a fight, at your input, at a blockage or where the map ends. When the campaign runner is on and autorun cannot reach the square (a door it cannot open, or a way that leads through another level), the map offers the runner's route instead: it draws the way on this level and asks HORIZON ROUTE THERE?, with the steps and doors, or the levels it passes through. The route is offered only when the runner can walk every level of it. Confirm, and the runner walks there through stairs and other level changes, fighting when it must, and stops on the square. If it finds no way after all, it stops and says so. When autorun itself stops short of the square (the way changed under it, for example a door a pressure plate holds, or a door it cannot work), the map opens again with the runner's route to that square, one click to go on. The map can also show the other levels the party has reached: PageUp and PageDown, or the arrows beside the level's number under the map's X, switch between them (the party's arrow shows only on its own level). With the campaign runner on, click a known square on another level and the map offers the runner's route there (HORIZON ROUTE TO LEVEL n?, with the levels it passes), checked on every level including the last one; confirm, and the runner takes the party there. The small map in the view's corner has a tab on its edge: click it to slide the map away, and again to bring it back (remembered in your browser). |
-| Timeline | On | Step backwards and forwards through your game, replay it, and branch from any earlier point. Every action is recorded, and the same actions always give the same result. |
-| Enemy HP | On | Each visible monster's hit points above it, as bars or numbers to match the party's display. |
-| Turn-based mode | On | The live/turn-based switch (Space). Turn-based: the world waits for your action. Live: as in the original, the world moves on every 250 ms. Both are the same turn system, so the same inputs give the same game either way. |
-| Attack All | On | A button below the movement arrows (and Tab): every ready front-row hand attacks; back-row members with a melee weapon step forward to attack and the formation is restored; then the ranged attacks. |
-| Modern keyboard | On | W/S forward and back, A/F strafe, Q/E turn (the arrows still work), F1-F6 select a character, Shift+W/A/S/D move the hand and inventory focus, G pick up/place/swap, Shift+G Smart pickup, Backspace drop, U use, T throw, M manipulate, Tab Attack All, \` automap, Space live/turn-based, Enter casts the highlighted spell, P items/stats. |
-| Smart pickup | On | Shift+G puts the floor item into the first free pack slot of the character whose inventory is open (or the selected one). With a full pack nothing happens. |
-| Mobile input | Off | Shows the switch for the touch input mode. |
-| Buff refresh | On | Casting a timed blessing (Bless, Aid and the like) again while it is still active uses the prepared spell and renews its time, without repeating its one-time effects. Switched off, the second cast is refused and the spell stays prepared. The original uses up the spell and renews nothing. |
-| Door auto-wait | On | While a door is opening or closing, the game waits for it with ordinary 250 ms waits, so you do not have to. |
-| Direct HP toggle | On | Switch between hit-point bars and numbers directly. |
-| Level-up summary | On | When a member gains a level, a page in the game's own frame shows each class and its new level, the hit points gained and the spell slots added at each rank. With several members, More turns to the next one; Close dismisses it; on the last page Memorize opens the spell screen. The game's own message still appears; nothing in the game changes. |
-| Thrown auto-pickup | On | Items the party threw or fired are picked up again when the party walks onto them. An arrow or other missile that goes back into a quiver briefly opens that character's inventory, so you see where it went. |
-| Effect timers | On | The time left on active spells and conditions, shown on the portraits. A spell state with no end of its own (such as invisibility) shows a full ring; paralysis shows the time it has left. |
-| Reroll to targets | On | In character creation, click ability names (or TOTAL below them) to mark targets. With targets marked, the program's own Reroll button (or its key) rolls on quickly, visibly, until every marked value is at least as good as before the click and one is better, and stops there; press Reroll again to improve further. At most 400 rerolls a click; every roll is the program's own. With no target marked, Reroll is the original's single roll. |
-| Party names: rename | On | In character creation, click a name to rename the character. |
-| Auto-enter copy-protection word | Off | The original asks for a word from its manual on the first way down to Level 2 and to Level 7. DeepCrawlerForge shows the word below the screen to click or type; with this on it is entered for you. The check still runs as in the original, so the game is unchanged. |
-| Special quest tracker | On | Below the screen: which levels' special quests are done (read from the levels' own programs). |
-| Exploration status | On | Below the screen: how much of each visited level the party has seen. |
-| Cleric rested notice | On | A message when the cleric in the dwarves' camp is ready to serve again after his service was used. |
-| Companion takes the dropped items | On | When a companion takes a member's place, it picks up the dropped member's items, wields the best weapon, wears what improves its armour and packs the rest; what does not fit stays on the floor. Each move is an ordinary action on the timeline. |
-| Quick stone portals | Off | The stone portal's opening sequence plays quickly. Off, it takes as long as in the original (its delays count the game's clock). |
+| Attack All | On | Adds a button below the movement arrows (Tab on the keyboard). Every ready hand in the front row attacks; back-row members holding a melee weapon step forward for their swing and the formation is put back; then the ranged attacks go. |
+| Auto-enter copy-protection word | Off | On the first way down to Level 2 and to Level 7 the original asks for a word from its manual. DeepCrawlerForge shows that word below the screen to click or type. With this option on, it is typed for you. The check itself still runs as in the original. |
+| Automap + autorun | On | A full map and a small corner map, drawn from the squares the party has actually visited. Click a known square to see the way there; confirm and the party walks it, over known safe squares and through ordinary button doors. It stops at a fight, at your input, at anything in the way, or where the map runs out. PageUp and PageDown (or the arrows beside the level number under the map's X) show the other levels the party has reached. The tab on the corner map's edge slides it out of the way and back; your browser remembers which. With the campaign runner on, the map can also offer the runner's route: see below. |
+| Autosave | On | Saves each game in the browser as you play, every few seconds, each under its own entry, so a new game never replaces another; the last five games are kept. The main menu's Load Game continues the most recent game with its whole timeline, level starts included, and the Load page lists the kept games by level and turn, newest first, to pick from. Off, nothing is saved automatically. Load Game reads the camp's Save Game when it holds a save for this game folder (when both exist, the autosave wins unless the camp save is of the same game at a later turn), else the game folder's own save file. |
+| Cleric ready notice | On | A message when the cleric in the dwarves' camp is ready to help again after you have used his service. |
+| Companion takes the dropped items | On | When a companion takes a member's place, it picks up the items that member left, wields the best weapon, puts on any armour that helps and packs the rest. Whatever does not fit stays on the floor. Each move is an ordinary timeline action. |
+| Edit characters in creation | On | On the party page of character creation, click a name to rename that character. On a finished character's page, EDIT goes back to the stats page (Reroll, Modify, Faces) and REMAKE goes back through race, class and alignment with the current choices already marked; the name is kept, and so is the portrait if the new race and sex allow it. Nothing changes until KEEP; CANCEL (on the Play button while editing) or Esc puts the character back as it was. The original can only delete a character and start over. |
+| Exploration status | On | Shows below the screen how much of each visited level the party has seen. |
+| HP display: click to switch | On | Click a character's hit points to switch between bars and numbers. |
+| Level-up summary | On | When a member gains a level, a page in the game's own frame lists each class and its new level, the hit points gained and the new spell slots at each rank. More turns to the next member, Close shuts it, and on the last page Memorize opens the spell screen. The game's own message still appears, and nothing in the game changes. |
+| Mobile input | Off | Adds an AUTH / MOBILE switch in the corner of the view. MOBILE suits a touch screen: a tap on an item in hand uses it, as a right click does, and a long press picks it up. |
+| Modern keyboard | On | W/S forward and back, A/D strafe, Q/E turn (the arrow keys still work), F1-F6 select a character, Shift+W/A/S/D move the hand and inventory focus, G pick up, place or swap, Shift+G smart pickup, Backspace drop, U use, T throw, M manipulate, Tab Attack All, \` automap, Space live or turn-based, Enter cast the highlighted spell, P items or stats. |
+| Monster hit points | On | Shows each visible monster's hit points above it, as bars or numbers to match the party's display. |
+| Pick up what was thrown | On | Anything the party threw or shot is picked up again when the party walks onto it. When an arrow or other missile goes back into a quiver, that character's inventory opens for a moment so you can see where it went. |
+| Quick stone portals | Off | A stone portal's opening sequence plays fast. Off, it takes as long as in the original (its delays run on the game's clock). |
+| Recasting renews blessings | On | Casting a timed blessing (Bless, Aid and the like) again while it is still running uses the prepared spell and restarts its time, without repeating its one-time effects. With this off the second cast is refused and the spell stays prepared. The original uses up the spell and renews nothing. |
+| Reroll to targets | On | In character creation, click ability names (or TOTAL below them) to mark targets. Reroll (the program's own button or key) then rolls on, visibly, until every marked value is at least as good as before and one is better, and stops; press it again to keep improving. A click rolls at most 400 times, and every roll is the program's own. With no targets marked, Reroll is the original's single roll. |
+| Smart pickup | On | Shift+G puts the item on the floor into the first free pack slot of the character whose inventory is open (or the selected character). If the pack is full nothing happens. |
+| Special quest tracker | On | Shows below the screen which levels' special quests are done, as read from the levels' own scripts. |
+| Spell and condition timers | On | Shows the time left on active spells and conditions on the portraits. An effect with no end of its own (invisibility, for example) shows a full ring; paralysis shows how long it has left. |
+| Timeline | On | Step back and forward through your game, watch it replay, and branch off from any earlier point. Every action is recorded, and the same actions always give the same result. |
+| Turn-based mode | On | The live / turn-based switch (Space). In turn-based play the world waits for you; in live play it moves on every 250 ms, as in the original. Both run on the same turns, so the same inputs give the same game either way. |
+| Wait for moving doors | On | While a door is opening or closing, the game waits it out for you, with the same 250 ms waits you would press yourself. |
+
+### The runner's routes on the map
+
+The map offers the runner's route wherever autorun cannot get there by itself: behind a door autorun cannot open, or on another level. It draws the way and asks HORIZON ROUTE THERE? (or HORIZON ROUTE TO LEVEL n? for a square on another level), with the steps, doors and levels on the way. It only offers a route the runner can walk on every level. With the campaign runner off, the line also says that accepting the route turns it on. Confirm and the runner takes the party there, through stairs and other level changes, fighting when it has to, and stops on the square; if the way turns out to be closed, it stops and tells you. When autorun stops short (a door held by a pressure plate, say), the map opens again with the runner's route to the same square, one click to carry on.
 
 ## Bug fixes
 
@@ -58,135 +68,242 @@ All bug fixes are on in a new Enhanced game.
 
 | Option | In the original | With the fix |
 |---|---|---|
-| Target-abort fix | Cancelling a spell's target selection loses the prepared spell. | The spell stays prepared. |
-| Dead char removal | The last living member can be removed from the party, and play goes on with nobody alive. | The last living member cannot be removed. |
-| Rest food fix | The food a rest should use up is never taken: the check meant to spare a member who wears the sustenance ring is wired so that the whole rest drain never runs. | Resting uses food at the rate and in the amounts the game's own data sets, for every member the original's check does not spare: a member wearing the sustenance ring in a ring slot keeps its food (the check's own answer, confirmed against the original program). A game started before Candidate220 keeps its earlier rest, which used everyone's food. |
-| HP overflow fix | Hit points are stored in a byte that holds at most 127: a character healed or levelled above that wraps around to a negative value and dies. | Hit points above 127 are kept. |
-| Sustenance ring | A worn sustenance ring does not stop the party getting hungry. | A member wearing it in a ring slot does not get hungry while the party walks (and, with the Rest food fix, while it rests). The wearer is found by the original's own rest check. Before Candidate220 the fix looked for the ring by a name no item carries and spared no one; a game started before keeps that. |
-| The first belt slot takes belt items only | The first of the three belt slots takes any item, a body armour included (the two below it take only belt items). | The first belt slot takes what the other two take. |
-| Dead-action fix | A dead or unconscious member still counts for the party's abilities, for example a dead thief still picks locks. | Only members who are up count. |
-| Positional sounds on time | A sound with a place in the dungeon (a monster's step, a distant door) is held back and played with the next such sound or at the end of the game loop's pass. | Each plays at once. |
-| Wand spells at the wand's level | A wand's spell (a magic missile, a fireball, a lightning bolt) takes the wand's power level only while it is cast, then hits with the wielder's own level. | The spell keeps the wand's level. |
-| Potion of Speed works | The potion only tells the drinker it feels fast. | The drinker is hasted, as by the Haste spell. |
-| Presentation freezes fix | While some presentations play (a visible monster's melee attack, among others) the game's single main loop stops, but its clock runs on: nothing moves and no input is read, then every timer that fell due fires at once. | The presentation plays and the world and party go on. |
-| End the game when no one is conscious | The game ends only when a character dies, and monsters attack only conscious characters, so a party that is all unconscious lies there for ever. | The game ends as soon as nobody is conscious. |
-| Declined bones keep the cleric's service | Bringing bones to the cleric in the dwarves' camp and then declining the raised companion loses both the bones and the cleric's service, because both are taken before the question. | Declining keeps the bones and the service. |
+| Allow 10+ flying objects | The original has room for only ten flying objects at once, thrown and fired items and spells together. A throw, a shot, a spell or a trap's dart launched while ten are in the air is lost: a trap's dart never appears, and a thrown item stays in the hand. One Level 8 dart trap launches twelve darts, so two never fly. | Every launch flies, however many objects are already in the air. |
+| Area spell saves count | Against a monster's area spell every member takes half damage, whether the saving throw succeeds or not. | A member who saves takes half; one who fails takes it all. |
+| Cancelled target keeps the spell | Cancelling the choice of a spell's target loses the prepared spell. | The spell stays prepared. |
+| Companion name spelling | One companion's character record spells its name differently from the story text. | The companion takes the story's spelling when it joins. |
+| Companion scores suit its class | One companion's class needs the very ability in which it has its lowest score. | That score is swapped with its highest other score, keeping the character within the original's rules. |
+| Companion sex matches the story | One companion's record gives it the opposite sex to the one its story names. | The companion takes the sex its story names. |
+| Dart trap fix | One dart trap on Level 9 fires its darts from the walls one column beside its own line. Solid stone lies between, so the darts never leave the walls and the trap does nothing. | The trap fires from its own dart holes, so its darts fly down its square's line, as the other traps' darts do. Found by reading the level's traps; the same reading of every level finds no other trap to change. The darts' flight is the one the original game gives a working trap's darts. |
+| Declined bones keep the cleric's service | If you bring bones to the cleric in the dwarves' camp and then decline the raised companion, you lose both the bones and the cleric's service, because both are taken before he asks. | Declining keeps the bones and the service. |
+| Disintegrate saves count | A monster's disintegrate rolls a saving throw for the first member it reaches and then ignores it: that member always turns to dust, whatever its class, level or roll. | The saving throw counts. A member who saves is passed over and the spell moves on to the next. The first who fails turns to dust, and if every member it reaches saves, nobody does. |
+| Elves' bonus with swords and bows | The manual gives elves +1 to hit with swords and bows, but the original never adds it. | Elves get +1 to hit with swords and bows. |
+| Enchanted items glow under Detect Magic | Some items the game names with a plus (a +1 rock, a +4 dart) are not marked as magical in the item file, so Detect Magic does not show them, although their bonus counts. | They glow. |
+| End the game when no one is conscious | The game ends only when a character dies, and monsters attack only conscious characters, so a party that is entirely unconscious lies there for ever. | The game ends as soon as nobody is conscious. |
+| Fallen members don't count | Dead or unconscious members still count for the party's abilities: a dead thief still picks locks, and a cleric at 0 hit points still casts cures during a rest (on itself too). | Only members who are up count, and only they heal at rest. |
+| First belt slot takes belt items only | The first of the three belt slots takes any item, even body armour; the two below it take belt items only. | The first belt slot takes what the other two take. |
+| Hit points above 127 | Hit points are kept in a byte that holds at most 127. A character healed or levelled above that wraps round to a negative value and dies. | Hit points above 127 are kept. |
+| Item icons in all their colours | An item picture with more colours than the game's shape table holds loses the extra ones; they are drawn see-through (four pixels of one axe icon). | Every colour of the picture is drawn. Checked against the original game's party pages. |
 | Items on the cursor count for encounters | When an encounter asks whether the party has an item (a potion, an egg, bones), only the packs are searched. | An item held on the cursor counts too. |
-| Companion names as in the story text | One companion's character record spells its name differently from the story text. | The companion takes the story's spelling when it joins. |
-| Area spell saves count | Against a monster's area spell every member takes half damage, whether the saving throw succeeds or not. | A member who saves takes half; one who fails takes all of it. |
-| Companion sex as the story text names it | One companion's record has the other sex than its story names. | The companion takes the sex its story names. |
-| Companion abilities in their places | One companion's class requires an ability in which it has its lowest score. | That score is exchanged with its highest other score, within the original's rules for a valid character. |
-| Thieves search every slot | A level script that steals a small item starts at a random slot, and its highest start lies past the last slot, so the last ring slot is never reached. | Every slot can be searched. |
-| Large monsters cast from the front | A monster that fills its whole square casts its spell from the square's north-west quarter, so one facing south or east sends it a step later than one facing north or west. | It casts from the front of its square, whichever way it faces. |
-| Items appear on a full item table | When every item record is in use (a long game with many traps and kills), new items (monster loot, items made by traps and scripts) are not created, so later loot is lost. | They are created. A save exported for the original game keeps the party's items first and leaves extra floor items out. |
-| Enchanted items glow under Detect Magic | Some items that the game names with a plus (a +1 rock, a +4 dart) are not marked as magic in the item file, so they do not glow under Detect Magic, although their bonus counts. | They glow. |
-| Magic weapons add their bonus to hit | The hit roll adds a weapon's magic bonus only for three item types (two kinds of sword among them, no missile), in melee and when something is thrown or fired: a magic axe, dagger, mace or halberd, and a magic arrow or dart, hit no better than plain ones (their bonus still adds to the damage). The magic bonus of the bow or sling that fires a missile is never used. | As in the second edition's rules: every magic weapon adds its bonus to the hit roll, in melee and thrown or fired, and so does the launcher that fired a missile. Damage is unchanged. |
-| Multiclass saves use the best class | A character with two or three classes makes every saving throw as its first class, at its first class's level: a fighter/cleric saves as a fighter even where a cleric's save is better. | It saves with the best of its classes, each at its own level, with the same single roll. |
+| Keep the last living member | The last living member can be removed from the party, and play goes on with nobody alive. | The last living member cannot be removed. |
+| Large monsters cast from the front | A monster that fills its whole square casts its spell from the square's north-west quarter, so one facing south or east casts a step later than one facing north or west. | It casts from the front of its square, whichever way it faces. |
+| Magic weapons add their bonus to hit | The hit roll uses a weapon's magic bonus only for three item types (two kinds of sword among them, and no missile). A magic axe, dagger, mace or halberd, or a magic arrow or dart, hits no better than a plain one, although the bonus still adds to the damage. The bonus of the bow or sling firing a missile is never used. | Every magic weapon adds its bonus to the hit roll, in melee and when thrown or fired, and so does the launcher, as the second edition's rules have it. Damage is unchanged. |
+| Multiclass hit points keep the remainder | Multiclass characters divide each level's hit-point roll among their classes, and the original drops the fraction every time, so they end up with fewer hit points than they should. | The fraction is kept and added at the next level-up. |
+| Multiclass saves use the best class | A character with two or three classes makes every saving throw as its first class, at that class's level: a fighter/cleric saves as a fighter even where a cleric's save would be better. | It saves with the best of its classes, each at its own level, with the same single roll. |
+| New items on a full item table | When every item record is in use (in a long game with many traps and kills), no new item can be made: monster loot and items made by traps and scripts are lost. | They are made. A save exported for the original game keeps the party's items first and leaves out extra floor items. |
+| No freezes during animations | While some animations play (a visible monster's melee attack, among others), the game's main loop stops but its clock runs on: nothing moves and no input is read, and then every timer that fell due fires at once. | The animation plays while the world and the party go on. |
+| Party spells last for every caster | When a second member casts the same party spell while the first cast is still running, the spell ends for everyone when the first cast runs out, though the second still has time left (checked in the original game with two casters, one after the other). | The spell lasts until the later cast runs out. |
+| Positional sounds on time | A sound with a place in the dungeon (a monster's step, a distant door) is held back and played together with the next such sound or at the end of the game loop's pass. | Each sound plays straight away. |
+| Potion of Speed works | The potion only tells the drinker that it feels fast. | The drinker is hasted, as by the Haste spell. |
+| Resting healers wait only for themselves | During a rest, a cleric whose cures are still coming back ends the healing turn, so the clerics after it in the party do not heal either. A starving cleric's cures never come back, so it blocks the others for the whole rest. | Each cleric waits only for its own cures; the ones after it heal as usual. Checked against the original's rest. |
+| Resting uses food | The food a rest should use up is never taken: the check meant to spare a member who wears the sustenance ring is wired so that the whole drain is skipped. | A rest uses food at the rate and in the amounts the game's own data sets, for every member the original's check does not spare (a member wearing the sustenance ring in a ring slot keeps its food). Games started with a version before 0.220 keep the rest they were recorded with. |
+| Spells as in the manual | Magic Missile and Acid Arrow make one roll and multiply it, one missile or attack short of the manual from 3rd level. Flame Arrow multiplies its 5d6 by the caster's full level, Ice Storm multiplies one d6 by the level, Fireball and Lightning Bolt roll one d6 times the level with no cap, and a large result wraps round in a single byte, even to a negative number that heals the monster. Flame Blade deals 5-8. Magical Vestment's armour class gets one worse for every three levels above 5th. | Spells follow the manual: Magic Missile fires one missile per two levels (2-5 each); Acid Arrow attacks once more for every three levels (2-8 each); Flame Arrow deals 3-30, doubled from 10th level; Ice Storm 3-30, reaching any visible target from 10th level; Fireball and Lightning Bolt 1d6 per level up to 10th; no damage wraps round or heals the monster; Flame Blade deals 7-10; and Magical Vestment gives AC 4 from 6th level, AC 3 from 9th and AC 2 from 12th. |
+| Sustenance ring | A worn sustenance ring does not stop the party getting hungry. | A member wearing it in a ring slot does not get hungry while the party walks (and, with Resting uses food on, while it rests). The wearer is found by the original's own rest check. Games started with a version before 0.220 keep the earlier behaviour. |
+| Thieves search every slot | A level script that steals a small item starts at a random slot, and its highest starting point lies past the last slot, so the last ring slot is never reached. | Every slot can be searched. |
+| To-hit improves by class as in the rules | A cleric's chance to hit improves every level and a fighter's only two points in three levels: the four rates are given to the wrong classes | Fighters, paladins and rangers improve one point a level, clerics two points in three levels, thieves one in two, mages one in three |
+| Wand spells at the wand's level | A wand's spell (a magic missile, a fireball, a lightning bolt) uses the wand's power level only while it is cast; when it hits, it uses the wielder's own level. | The spell keeps the wand's level. |
 
 ## Restored content
 
-Content that exists in the game's files but cannot be reached or does not work in the original.
+Things the game's files contain but the original never lets you reach, or that do not work in it.
 
 | Option | Default | What it does |
 |---|---|---|
-| Burning Hands | On | A Burning Hands scroll at a hidden place in the dungeon. |
-| Restored ending | On | The ending the game's files hold but never play. The end monster, killed on its trap, gives its experience and leaves a gem that the original references but never places; the region the original seals behind the party opens again. The party carries the gem via the portal network back to the hub, where it opens the one portal no other item opens, into a closed part of the second level; its ladder leads up to the dead end before the rubble of the dungeon's entrance. Facing the rubble there, the party sees the opening sequence of the intro play backwards (the rocks rise back into the roof and the entrance opens) with the intro's music, then the original's closing pages and, when every level special is done, its bonus page, and the end-of-game menu: save the game (DeepCrawlerForge's save, the timeline or the original game's save file), continue into the second game with the party (in a build that includes the second game), or return to the main menu. The same menu follows the original ending. |
-| Read Magic | On | The unfinished Read Magic spell (it reads the party's wands), and its scroll at a hidden place. |
-| Knock | On | The unfinished Knock spell (it opens the locked door or lock in front of the party), and its scroll beside the first mage scroll of its level. |
-| Stinking Cloud | On | The empty Stinking Cloud spell (a lingering cloud that holds monsters), and its scroll at a hidden place. |
-| Cloudkill | On | The empty Cloudkill spell (a lingering poison cloud), and its scroll at a hidden place. |
-| Lightning protection | On | The empty cleric spell that guards against lightning: the caster takes no lightning damage while it lasts. |
-| Companion class from the bones | On | A companion whose bones lie with an item that character creation gives to one class only, and who meets that class's requirements, joins as that class (one fighter's bones lie with a paladin's holy symbol). |
-| Hub cheer | On | The hub's figure in a pose the original carries in its encounter picture sheet and never draws (the arms raised): on the page where the party hands over the item the hub asks for, the figure raises its arms, and the hub's kin in view cheer, raised and lowered by turns with the game clock, until the party leaves its square. A display option: it does not touch the game's state. |
+| Burning Hands | On | A Burning Hands scroll, placed at a hidden spot in the dungeon. |
+| Cloudkill | On | The Cloudkill spell, empty in the original, works as the AD&D rules describe: a poison cloud fills the two squares in front of the party and drifts one square further away each round until a wall stops it, for one round per caster level. Monsters of 4 Hit Dice or less die, those of 5 or 6 must save or die, stronger ones take poison damage each round; magic resistance protects, and anyone in the cloud is affected, the party included. It is drawn as a drifting green cloud. Its scroll lies on the restored ending's way back to the surface, so it can be found only with Restored ending on (a game started with an earlier version keeps the scroll at its earlier hidden spot). |
+| Companion class from the bones | On | A companion whose bones lie next to an item that character creation gives to one class only joins as that class, if it meets the class's requirements (one fighter's bones lie with a paladin's holy symbol). |
+| Hub cheer | On | In the dwarves' camp, on the page where the party hands over the item the dwarves asked for, the figure in the encounter picture raises his arms (a pose the picture sheet holds but the original never draws), and the dwarves in view cheer, raising and lowering their arms in time with the game clock until the party leaves the square. Display only: the game itself is not touched. |
+| Knock | On | The unfinished Knock spell works (it opens the locked door or lock in front of the party without using up a key; at a lock it shows the game's own message for a picked lock), and its scroll lies in the same hidden room as the other restored scrolls. |
+| Lightning protection | On | The cleric spell against lightning, empty in the original, works as the game's manual describes: the cleric chooses a member. On the cleric it absorbs lightning damage up to ten times the cleric's level; on anyone else it halves lightning damage. It lasts as long as Protection from Evil. |
+| Read Magic | On | The unfinished Read Magic spell works (it reads the party's wands), and its scroll is placed at a hidden spot. |
+| Restored ending | On | The ending the game's files hold but never play. The end monster, killed on its trap or in a fight, gives its experience and leaves a gem the original mentions but never places, and the area the original seals behind the party opens again. Through the stone portals the party takes the gem back to the dwarves' camp, where it opens the one portal no other item opens, into a closed part of Level 2. A ladder there leads up to the dead end in front of the rubble at the dungeon's entrance. Facing the rubble, the party sees the intro's opening play backwards (the rocks rise back into the roof and the way out opens) to the intro's music. Then come the original's closing pages, its bonus page if every level's special quest is done, and the end-of-game menu: save the game (as a DeepCrawlerForge save, a timeline or the original's save file), continue into the second game with this party (in a build that includes it), or go back to the main menu. The original ending ends with the same menu. |
+| Stinking Cloud | On | The Stinking Cloud spell, empty in the original, works (a lingering cloud on the square in front of the party that holds monsters in place, drawn as a drifting yellow cloud), and its scroll is placed at a hidden spot. |
 
 ## Extended content
 
-Options that build on the original's design.
+New rules written in the spirit of the original. They change the game's balance, so leave them off for the game as it was.
 
 | Option | Default | What it does |
 |---|---|---|
-| Cleric rests at story events | On | The cleric in the dwarves' camp is ready to serve again when the prince returns and when the king is healed (the original renews him only when you walk away and come back). |
-| Bribed patrol carries the eggs | On | The patrol keeps the eggs it takes as a bribe, and they fall where its leader dies (the original deletes them). |
-| Cleric's heal cures the whole party | On | The healing of the cleric in the dwarves' camp cures poison and paralysis of every member (the original cures only the members it reaches before its healing runs out). |
-| Balanced Stoneskin | Off | Stoneskin lasts ten minutes per caster level, cannot be cast again on a member who still has charges, ends when the party rests and can be dispelled. In the original its charges last until monsters knock them away, which, with no material cost and charges that survive rest, is close to permanent protection. Needed to carry Stoneskin into the second game. |
-| Stash beyond the stone portals | On | When a stone portal opens you may step into a small room between its two ends and leave items there; they always follow you to your current level. The same stone opens either portal of the room. |
+| 2e rules for Disintegrate | On | A member killed by a monster's disintegrate turns to dust, as in the second edition's rules. Raise Dead fails on them, by spell or scroll, with the game's own message for a raise that has no effect. The cleric in the dwarves' camp can still raise them, and that clears the dust. With Spell and condition timers on, the portrait shows a full ring. In the original a disintegrated member is an ordinary dead member that Raise Dead raises. |
+| Balanced Stoneskin | Off | Stoneskin lasts ten minutes per caster level, cannot be cast again on a member who still has charges, ends when the party rests, and can be dispelled. In the original its charges last until monsters knock them off; with no material cost and charges that survive a rest, that is close to permanent protection. Needed to carry Stoneskin into the second game. |
+| Bribed patrol carries the eggs | On | The patrol keeps the eggs it takes as a bribe, and they drop where its leader dies (the original simply deletes them). |
+| Cleric rests at story events | On | The cleric in the dwarves' camp is ready to help again when the prince returns and when the king is healed. The original renews him only when you walk away and come back. |
+| Cleric's heal cures the whole party | On | The healing from the cleric in the dwarves' camp cures poison and paralysis for every member. The original cures only the members it reaches before its healing runs out. |
+| More companions | On | Two characters you meet in the dungeon, whom the original only lets you fight or let go, can join the party instead: one a mage, the other a fighter/thief with lock picks. Each is made with character creation's own rules at about your party's experience (the fighter/thief with the highest constitution her race allows), with a portrait taken from the encounter picture and gear copied from the game's own items. A full party is asked whom to drop, as with the game's own companions. Exported saves keep them, with the closest of the game's own faces. |
+| Stash beyond the stone portals | On | When a stone portal opens you can step into a small room between its two ends and leave items there. They always follow you to the level you are on. The same stone opens either portal of the room. |
+| Thief's eye | On | A conscious thief in the party (any member whose class can pick locks, by the original's own rule) may spot what the original never shows: teleporters, spinners and step triggers on squares that look like plain floor; traps (squares that hurt the party, shoot at it or call up a monster, also on a visible plate); illusionary walls; and small buttons in a wall. A feature can be spotted once it is in view. The chance is the thief's chance of picking a lock, one try per feature at each of the thief's levels, so a thief who missed something looks again after the next level. A find is announced once in the message window ("... notices a hidden teleporter.") and stays marked on the map, even on a square the party has not walked: a diamond on the square for a floor feature (violet a teleporter, teal a spinner, red a trap, yellow a pressure plate), a dashed line along an illusionary wall, a small square at a button or trapped switch. Each try's result is fixed by the game's seed, so loading a save does not give a fresh try. |
 
 ## Tools & automation
 
 | Option | Default | What it does |
 |---|---|---|
-| Campaign seed | Off | Controls to choose or reuse the seed of a deterministic campaign. |
-| Campaign runner | On | Hand the game to the runner (Horizon): it plays on, for example to the start of a level, and stops at once when you take over. Its moves are ordinary timeline actions, so they can be rewound like your own. While you play, it prepares in the background (in its own copy of the game, paced by the game's clock), so when you hand it the game or it enters a level it has prepared, its first move comes in seconds instead of about a minute. The eye at the top of the view shows it: sparkles turn around the eye while the runner prepares, and it flashes when the runner is ready. Click the eye while it sparkles and the runner starts by itself at the flash (click again to cancel). Once started, the runner plans in the background in most situations, including fights, traps, item drops and map walks, so the view keeps moving while it thinks. With the Rest food fix on, a rest costs food, and the runner rests only for what a rest buys: it rests for a member at or under half its hit points, or for spells once at least half of the party's prepared spells are spent and the food it carries (the members' own and the food in the packs) would stay at or above half a full stomach per member after the rest; it stops resting once the spells are back and nobody is at or under half, leaving the rest of the wounds to the healers' spells. Without the fix, rests cost no food and it rests as before. The runner sees the party's food as a whole: the members' own, the food in the packs, what a rest will cost, and the food spells. When someone is hungry and a food spell is ready, it casts the spell, which feeds everyone, before anyone eats a ration; a rest that is preparing a food spell counts as food on the way. When food runs short and nobody has a food spell prepared, it plans one for a caster who knows it and can cast it (holding the item that caster casts through), but only when that caster would rest anyway: committing a spell plan clears the caster's prepared spells, as the game's own camp does. On its way to another level it takes the stone portals when they make the way shorter by levels: those whose keys the party carries, and one whose key lies on the current level within reach (it fetches that key first, from the floor or from a wall niche). |
-| Runner does special quests | On | The runner finishes each level's special quest when it can: it reads the quest from the level's own programs, tries the steps out in reversible probes and plays them with ordinary actions. It also walks back to a level it left with its quest open. When a step needs an item left on a pressure plate as a weight, it leaves the item the party can best spare (a spare of a common kind first), never the remains of a companion a cleric service could raise, a scroll a cleric of the party cannot yet pray for, or the only copy of a scroll a later mage may still need. |
-| Use the latest rules in this game | On | A game started before some corrections of the original's rules (each checked against the original) takes them at your first action after you load it, and a message says how many were taken; switched on during a game, it takes them at once. The change is recorded on the timeline. Off: a game keeps the rules it was recorded with. A new game always has them all. Never used by the Campaign runner. |
+| Campaign runner | Off | Hands the game to the runner, Horizon. It plays on (to the start of the next level, for example) and stops the moment you take over. Its moves are ordinary timeline actions, so you can rewind them like your own. The eye at the top of the view shows its state (with the option off there is no eye); how it plays is described below. |
+| Campaign seed | Off | Shows the current campaign's seed (with a copy button) on the start page and in the view, and lets you type the seed for your next new game, so a campaign can be started again from the same seed. |
+| Runner does special quests | On | The runner also does each level's special quest when it can. It reads the quest from the level's own scripts, tries the steps out in probes that are undone afterwards, and then plays them as ordinary actions. It goes back to a level it left with the quest still open. When a step needs an item left on a pressure plate as a weight, it leaves the item the party can best spare (a spare of a common kind first), and never the remains of a companion a cleric could raise, a scroll none of the party's clerics can pray for yet, or the only copy of a scroll a mage may still need. |
+| Runner farms experience | On | When the party is clearly weaker than a level's monsters, the runner waits at a spot where they keep coming and fights them for experience until the party reaches those monsters' level. Off: the runner never farms. |
+| Runner replaces your characters | Off | The runner may take a better companion in place of a character you created, as long as the party keeps a healer and two front-line fighters. Off: it only ever replaces another companion. |
+
+### How the campaign runner plays
+
+- **Getting ready.** While you play, the runner prepares in the background (in its own copy of the game, paced by the game's
+  clock), so when you hand it the game, or it enters a level it has prepared, its first move comes within seconds rather than
+  about a minute. Sparkles circle the eye while it prepares, and the eye flashes when it is ready. Click the eye while it
+  sparkles and the runner starts by itself at the flash; click again to cancel. Once it is playing it keeps thinking in the
+  background through fights, traps, item drops and map walks, so the view keeps moving.
+- **Resting.** With Resting uses food on, a rest costs food, so the runner rests only when it buys something: for a member at
+  or under half hit points, or for spells once at least half of the party's prepared spells are spent and the food carried
+  would still leave half a full stomach per member afterwards. It stops once the spells are back and nobody is at or under
+  half, and leaves the rest of the healing to spells. When food is short it rests for wounds alone only if a cleric with food
+  has a cure ready or coming back, or a member with food is down to a quarter of its hit points. Without the fix rests cost no
+  food and it rests as freely as before.
+- **Food.** It counts the party's food as a whole: what the members have eaten, the food in the packs, what a rest will cost
+  and the food spells. When someone is hungry and a food spell is ready, it casts that (which feeds everyone) before anyone eats
+  a ration, and a rest that is bringing back a food spell counts as food on the way. If nobody has a food spell prepared, it
+  plans one for a caster who knows it, but only when that caster would rest anyway, because changing a caster's spells clears
+  its prepared ones, as the game's own camp does. A starving party keeps resting while the rest still heals someone or brings
+  spells back, answering the starving question with yes, and stops a rest in which nothing improved for eight hours. Short of
+  food, it feeds the clerics first (a starving cleric memorizes nothing and holds up the other healers), then the casters
+  waiting for spells, then the rest, and it feeds the party before walking on. Rations a level's special quest needs are kept,
+  and eaten only by a starving cleric or a starving member down to a quarter of its hit points, when no food spell is on the
+  way. A hungry party fetches the food lying on its level, even beyond a trap square that has already gone off.
+- **Weapons.** While monsters are within reach of a launcher, a member holding one keeps it in hand, instead of swapping
+  between launcher and melee weapon each time a monster steps in and out of the line of fire.
+- **Travel.** On the way to another level it uses the stone portals when they save levels: those whose keys the party carries,
+  and one whose key lies within reach on the current level (it fetches that key first, from the floor or a wall niche). It
+  picks up a portal key it passes even before a portal needs it, and takes what lies in a wall niche or on its own square before
+  walking away, unless a monster is close or the packs are full.
+- **Webs.** A web across a corridor is a way for the runner, not a wall: when its walk leads through one, it cuts the web with
+  a melee attack and walks on (waiting a few moments if nobody can strike yet). A web that grows back is cut again.
+- **Companions.** It walks to a companion the current level offers and takes it on if the party has room, or in place of
+  another companion if the newcomer is worth more to the party. Worth is measured the same way for every class: hit points,
+  level, abilities, spell slots, fighting and armour. On top of that the party's only healer, its first two front-line
+  fighters and its first other spell-caster count extra, and a third such spell-caster or a fourth fighter counts less. It
+  never gives up the party's only healer or its second front-line fighter, and it never replaces a character you created
+  unless "Runner replaces your characters" is on.
+- **Levelling.** When the party is clearly too weak (monsters that keep coming back on a level it has reached have two hit
+  dice more than the party's middle level), it gains levels where those monsters return before going on. It gives up a walk
+  that stops getting closer.
+- **Caution.** It does not walk past a monster it cannot beat in melee to fetch an item, and it does not wait or walk in the
+  straight line of a monster that attacks from a distance. It fights a spellcasting monster from the square next to it, or
+  keeps out of its line: it does not stand two or three squares in front of it, where the monster's spells reach the party
+  but the party's weapons cannot reach the monster. Before it steps onto a square that fires at the party, it
+  prepares: it steps out of the path of anything already flying at it, rests first if someone is hurt and nothing hostile is
+  near, and casts the protective spells it has. It then tries the crossing out in a copy of the game that is thrown away; if
+  someone would fall or be left nearly dead, it does not cross for anything optional (an item, levelling, exploring), only
+  for what the game needs. It does not lie down to rest in the path of something flying toward it.
+- **Raising the dead.** When a member dies, it reads a Raise Dead scroll the party carries on them; without one, it first fetches
+  the nearest such scroll it can reach.
+- **Puzzles with several parts.** A door that two pressure plates open together gets an item on each plate; if the door stays
+  open once opened and the party has no spare item of the right kind, it lays its own weapons and picks them up again when the
+  door is open. Wall sockets that open a way only when all of them are filled are filled together once the party carries an
+  item for each, and none is emptied before the way opens; when emptying them is the level's special quest, it empties them
+  afterwards. Before taking stairs to another level, it checks that the square it lands on leads to where it is going. On
+  these walks it keeps to the same care as elsewhere: it goes around a trap or a square something is flying over, or prepares
+  before crossing when there is no way around.
+- **Levelling in place.** While it waits for monsters to come back, it steps aside and back on the same square (sideways where
+  the square has a wall behind it). It stops after a long stretch in which nobody gains experience.
+- **Speed.** The runner plays at the timeline's speed: one step every quarter of a second at 1x, faster at 2x to 10x. A step
+  that takes no game time (a cast's flash, an item moved between hands) follows the step before it at once. The pips under
+  the eye show the speed (one for 1x, five for 10x). Right-click the eye (or hold a finger on it) for the next speed, or turn
+  the mouse wheel over it; the timeline's speed button sets the same speed. Click the eye to start or stop the runner.
+
+## New party
+
+The Enhanced start screen's New Party menu offers three ways to make the party. These are not options: you choose one each
+time.
+
+- **Manual party:** the original's character creation, with the Enhanced controls (reroll to targets, renaming, editing a
+  finished character).
+- **Smart party:** two fighters or paladins in front, a cleric and a mage behind, each with a single class and a race and
+  alignment the original allows for that class alongside the members before it. Each member is the best of up to 1,000 of
+  the original's rerolls for its class, judged first by the class's most important ability, then by hit points, then by the
+  other abilities the class requires. Classes, races, alignments and requirements are all read from the game.
+- **Random party:** four characters of random race, class and alignment, as the original allows, rolled once.
 
 ## Option keys
 
-For the build check and for reading saved settings, each option's key (and its short title in the in-game menu, where it has one):
+Each option's key, used by saved settings and by the release check, with its shorter title in the camp's menu where it has
+one, group by group in the menu's order. Keys never change, so a saved setting keeps working when an option is renamed.
 
 | Key | Option | Menu title |
 |---|---|---|
-| `automap` | Automap + autorun |  |
-| `timeline` | Timeline |  |
-| `enemyHp` | Enemy HP |  |
-| `turnBased` | Turn-based mode |  |
 | `attackAll` | Attack All |  |
-| `modernKeyboard` | Modern keyboard |  |
-| `smartPickup` | Smart pickup |  |
-| `showMobileInputToggle` | Mobile input |  |
-| `fixDuplicateBuffCast` | Buff refresh |  |
-| `autoWaitDoorMovement` | Door auto-wait |  |
-| `directHpToggle` | Direct HP toggle |  |
-| `levelUpDialog` | Level-up summary |  |
-| `autoPickupLaunched` | Thrown auto-pickup |  |
-| `effectTimers` | Effect timers |  |
-| `chargenAutoroll` | Reroll to targets |  |
-| `partyNameEdit` | Party names: rename |  |
 | `autoEnterProtectionWord` | Auto-enter copy-protection word | Auto copy protection |
-| `questTracker` | Special quest tracker |  |
-| `explorationStatus` | Exploration status |  |
-| `clericRestNotice` | Cleric rested notice |  |
+| `automap` | Automap + autorun |  |
+| `autosave` | Autosave | Autosave |
+| `clericRestNotice` | Cleric ready notice |  |
 | `companionTakesItems` | Companion takes the dropped items | Companion takes items |
+| `partyNameEdit` | Edit characters in creation | Edit characters |
+| `explorationStatus` | Exploration status |  |
+| `directHpToggle` | HP display: click to switch | HP display switch |
+| `levelUpDialog` | Level-up summary |  |
+| `showMobileInputToggle` | Mobile input |  |
+| `modernKeyboard` | Modern keyboard |  |
+| `enemyHp` | Monster hit points |  |
+| `autoPickupLaunched` | Pick up what was thrown | Pick up thrown |
 | `quickStonePortals` | Quick stone portals |  |
-| `fixSpellTargetAbort` | Target-abort fix |  |
-| `fixZeroLivingRemoval` | Dead char removal |  |
-| `fixRestFoodConsumption` | Rest food fix |  |
-| `fixHpOverflow` | HP overflow fix |  |
-| `fixSustenanceRing` | Sustenance ring |  |
-| `fixDeadActions` | Dead-action fix |  |
-| `fixDeferredPositionalSound` | Positional sounds on time | Sounds on time |
-| `fixItemSpellLevel` | Wand spells at the wand's level | Wand spell level |
-| `fixSpeedPotion` | Potion of Speed works |  |
-| `fixPresentationFreezes` | Presentation freezes fix | Animation freeze fix |
-| `fixUnconsciousDefeat` | End the game when no one is conscious | Unconscious defeat |
-| `fixDeclinedBones` | Declined bones keep the cleric's service | Declined bones fix |
-| `fixHeldItemCounts` | Items on the cursor count for encounters | Cursor items count |
-| `fixCompanionNameSpelling` | Companion names as in the story text | Companion names |
+| `fixDuplicateBuffCast` | Recasting renews blessings | Recast renews |
+| `chargenAutoroll` | Reroll to targets |  |
+| `smartPickup` | Smart pickup |  |
+| `questTracker` | Special quest tracker |  |
+| `effectTimers` | Spell and condition timers | Spell timers |
+| `timeline` | Timeline |  |
+| `turnBased` | Turn-based mode |  |
+| `autoWaitDoorMovement` | Wait for moving doors |  |
+| `fixFlyingObjectLimit` | Allow 10+ flying objects | 10+ flying objects |
 | `fixAreaSpellSave` | Area spell saves count | Area spell saves |
-| `fixCompanionSex` | Companion sex as the story text names it | Companion sex |
-| `fixCompanionAbilities` | Companion abilities in their places | Companion abilities |
-| `fixStealSmallItemSlots` | Thieves search every slot | Thieves search slots |
-| `fixWholeCellCastStart` | Large monsters cast from the front | Large monster casts |
-| `fixFullItemTable` | Items appear on a full item table | Full item table fix |
+| `fixSpellTargetAbort` | Cancelled target keeps the spell | Cancel keeps spell |
+| `fixCompanionNameSpelling` | Companion name spelling | Companion names |
+| `fixCompanionAbilities` | Companion scores suit its class | Companion scores |
+| `fixCompanionSex` | Companion sex matches the story | Companion sex |
+| `fixTrapLaunchLine` | Dart trap fix |  |
+| `fixDeclinedBones` | Declined bones keep the cleric's service | Declined bones |
+| `fixDisintegrateSave` | Disintegrate saves count | Disintegrate saves |
+| `fixElfWeaponBonus` | Elves' bonus with swords and bows | Elf weapon bonus |
 | `fixEnchantedGlow` | Enchanted items glow under Detect Magic | Enchanted glow |
+| `fixUnconsciousDefeat` | End the game when no one is conscious | Unconscious defeat |
+| `fixDeadActions` | Fallen members don't count | Fallen don't count |
+| `fixFirstBeltSlot` | First belt slot takes belt items only | First belt slot |
+| `fixHpOverflow` | Hit points above 127 |  |
+| `fixIconColours` | Item icons in all their colours | Icon colours |
+| `fixHeldItemCounts` | Items on the cursor count for encounters | Cursor items count |
+| `fixZeroLivingRemoval` | Keep the last living member | Keep last member |
+| `fixWholeCellCastStart` | Large monsters cast from the front | Large monster casts |
 | `fixMagicLauncherProjectileHit` | Magic weapons add their bonus to hit | Weapon hit bonus |
+| `fixMulticlassHpRemainder` | Multiclass hit points keep the remainder | Multiclass HP |
 | `fixMulticlassSaves` | Multiclass saves use the best class | Multiclass saves |
-| `fixFirstBeltSlot` | The first belt slot takes belt items only | First belt slot fix |
+| `fixFullItemTable` | New items on a full item table | Full item table |
+| `fixPresentationFreezes` | No freezes during animations | Animation freezes |
+| `fixGlobalFlagHold` | Party spells last for every caster | Party spell recasts |
+| `fixDeferredPositionalSound` | Positional sounds on time | Sounds on time |
+| `fixSpeedPotion` | Potion of Speed works |  |
+| `fixRestHealerWait` | Resting healers wait only for themselves | Healers wait alone |
+| `fixRestFoodConsumption` | Resting uses food |  |
+| `fixSpellsManual` | Spells as in the manual | Spells per manual |
+| `fixSustenanceRing` | Sustenance ring |  |
+| `fixStealSmallItemSlots` | Thieves search every slot | Thieves search slots |
+| `fixToHitProgression` | To-hit improves by class as in the rules | To-hit by class |
+| `fixItemSpellLevel` | Wand spells at the wand's level | Wand spell level |
 | `burningHands` | Burning Hands |  |
-| `restoredEnding` | Restored ending |  |
-| `restoreReadMagic` | Read Magic |  |
-| `restoreKnock` | Knock |  |
-| `restoreStinkingCloud` | Stinking Cloud |  |
 | `restoreCloudkill` | Cloudkill |  |
-| `restoreProtectLightning` | Lightning protection |  |
 | `restoreCompanionClass` | Companion class from the bones | Companion class |
 | `restoreHubCheer` | Hub cheer |  |
-| `clericStoryRest` | Cleric rests at story events | Cleric story rests |
-| `patrolCarriesEggs` | Bribed patrol carries the eggs | Patrol carries eggs |
-| `clericCuresAll` | Cleric's heal cures the whole party | Cleric heals party |
+| `restoreKnock` | Knock |  |
+| `restoreProtectLightning` | Lightning protection |  |
+| `restoreReadMagic` | Read Magic |  |
+| `restoredEnding` | Restored ending |  |
+| `restoreStinkingCloud` | Stinking Cloud |  |
+| `disintegrate2e` | 2e rules for Disintegrate | 2e Disintegrate |
 | `balancedStoneskin` | Balanced Stoneskin |  |
+| `patrolCarriesEggs` | Bribed patrol carries the eggs | Patrol carries eggs |
+| `clericStoryRest` | Cleric rests at story events | Cleric story rests |
+| `clericCuresAll` | Cleric's heal cures the whole party | Cleric heals party |
+| `moreCompanions` | More companions | More companions |
 | `portalStash` | Stash beyond the stone portals | Portal stash |
-| `campaignSeed` | Campaign seed |  |
+| `thiefDetection` | Thief's eye | Thief's eye |
 | `campaignRunner` | Campaign runner |  |
+| `campaignSeed` | Campaign seed |  |
 | `runnerSpecialQuests` | Runner does special quests | Runner quests |
-| `adoptLatestRules` | Use the latest rules in this game | Use latest rules |
+| `runnerLevelling` | Runner farms experience | Runner levelling |
+| `runnerReplacesCreated` | Runner replaces your characters | Runner swaps party |

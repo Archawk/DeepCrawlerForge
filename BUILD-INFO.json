@@ -1,10 +1,10 @@
 {
   "schema": "dcf-public-build-info-v1",
   "status": "RELEASE",
-  "release": "Dev95SX-Candidate221",
-  "version": "0.221.0",
-  "releaseDate": "2026-10-18",
-  "buildId": "H10-B2R79-Dev95SX-Candidate221",
+  "release": "1.0.0",
+  "version": "1.0.0",
+  "releaseDate": "2026-12-07",
+  "buildId": "1.0.0",
   "edition": "public",
   "profiles": [
     "authentic",
@@ -33,12 +33,12 @@
     "frontierLevelNotice": "Level {level} is still being certified."
   },
   "identity": {
-    "masterHtmlSha256": "650a4161849a6090c3a7bef32a6abdb0c48e4ccdde78df64a15ca6225822ba55",
-    "indexHtmlSha256": "3501e51cebd97d0ece466f67df1a70a68b94cb050766e6c10af7ee7b5d8ed2ef",
+    "masterHtmlSha256": "3b9a10fda8104ca5e8210b41b487468c675f16372eccbc4346237d12b07efb42",
+    "indexHtmlSha256": "f997b05cddc02799e96d3b7492b70a54b3b171ff51570e8ef93dc1e63470f419",
     "transform": "legacy-anchored-v1"
   },
   "verification": {
-    "fullRegression": "1277 tests: 974 pass, 0 fail, 303 skipped",
+    "fullRegression": "1856 tests: 1418 pass, 0 fail, 438 skipped",
     "mountedStartup": "28/28 PASS",
     "publicSmoke": "PASS",
     "cleanAudit": {
@@ -46,7 +46,7 @@
       "prohibitedPayloads": 0,
       "exactHashCollisions": 0,
       "verbatimSourceText": {
-        "accepted": 8,
+        "accepted": 10,
         "debt": 0
       }
     },
@@ -77,17 +77,17 @@
     }
   },
   "packager": {
-    "revision": "dcf-public-repo-packager-v3",
-    "sha256": "9affa6873c025125e5b4578c02932a7b91bec109f76ebd62712b5e58371f236e",
+    "revision": "dcf-public-repo-packager-v6",
+    "sha256": "9d1bb10dfeeb51801ffacec95d0ac3a2d5906b7382de0e09e300398d51a69779",
     "baseSha256": "0024f867daf9341b8bc81bd33386e781134f7c787ec1117d201cb06139bf1ac6",
-    "templateDigest": "54f1084ac811ce872fc2c7ae8c57e4ed1562098985ec34bd34422add854caec4"
+    "templateDigest": "9cbca9cda2a4a6be8eec3dbb715af7ad0c3cd9c54ea8b9addb390627606de135"
   },
   "publicStrip": {
     "category": "dos-tools+eob2",
-    "removedStatements": 270,
-    "removedChars": 416154,
+    "removedStatements": 269,
+    "removedChars": 401881,
     "removedNames": 220,
-    "planSha256": "4fc9703be4aeca09d0ea595852772bee4c416668b8ddbb66b4a57f9a0572748a"
+    "planSha256": "145e4bda8507f7d741411fa5482d68332ed456d2d90560f6229f286300f2884c"
   },
   "gameDataIncluded": false
 }

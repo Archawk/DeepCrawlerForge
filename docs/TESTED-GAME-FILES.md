@@ -22,6 +22,6 @@ This public build was verified against the following original DOS file set. Only
 | `MCGA.OVL` | 11832 | `66deea6e919ec77215dfb531d73ee5bb5435b5a64edb910db6122297a76601c8` |
 | `TGA.OVL` | 11440 | `af217a0fc703e5244d2f01c1f4c1d484adc8561a412c7ad4411c14f59103dec4` |
 
-ZIP used for verification: SHA-256 `630f2b55400a308f03bbaa3bd6333f90c455d425f7d940b37ae0ad0dcf5101bd`. Your own ZIP does not need to be byte-identical; only the files inside matter.
+ZIP used for verification: SHA-256 `12c59bd92ab8d10f6c79cdf4db558bb66e835bc54c58eab318b5dd7842d2a728`. Your own ZIP does not need to be byte-identical; only the files inside matter.
 
 The clean audit also checked 1 further archive(s) of the same game (SHA-256 `d959df7853a29b0ddad4a810946254b5a47b62b5ec3e9b2e8635b27634e0aead`).
