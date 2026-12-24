@@ -33,8 +33,8 @@ changes.
 Fixes for bugs of the original game: hit points above 127, the sustenance ring that does not stop hunger, the Potion of Speed
 that does nothing, the game freezing while a monster's attack animation plays, a party that lies unconscious for ever, magic
 arrows and bows that add nothing to the hit roll, a dart trap whose darts never leave the walls, spells that fall short of
-the manual, and more. Each bug was reproduced in the original first, and Authentic always
-keeps the original behaviour. The choices are part of your game: a saved game or timeline plays back the same whatever your
+the manual, a helmet that never counts for armour class, a Constitution bonus given to the wrong characters, and more. Each bug
+was found in the original program first, and Authentic always keeps the original behaviour. The choices are part of your game: a saved game or timeline plays back the same whatever your
 current settings are. [ENHANCED.md](ENHANCED.md) explains each fix.
 
 ### Restored content
@@ -51,11 +51,16 @@ playthrough: Balanced Stoneskin, two extra characters who can join the party, a 
 between the stone portals, the second edition's rule for a monster's disintegrate, and a few changes to the dwarves'
 cleric and the bribed patrol.
 
+### New Game+
+
+Finish an Enhanced game with every level's special quest done, and the end menu offers NEW GAME+: the members you created start again
+with their level, experience and known spells, without their equipment. [ENHANCED.md](ENHANCED.md) has the details.
+
 ### Tools & automation
 
 | Option | What it does |
 |---|---|
-| Campaign runner | Hand the game to the runner: it plays on (for example to the start of a level) and stops at once when you take over. Its moves are ordinary timeline actions, so they can be rewound like your own. |
+| Campaign runner | Hand the game to the runner: it plays on (for example to the start of a level) and stops at once when you take over. Its moves are ordinary timeline actions, so they can be rewound like your own. [HORIZON.md](HORIZON.md) says what it can do and how well it plays. |
 | Runner does special quests | The runner also does each level's special quest, read from the level's own scripts. |
 | Runner farms experience | When the party is clearly weaker than a level's monsters, the runner fights the monsters that keep coming at one spot until the party reaches their level. |
 | Runner replaces your characters | Off by default. When on, the runner may take a companion who rates better for the role in place of a character you created, as long as the party keeps a healer and two front-line fighters; off, it only ever replaces another companion. |
@@ -66,16 +71,17 @@ the two never changes the outcome of the same inputs.
 
 ## Screen shape, scaling and fullscreen
 
-The original game drew a 320x200 picture that a 4:3 monitor stretched to fill the screen, so its pixels were a little taller than wide. The game bar has two choices:
+The original game drew a 320x200 picture that a 4:3 monitor stretched to fill the screen, so its pixels were a little taller than wide. The game bar has three choices:
 
 | Choice | What it does |
 |---|---|
 | Original monitor (4:3) / Square pixels | 4:3 (the default) shows the picture as 320x240, as the original monitor did; square pixels keep 320x200 (8:5). |
 | Sharp / Pixelated | Sharp (the default) averages each screen pixel over the part of the picture it covers, so every pixel stays crisp and even at any size, and at a whole multiple (twice, three times) every pixel is exact (a WebGL filter in the style of Pixel AA, shown pixel for pixel at any display scaling; without WebGL the browser smooths a three-times enlarged picture). Pixelated copies the nearest picture pixel, which leaves uneven rows at most sizes. |
+| Fit screen / Integer scale | How large the picture is in fullscreen. Fit screen (the default) fills the screen in the chosen shape. Integer scale uses the largest whole multiple of the picture that fits, so every pixel has the same size. When none fits below the toolbar, the choice shows Fit (too small) and the picture is fitted. |
 
 In the window the picture is 640 pixels wide, exactly twice the original's width. The choices are remembered in your browser and change only how the picture is shown: clicks land where they did, and nothing about the game changes.
 
-Use the ⛶ button in the game bar for fullscreen. The game scales to fit the screen in the chosen shape.
+Use the ⛶ button in the game bar for fullscreen. The picture takes the size you chose.
 
 ## Sound volume
 
@@ -89,4 +95,5 @@ from; with Autosave off, Load Game reads the camp's Save Game or the game folder
 
 ## The preview limit
 
-Each public build is playable up to its certification frontier. If you reach a staircase or other passage that leads beyond it, the message *"The way on is sealed in this preview."* appears and the party stays where it is. Nothing is lost, and later releases open more of the dungeon. See [CERTIFICATION.md](CERTIFICATION.md).
+The whole first game is open since 1.0, so no player of it meets this limit. It is there for what is not released yet: each public build is playable up to
+its certification frontier. If you reach a staircase or other passage that leads beyond it, the message *"The way on is sealed in this preview."* appears and the party stays where it is. Nothing is lost, and later releases open more of the dungeon. See [CERTIFICATION.md](CERTIFICATION.md).

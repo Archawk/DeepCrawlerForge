@@ -7,6 +7,122 @@ Public releases of DeepCrawlerForge. Each entry is written for players. The deve
 <!-- Release sessions: add the new entry at the top. The heading MUST contain the development
      release id (e.g. Dev95RG-Candidate176); the packager refuses a final build otherwise. -->
 
+## 1.2.0
+- **New Game+** (Enhanced): when a game ends with every level's special quest done, the end menu offers NEW GAME+. The
+  members you created start again, healed, with their level, experience, abilities and known spells. Their equipment and
+  the companions stay behind. A free place is filled in character creation, at the average experience of the party that
+  finished. A game that was loaded in between is first played again in the background and compared with its own record.
+- **Horizon, the automatic player** (the campaign runner, off by default), is most of this release. It goes back for a
+  special quest it had to leave open, counts keys before it spends them, handles poison and paralysing monsters with a
+  plan, leaves the level to rest when monsters will not let it, goes to another level once for everything due there,
+  and heads for the end when every quest is done. Before it stops for want of a next step it goes to every square of the level it has not
+  seen. Many causes of loops and stops are fixed. In the last
+  batch, 24 new games played with the original's rules and without help, it reached the end with every special quest
+  done in 23, lost the party in none and stopped in 1. `docs/HORIZON.md` has the details.
+- **Horizon's decisions:** half of them take at most 145 ms and 95 in 100 at most 668 ms (on desktop computers). The slowest
+  ones still take seconds.
+- **Two more bug fixes** (Enhanced, each on by default in a new game). Helmets count for armour class: the original gives
+  a helmet a value and never uses it. Constitution bonus to saving throws: the original gives it to the wrong characters;
+  with the fix dwarves, gnomes and halflings get it.
+- **More of the original's rules**, read from the original program; most were also checked in the running original:
+  - Casting Bless again always spends the prepared spell. Whether the time starts again is the option Recasting
+    renews blessings, as before; with it on, the first cast's end no longer cuts the second one short.
+  - When Aid ends, whatever a member lost beyond its extra hit points comes back. A second Aid while the first one lasts adds its points on
+    top and starts its time anew. (The option Recasting renews blessings is for Bless only now.)
+  - An item taken out of a wall niche leaves the others in the original's order.
+  - When several things come down on one square, what came last lies on top, as in the original: what you threw first lies under what a slain
+    monster drops. A pile that a level's own program moves is turned over.
+  - One kind of flying spell lost its effect when it landed. It has it now.
+  - While ten things are in the air, a throw is refused and the hand has to rest all the same; an arrow or a stone from a
+    launcher is gone. (Allow 10+ flying objects, on by default in Enhanced, lifts the limit.)
+  - A stuck door is forced by the member with the highest plain strength.
+  - A press a little beside a door's knob still reaches it: up to four points of the picture, as in the original. Until now it was two.
+  - A press on the knob of a door that is still moving turns it round; until now the door finished first. The knob of an open door asks for
+    an odd number of monsters in the doorway: one or three hold it open, two do not. That oddity is the original's own.
+  - A lasting spell, paralysis, the strength of a drink and each round of poison and hunger last one tick longer (a tick of
+    the original's clock is 55 ms). New games only.
+  - A poisoned member loses ten hit points in every hour of a rest. Until now such a rest was certain death. New games only.
+  - Another bite of a poisonous monster, or a bad potion, ends the effect of Slow Poison: the poison hurts again until the member is slowed or
+    cured anew.
+  - After a throw the hand takes what lies on the belt, the last of its three places first, whatever it is. With an empty belt it stays
+    empty. In Enhanced the new option Refill the hand after a throw (on by default) goes on filling it with a thing of the same
+    kind, from the belt, the quiver and the pack.
+  - A place that does not take a thing refuses it in the original's words.
+  - A hand, the belt or the head takes anything of a kind that belongs there, also what the member's class cannot use: a mage can carry a
+    sword for somebody. Such a hand cannot strike with it. Only for armour the class is asked. Until now such a thing was refused.
+  - A hand in which a spell's glow or blade stands takes nothing else until the spell has struck or its time is over: a click with a thing
+    does nothing there. What such a hand holds in an older game can be taken out.
+  - A holding spell that every monster it meets resists is not used up: it flies on and tries again.
+  - A blow with a hand or a blade charged by a spell is a plain miss when the monster's resistance to magic stops it, and the charge
+    stays for the next blow; until now it was lost. The first such charge of a game meets no resistance at all. The harm
+    it does takes the strength of whoever bears it, as with any weapon.
+  - With two monsters ahead, a prayer that wounds by touch strikes the one that the caster's own blow would strike.
+  - A weapon with a minus: strength, dice and minus count in one sum, and a blow whose sum is nothing is a miss. Until now every hit did at
+    least one point.
+  - A spell in the air hits with the level its caster has at that moment, not with the level at the cast. For a character of several
+    classes it is the level of the class the spell belongs to.
+  - A magic missile of the party's own no longer strikes the party when it walks after it. A ball of fire, an ice storm and a bolt of
+    lightning still do.
+  - Monsters that wait until somebody attacks them come for the party at a blow that misses, too.
+  - Two ambushes on Level 3 take place now. The level's own program wakes monsters that stand like statues when the party steps on certain
+    squares; until now they stood there for ever.
+  - A monster that throws things lets five of its turns go by between two throws, as those that cast spells do, and strikes meanwhile when it
+    stands beside the party. Until now it threw all it had one after the other.
+  - Things corrode on Level 9. Every strike of one kind of monster there that wounds takes one thing of metal from the member for good, worn,
+    held or in the pack, and a line says what is lost. Keys, portal stones, holy symbols, books and leather are safe. Until now nothing ever
+    happened.
+  - The lightning of one kind of monster on Level 3 strikes like every other spell in the air: it hits the member in its way, who may save for
+    half the damage. Until now it did all of its damage, to anyone in the party.
+  - A spell that strikes every monster of a square serves them in the original's order.
+  - A ball of fire and its like hurt some kinds of monsters in full a little less often: 11 of the 22 kinds save one or two points easier.
+  - A ball of fire, an ice storm or a bolt of lightning from a trap or a monster strikes the monsters in its way and hurts them. Until now it
+    flew through them and met the party only.
+  - The camp's pages for choosing spells cost nothing any more: what is ready and still wanted stays ready, and only newly chosen spells have
+    to be learned. Until now a look at the page made every spell of that member unready.
+  - A paladin's own healing comes back during a rest, once in eight hours, without being prayed for. A paladin
+    chooses prayers from the ninth level on; until then the one place on the list is for that healing.
+  - A paladin can use the one kind of thing that is made for clerics alone, by the original's own table of who may use what.
+  - When a haste ends during a rest, a hand that has not rested enough by then needs its full time afterwards. Until now it still needed half.
+  - A monster that walks off the edge of a map comes in at the other side, as the party always did.
+  - A monster that joined a level later stands on the same foot as before when you come back to that level.
+  - Two monsters of one kind can stand side by side on one square of Level 11 and strike together. Until now the second one found no room
+    there: how large a monster is follows from its body alone, not from its pictures.
+  - While a spell on the party, a stone portal or a monster's blow is shown, and during a rest, the rest of the world stands still, also what
+    is in the air. What has come due in the meantime happens once, at the end. (In Enhanced the bug fix No freezes during animations, on by
+    default, lets the world go on during a blow, as before.)
+  - Attack uses what is in the hand: a bow or another launcher shoots, a thing to throw is thrown, also at a monster right ahead, and a weapon
+    strikes. A launcher with nothing to shoot, and a blow from a back row, only cost the hand a short rest; nobody strikes with a bow any
+    more.
+  - A pile of things keeps the order in which they fell only until the party leaves the level; then the original puts them in an order of
+    its own.
+  - A hand that is resting throws nothing. Until now one could throw from the belt as fast as one clicked.
+  - Monsters that wait mark time instead of standing frozen, and every monster steps after its blow as in the original. A spell that hits
+    and shows a picture takes the original's moment for it. With such details a whole game can be laid beside the original, action by
+    action.
+- **In Authentic** the right mouse button uses a hand also while a thing hangs on the cursor, as in the original.
+- **A save written for the original program:** a hand that was resting when you saved stays usable there. Until now it was shut for good
+  once its rest was over. Things in a quiver are written the way the original writes them, and a member's haste is read back from such
+  a file.
+- **A new game takes your settings**, also after another game was open in the same page. Until now it could take over that
+  game's fixes, food rule and maps.
+- **On the screen:** the live game goes on while the spell list is open, as in the original; a monster that is hit stays
+  lit for one tick of the original's clock; ATTACK ALL stands between the portraits and MAP, and with six members the back
+  rows come forward one after the other; nothing is drawn over an end screen any more; the restored ending's menu stands
+  on the same screen as the original's, and the end menu follows the pointer.
+- **Fullscreen size:** beside the screen's shape and scaling there is a third choice. Fit screen fills the screen; Integer
+  scale uses the largest whole multiple of the picture that fits.
+- **Attack All and thrown weapons:** Attack All uses only hands that you could use with a click. A thrown weapon you pick
+  up goes back into a hand only if it can be used from that hand.
+- **Long games:** the autosave hardly holds the game up any more (on a game of 30,607 steps the longest pause was 540 to
+  690 ms and is about 50 ms now), and picking up thrown things takes much less time (eight things on a game of 40,951
+  steps: 1.7 seconds instead of 19).
+- **The timeline replays true in more cases:** a stone portal that opened while you watched, a click on a door or its
+  button, long waits, feeding a member, what a level does when the party arrives through a portal, and a save that is
+  written before the first level was left.
+- **The file of the end menu's SAVE GAME can be loaded:** Import Timeline, in the camp and on the start screen, reads it, also
+  one written by 1.1.0. Until now no menu could.
+- **The locked door on the restored ending's way** opens with a click on its keyhole.
+
 ## 1.1.0
 - **Horizon plans walls that move** (the campaign runner, off by default): where a level's own switches and squares change
   the walls as the party walks (a ring of walls that shifts each time the party steps round it, plates that turn pits into

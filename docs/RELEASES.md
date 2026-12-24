@@ -8,6 +8,8 @@ Development happens in a private workspace that holds the full engine (including
 4. the certification checkpoint
 5. **this public repository**, as a ZIP
 
+A release without a certified campaign of its own has no runner timeline and no certification checkpoint (2 and 4).
+
 Package 5 is generated mechanically from package 3 by a packager that lives in the master handover. It is never edited by hand. Each build:
 
 1. **Verifies identity.** The development HTML must match the hash recorded for the release.
@@ -28,9 +30,9 @@ The packager writes the copyright, GPL and attribution notice into the head of `
 
 ## Versioning
 
-Public versions are `0.<candidate>.0`. For example, `0.176.0` is the public build of development candidate 176. Tags use the same number with a `v` prefix.
+Public versions are `x.y.z`: `y` is a feature release, `z` a repair. Tags use the same number with a `v` prefix.
 
-The 0.x versions are previews. Version 1.0 will be the first full release of the first game, once every spell, item and screen has been checked against the original DOS game and a full checked playthrough has run; 2.0 will add the second game.
+The 0.x versions were previews; 1.0.0 was the first full release of the first game. 2.0 will add the second game.
 
 ## Verifying a download
 

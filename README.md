@@ -6,7 +6,7 @@ DeepCrawlerForge is a single HTML file. Open it in a modern browser, give it a Z
 
 It includes **no game data**. Graphics, text, levels, fonts, sound and even the screen layout are read from your files, in your browser, every time the game starts. Nothing is uploaded.
 
-> **DeepCrawlerForge 1.1.0** (released 2026-12-14). You can play levels 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (fully certified only). See [Certification status](#certification-status).
+> **DeepCrawlerForge 1.2.0** (released 2026-12-24). You can play the whole first game, levels 1 to 12. See [Certification status](#certification-status).
 
 ---
 
@@ -36,6 +36,7 @@ It includes **no game data**. Graphics, text, levels, fonts, sound and even the 
 | Restored content (unfinished spells, the Burning Hands scroll, restored ending) | – | ✔ (each optional) |
 | Extended content (options that build on the original design) | – | ✔ (each optional) |
 | Campaign runner: hand the game to it, take over at any moment | – | ✔ (optional) |
+| New Game+ after a finished game with every special quest done | – | ✔ |
 
 Each Enhanced feature can be switched on or off separately. Authentic mode never shows modern overlays. See [docs/PLAYING.md](docs/PLAYING.md), and [docs/ENHANCED.md](docs/ENHANCED.md) for every option explained.
 
@@ -46,13 +47,13 @@ DeepCrawlerForge is developed against the original game. During development, the
 | | This release |
 |---|---|
 | Fully certified levels | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
-| Certification frontier | Eye of the Beholder II (next): the first game is certified to its ending |
+| Certification frontier | none left: the first game is certified to its ending on this version |
 | Playable in this public build | up to level 12 |
-| Engine regression suite | 2081 tests: 1636 pass, 0 fail, 445 skipped |
+| Engine regression suite | 3952 tests: 3076 pass, 0 fail, 876 skipped |
 | Mounted start-up self-test | 5/5 PASS |
-| Intro / DOS presentation parity | intro, menus and character creation match DOS; the camp and its rest as the original plays them; combat rules, saving throws, turn undead, the presentation holds and hit flashes, the level maintenance schedule, the encounters, companions, a member's death and raising, magic projectiles and monster spells, traps, stone portals, potions, scrolls read in hand, the dialogues and the special quests of Levels 6 to 12, and the original ending match the original; every rule found by checking against the original is part of every game; the certified campaign of 0.227.0 played the first game from the start to its ending (the full certified run comes in 1.2.0); spells and items are checked one by one against DOS (15 fixture scenarios on this release) |
+| Intro / DOS presentation parity | intro, menus and character creation match DOS; the camp and its rest as the original plays them; combat rules, saving throws, turn undead, the presentation holds and hit flashes, the level maintenance schedule, the encounters, companions, a member's death and raising, magic projectiles and monster spells, traps, stone portals, potions, scrolls read in hand, the dialogues and the special quests of Levels 6 to 12, and the original ending match the original; every rule found by checking against the original is part of every game; the certified run of 1.2.0, compared with the original action by action, played the first game from a new party to its ending; spells and items are checked one by one against DOS (15 fixture scenarios on this release) |
 
-The first game was certified to its ending on 0.227.0. The changes of 1.0.0 are covered by the engine's tests, by checks of each change against the original DOS program and by many replays of the game; the full final certification run on 1.0 is done after the release, once the automatic player can play the whole game unattended. [docs/CERTIFICATION.md](docs/CERTIFICATION.md) explains what "certified" means.
+The whole first game is certified on this version: Horizon, the automatic player, played it by itself on the frozen build, from a new party to the original's ending; the recording was played again with every checksum equal, and then compared with the original DOS program action by action (37,281 actions, none of them left unexplained). [docs/CERTIFICATION.md](docs/CERTIFICATION.md) explains what "certified" means.
 
 ## How it works (short version)
 

@@ -1,10 +1,10 @@
 {
   "schema": "dcf-public-build-info-v1",
   "status": "RELEASE",
-  "release": "1.1.0",
-  "version": "1.1.0",
-  "releaseDate": "2026-12-14",
-  "buildId": "1.1.0",
+  "release": "1.2.0",
+  "version": "1.2.0",
+  "releaseDate": "2026-12-24",
+  "buildId": "1.2.0",
   "edition": "public",
   "profiles": [
     "authentic",
@@ -33,12 +33,12 @@
     "frontierLevelNotice": "Level {level} is still being certified."
   },
   "identity": {
-    "masterHtmlSha256": "fbb5d402195a130dc9622607c6359a05035d471f8d9386cb54edfacf6e836c93",
-    "indexHtmlSha256": "33c94494310bb88421fab4b7b81a5e08dfd97e12428afe5033349df4e66f9c3e",
+    "masterHtmlSha256": "e6b8e548120015b884d68765384bd6dc989bab9be834dcdd3a1efbfd49be9149",
+    "indexHtmlSha256": "1fe1ae4536e607e48df9a858d61e3b47ccf3f5fe9469b42a6cd5fb001618cec8",
     "transform": "legacy-anchored-v1"
   },
   "verification": {
-    "fullRegression": "2081 tests: 1636 pass, 0 fail, 445 skipped",
+    "fullRegression": "3952 tests: 3076 pass, 0 fail, 876 skipped",
     "mountedStartup": "5/5 PASS",
     "publicSmoke": "PASS",
     "cleanAudit": {
@@ -46,7 +46,7 @@
       "prohibitedPayloads": 0,
       "exactHashCollisions": 0,
       "verbatimSourceText": {
-        "accepted": 11,
+        "accepted": 10,
         "debt": 0
       }
     },
@@ -80,14 +80,14 @@
     "revision": "dcf-public-repo-packager-v6",
     "sha256": "9d1bb10dfeeb51801ffacec95d0ac3a2d5906b7382de0e09e300398d51a69779",
     "baseSha256": "0024f867daf9341b8bc81bd33386e781134f7c787ec1117d201cb06139bf1ac6",
-    "templateDigest": "4d8cb4347894a23b887ef81871525aee622fe10cbd8d0eb2859db26eae961e2e"
+    "templateDigest": "8cc4ac8b887e636c463055a868cff57b1421304bb704a2cc180c82f5cd3fea19"
   },
   "publicStrip": {
     "category": "dos-tools+eob2",
     "removedStatements": 276,
-    "removedChars": 639820,
+    "removedChars": 643325,
     "removedNames": 223,
-    "planSha256": "08383659ae78bc5db9e0f8e13114c70c41f75817b200259d3392f8e9cb424d09"
+    "planSha256": "e1443cc03b728a3b79bb34ce8f8061df0710c5928e715b69ac0ec8dd31d4f8e8"
   },
   "gameDataIncluded": false
 }
