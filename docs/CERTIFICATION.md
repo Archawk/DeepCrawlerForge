@@ -8,7 +8,7 @@ Certification covers more than "it looks right". It includes state transitions s
 
 ## Levels, the frontier and this release
 
-| | 1.0.0 |
+| | 1.1.0 |
 |---|---|
 | Fully certified levels | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
 | Certification frontier | Eye of the Beholder II (next): the first game is certified to its ending |
@@ -36,9 +36,9 @@ certification run on 1.0 is done after the release, once the automatic player (H
 
 | Check | Result |
 |---|---|
-| Engine regression suite | 1856 tests: 1418 pass, 0 fail, 438 skipped |
-| Mounted start-up self-test | 28/28 PASS |
-| Intro / DOS presentation parity | intro, menus and character creation match DOS; the camp and its rest as the original plays them; combat rules, saving throws, turn undead, the presentation holds and hit flashes, the level maintenance schedule, the encounters, companions, a member's death and raising, magic projectiles and monster spells, traps, stone portals, potions, scrolls read in hand, the dialogues and the special quests of Levels 6 to 12, and the original ending match the original; every rule found by checking against the original is part of every game; the certified campaign of 0.227.0 played the first game from the start to its ending (the full final run on 1.0 comes after the release); spells and items are checked one by one against DOS (15 fixture scenarios on this release) |
+| Engine regression suite | 2081 tests: 1636 pass, 0 fail, 445 skipped |
+| Mounted start-up self-test | 5/5 PASS |
+| Intro / DOS presentation parity | intro, menus and character creation match DOS; the camp and its rest as the original plays them; combat rules, saving throws, turn undead, the presentation holds and hit flashes, the level maintenance schedule, the encounters, companions, a member's death and raising, magic projectiles and monster spells, traps, stone portals, potions, scrolls read in hand, the dialogues and the special quests of Levels 6 to 12, and the original ending match the original; every rule found by checking against the original is part of every game; the certified campaign of 0.227.0 played the first game from the start to its ending (the full certified run comes in 1.2.0); spells and items are checked one by one against DOS (15 fixture scenarios on this release) |
 | Public-build smoke test (headless browser) | see `BUILD-INFO.json` → `verification.publicSmoke` |
 | Clean audit (no game data in the repo) | see `BUILD-INFO.json` → `verification.cleanAudit` |
 

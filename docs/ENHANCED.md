@@ -16,6 +16,11 @@ default.
   order as the tables below. DEFAULTS on the overview puts every option back to the default listed here.
 - Under the list, a box shows a short description of the highlighted option. ? GUIDE, the ? key, Tab, or a click on that box
   opens this page at that option.
+- **The second game** (in a build that includes it) shows the same menu with the same groups, in its own fonts and with its
+  menu's text shadow. It lists only the options that apply to it: Quality of life (the character creation options
+  included) and Tools & automation; Bug fixes, Restored content and Extended content show 0 and say on their page that
+  there are none for it yet. Opened from that menu, this page lists only those options too. An option that is not listed
+  keeps its setting, and DEFAULTS there resets only the listed ones.
 - **This page in the game.** It opens in a window from the start screen's Enhanced menu (? GUIDE or the ? key), from the ?
   button above the game screen, from the link on the start page, and with the ? key in the camp's Enhancements menu. It has a
   contents list, a filter, and a dot beside each option that is on right now. Esc or the X closes it.
@@ -51,6 +56,7 @@ default.
 | Quick stone portals | Off | A stone portal's opening sequence plays fast. Off, it takes as long as in the original (its delays run on the game's clock). |
 | Recasting renews blessings | On | Casting a timed blessing (Bless, Aid and the like) again while it is still running uses the prepared spell and restarts its time, without repeating its one-time effects. With this off the second cast is refused and the spell stays prepared. The original uses up the spell and renews nothing. |
 | Reroll to targets | On | In character creation, click ability names (or TOTAL below them) to mark targets. Reroll (the program's own button or key) then rolls on, visibly, until every marked value is at least as good as before and one is better, and stops; press it again to keep improving. A click rolls at most 400 times, and every roll is the program's own. With no targets marked, Reroll is the original's single roll. |
+| Save slots | On | The camp keeps six named saves instead of one, as the second game does. In the camp's Game Options, Save Game (under Save) lists the six slots: pick one, type a name (Backspace erases, Enter or a second click on the row saves, Esc cancels) and the game is saved there; with no name the slot shows its number. Load Game (under Load) lists them with each save's name and level; pick one to load it. The start screen's Load menu lists the slots that hold a save of this game folder below its first three rows. A slot holding a save of another game folder counts as empty. Off, and in Authentic, the camp keeps the original's one save (the first slot). The second game's start offers no such option: its own load list has slots already. |
 | Smart pickup | On | Shift+G puts the item on the floor into the first free pack slot of the character whose inventory is open (or the selected character). If the pack is full nothing happens. |
 | Special quest tracker | On | Shows below the screen which levels' special quests are done, as read from the levels' own scripts. |
 | Spell and condition timers | On | Shows the time left on active spells and conditions on the portraits. An effect with no end of its own (invisibility, for example) shows a full ring; paralysis shows how long it has left. |
@@ -201,6 +207,13 @@ New rules written in the spirit of the original. They change the game's balance,
   afterwards. Before taking stairs to another level, it checks that the square it lands on leads to where it is going. On
   these walks it keeps to the same care as elsewhere: it goes around a trap or a square something is flying over, or prepares
   before crossing when there is no way around.
+- **Walls that move and floors that change.** Where the level's own switches and squares change the walls as the party
+  walks (a ring of squares whose walls shift one place each time the party steps round it, pressure plates that turn pits
+  into floor and back, a lever whose wall stands far away), the runner works out from the level's own scripts which steps and
+  switches open the way, and in which order, before it moves. On the way it walks around any square that would change
+  something it does not want, tries each step that does change something in a copy of the game first, and goes no further if
+  the copy disagrees with what it worked out. It never plans a step into a pit or onto a trap; when a monster stands in the
+  way, it fights first and then carries on.
 - **Levelling in place.** While it waits for monsters to come back, it steps aside and back on the same square (sideways where
   the square has a wall behind it). It stops after a long stretch in which nobody gains experience.
 - **Speed.** The runner plays at the timeline's speed: one step every quarter of a second at 1x, faster at 2x to 10x. A step
@@ -220,6 +233,10 @@ time.
   the original's rerolls for its class, judged first by the class's most important ability, then by hit points, then by the
   other abilities the class requires. Classes, races, alignments and requirements are all read from the game.
 - **Random party:** four characters of random race, class and alignment, as the original allows, rolled once.
+
+The menu's last line is the seed: select it and type up to four hex digits for the next party (the same seed gives the same
+party); empty, the game's own start seed is used. The second game's start (in a build that includes it) offers the same
+choices in its own menu's style, after its main menu's line for a new party.
 
 ## Option keys
 
@@ -245,6 +262,7 @@ one, group by group in the menu's order. Keys never change, so a saved setting k
 | `quickStonePortals` | Quick stone portals |  |
 | `fixDuplicateBuffCast` | Recasting renews blessings | Recast renews |
 | `chargenAutoroll` | Reroll to targets |  |
+| `saveSlots` | Save slots | Save slots |
 | `smartPickup` | Smart pickup |  |
 | `questTracker` | Special quest tracker |  |
 | `effectTimers` | Spell and condition timers | Spell timers |

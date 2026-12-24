@@ -7,6 +7,35 @@ Public releases of DeepCrawlerForge. Each entry is written for players. The deve
 <!-- Release sessions: add the new entry at the top. The heading MUST contain the development
      release id (e.g. Dev95RG-Candidate176); the packager refuses a final build otherwise. -->
 
+## 1.1.0
+- **Horizon plans walls that move** (the campaign runner, off by default): where a level's own switches and squares change
+  the walls as the party walks (a ring of walls that shifts each time the party steps round it, plates that turn pits into
+  floor and back, a lever whose wall stands far away, squares that carry the party elsewhere), it works out from the level's
+  own scripts which steps and switches open the way, and in which order, before it moves; it tries each such step in a copy of
+  the game first. It also takes a locked door's keyhole on the way when it carries the key, and goes on to the last level by
+  its portal as soon as it can. Level 2's lift, Level 3's field of pits, Level 4's moving walls to the companion and Level 11's
+  star walls are crossed this way.
+- **Horizon, from many long runs:** dozens of stops, loops and back-and-forth trips fixed on Levels 2 to 11; a party held by
+  a paralysing blast walks out of its line, and the member who carries the cure is kept out of the front rank; one value
+  reading decides what it drops when the packs are full (a raise-dead scroll is never dropped); the portal stash takes an item
+  back when a member can use it again. Horizon keeps improving after 1.1.0: it can still stall or lose a fight on the deepest
+  levels, and some of its decisions take seconds.
+- **Headless runs page:** paste a list of seeds (one run each), see a result line per run and copy them all; choose to play
+  with your Enhanced options or with the original's rules; each run's file is kept in the browser as it plays, so a crash or a
+  closed page loses nothing (the page offers the kept files when it opens again); long runs use far less memory.
+- **Save slots** (Enhanced quality of life, on by default): the camp keeps six named saves instead of one; the start screen's
+  Load menu lists them.
+- **The M key** (manipulate) no longer runs the program of the square ahead or underfoot: in some doorways it started a
+  dialogue that held the party in place. As in the original, a click on the view runs a wall control, a door handle or an
+  alcove only (reported by a player).
+- **More of the original's rules:** a holy symbol opens the prayer menu for any member who holds it; a companion who joins in
+  place of a removed member keeps the experience the original gives; an Enhanced item (the end's prize, the restored scrolls)
+  stays itself when dropped and picked up; Smart and Random parties follow the original's portrait rule (no face twice, each
+  member's face of the member's sex).
+- **The first game's opening** is played by DCF's own code, its scenes and music read from your game's files.
+- **The timeline:** a spell's sparkle in the view plays again when a timeline is replayed; a recorded step that changed nothing
+  no longer makes a replay part from the game it recorded.
+
 ## 1.0.0
 - **Autosave** (Enhanced, on by default): each game is saved in your browser as you play, under its own entry, and the last
   five games are kept. The main menu's Load Game continues the most recent one with its whole timeline, or lists them to pick
