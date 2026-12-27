@@ -7,6 +7,7 @@ Thank you for helping. This repository publishes finished public builds. Develop
 Use the *Bug report* issue template and include:
 
 - the `release` and `buildId` values from `BUILD-INFO.json`
+- which of the two games you played
 - browser and operating system
 - mode (Authentic or Enhanced) and any Enhanced options you changed
 - what you did, what happened, and what the original game does in the same situation (if you know)
@@ -20,7 +21,7 @@ Use the *Bug report* issue template and include:
 
 ## Code changes
 
-`index.html` is generated from the development build, so pull requests against it can't be merged directly. If you have a fix, open an issue describing it. A patch or diff in the issue is welcome, and the change will be carried into the next development candidate with credit. By posting a patch, you agree that it may be used in DeepCrawlerForge under the project's licence (GPL-3.0-or-later with the terms in LICENSE-ADDITIONAL-TERMS.md).
+`source/DeepCrawlerForge.html` is the page to read: it has all the comments, and `index.html` is printed out of it. Both are generated from the development build, so pull requests against them can't be merged directly. If you have a fix, open an issue describing it. A patch or diff in the issue is welcome, and the change will be carried into the next development candidate with credit. By posting a patch, you agree that it may be used in DeepCrawlerForge under the project's licence (GPL-3.0-or-later with the terms in LICENSE-ADDITIONAL-TERMS.md).
 
 ## Forks
 

@@ -9,7 +9,7 @@ files, so it knows more of a level than a new player does, and it tries many ste
 
 ## Starting it
 - Click the eye at the top of the view to start or stop it. Right-click the eye for the speed (1x to 10x).
-- **Horizon to**, below the screen, sets how far it plays: to the start of a level, or to the end of the game.
+- **Horizon to**, below the screen, sets how far it plays: to the start of a level, or to the ending.
 - On the map, click a square on another level or behind a door, and it takes the party there.
 - Your own key or click stops it at once.
 
@@ -25,27 +25,58 @@ files, so it knows more of a level than a new player does, and it tries many ste
 - Choose its gear and its weapons for each fight, and pick up what it has thrown.
 - Gain experience first where the party is too weak to go on.
 
+## In the second game
+The same player with the same manners: ordinary actions, no recorded path and no list of answers. The second game has no special
+quest on every level; instead its levels hang together, and the way to the end leads up and down between them. What it needs to
+know for that it reads from the programs of the levels:
+
+- **What a level asks for.** A wall that wants a thing, a lock, a plate that has to be held down, somebody who takes one thing and
+  gives another: it knows what is wanted and where such a thing lies or is given, keeps it in the packs, and makes the trip to
+  another level when everything for it is there.
+- **Talks.** It answers the questions, takes a companion in when there is a place, and says yes where a yes brings something the
+  way needs.
+- **Traps that keep time.** Floors that open and shut in turn, rows of fire along a corridor, walls that let one through at a time:
+  it waits for the right moment and goes on to a place where it can stand.
+- **Magic.** What a mage copies, learns and prays for in the camp follows the levels ahead, with a place kept for the word that
+  frees the party when a spell holds it. A mage who knows the spell identifies the magical things that are worn or held first.
+- **Nights.** Before a rest it asks in a copy whether the night will hold. It moves out of a line of fire first, and to another
+  level if there is no quiet place on this one.
+- **The last fight**, in both its forms.
+
 ## How well it plays
-Measured on 1.2.0 with 24 new games, each with a party and a seed of its own, played with the original's rules and without
-help. All of them are counted. After they had been played, two faults were repaired: writing a save could change which of its two pictures a monster shows; a save written before the first level was left changed the checksum of the game. All 24 were then played again on the released page from their first step, and every checksum came out the same.
+Measured on 2.0.0 with 24 new games, each with a party and a seed of its own, played with the original's rules and without
+help. All of them are counted. After they had been played, three faults were repaired: in the second game, a member who carried a thing that a level had made with a picture of its own could not be sent away to make room for somebody else, and nobody could take such a thing up from the floor; in the second game, the mark that the party is given on the ninth level was not drawn in the palm of an empty first hand; in the second game, Horizon could come to a stand or go to and fro: before a passage that looks shut from one square and open from the next, before a stuck door that had not given way at the first try, before a foe in the only way that it had once found too dear, between two things thrown to hold a room open, and with a wand and a weapon that changed places in one hand; and in a fight it did not take a closed door beside the party as a way out. All 24 were then played again on the released page from their first step, and every checksum came out the same.
 
 | | |
 |---|---|
 | Reached the end with every special quest done | 23 of 24 |
 | Reached the end with a quest missing | 0 |
-| Lost the party | none |
-| Stopped by itself | 1 (Level 12) |
-| Steps in a finished game | 27,568 to 42,906 |
-| Half of the decisions took at most | 145 ms |
-| 95 in 100 took at most | 668 ms |
-| The same two, game by game | 90 to 237 ms and 326 to 960 ms |
-| The slowest level, on average | 430 ms a step |
+| Lost the party | 1 (Level 6) |
+| Stopped by itself | none |
+| Steps in a finished game | 28,200 to 57,857 |
+| Half of the decisions took at most | 179 ms |
+| 95 in 100 took at most | 774 ms |
+| The same two, game by game | 96 to 257 ms and 342 to 1,028 ms |
+| The slowest level, on average | 499 ms a step |
 | Measured on | desktop computers |
 
 A decision is one step of the plan, without the first ones on a new level, when it reads the level. On a slower computer, or in
-a window that is covered or minimised, everything takes longer in proportion. In one of the games a decision on Level 12 took up to 1,431 ms on average.
+a window that is covered or minimised, everything takes longer in proportion. In one of the games the 95 in 100 took up to 1,028 ms.
 
-These games had the original's rules. With the bug fixes and the added content of Enhanced switched on, it played 12 more new games: 11 reached the end with every special quest done, the party was lost in none, and it stopped in 1 (Level 7).
+These games had the original's rules. With the bug fixes and the added content of Enhanced switched on, no batch of its own was measured for this version.
+
+**The second game** was measured on this version with 24 new games of its own, each with a party and a seed of its own, played with the original's rules and without
+help. All of them are counted.
+
+| | |
+|---|---|
+| Reached the ending | 24 of 24 |
+| Lost the party | none |
+| Stopped by itself | none |
+| Steps in a finished game | 40,013 to 60,882 |
+| Half of the decisions took at most | 83 ms |
+| 95 in 100 took at most | 519 ms |
+| The slowest level, on average | 250 ms a step |
 
 ## Where it still fails
 - It can lose the party. In the builds before this one most losses were on Level 11, to monsters that paralyse several members at once.

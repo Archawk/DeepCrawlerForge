@@ -8,12 +8,12 @@ The licence applies to the DeepCrawlerForge program code and documentation in th
 
 ## Game data is not included
 
-This repository does **not** contain, and has never distributed, any part of the original *Eye of the Beholder* game: no executables, overlays, PAK archives, graphics, palettes, fonts, text, music, sound, level data or saves. The program reads those files from a copy the player supplies, in the player's own browser, at runtime. Nothing is uploaded or sent anywhere.
+This repository does **not** contain, and has never distributed, any part of the original *Eye of the Beholder* games: no executables, overlays, PAK archives, graphics, palettes, fonts, text, music, sound, level data or saves. The program reads those files from a copy the player supplies, in the player's own browser, at runtime. Nothing is uploaded or sent anywhere.
 
 Every published build is checked automatically before release (see [docs/RELEASES.md](docs/RELEASES.md)):
 
 - no file in the release has a game-data file type
-- no file in the release is byte-identical to any file of the tested game archive
+- no file in the release is byte-identical to any file of the tested archives of both games
 - verbatim text shared with the game files is limited to reviewed items, such as generic rules terms and short search patterns the engine uses to *find* data inside your files. These are tracked by hash, and a new occurrence fails the build.
 
 The summary for each build is in `BUILD-INFO.json` under `verification.cleanAudit`.
@@ -28,11 +28,11 @@ The current technical provenance audit finds no known material third-party sourc
 
 This is a technical provenance assessment, not a formal legal clean-room certification.
 
-Every release runs a provenance audit over the exact public `index.html`: byte-pattern locators, addresses of the original program, identifiers removed earlier, and reviewed authored constants. The result is in `BUILD-INFO.json` under `verification.provenanceAudit`. Since Dev95SE Candidate200 the audit reports no open item (`claimReady: true`): code in your copy of the program is found by decoding its instructions, not by stored byte patterns; no address of the original program is embedded; and the engine's event names and interface record layout are read from your program rather than written into the engine. Every earlier finding is registered as removed, and a release in which one reappears fails the audit and is not published.
+Every release runs a provenance audit over the exact public `index.html` and over its source page: byte-pattern locators, addresses of the original program, identifiers removed earlier, and reviewed authored constants. The result is in `BUILD-INFO.json` under `verification.provenanceAudit`. Since Dev95SE Candidate200 the audit reports no open item (`claimReady: true`): code in your copy of the program is found by decoding its instructions, not by stored byte patterns; no address of the original program is embedded; and the engine's event names and interface record layout are read from your program rather than written into the engine. Every earlier finding is registered as removed, and a release in which one reappears fails the audit and is not published.
 
 ## Trademarks
 
-*Eye of the Beholder*, *Dungeons & Dragons*, *Forgotten Realms* and related names and logos are trademarks of their respective owners, including Wizards of the Coast LLC. The original game was developed by Westwood Associates and published by Strategic Simulations, Inc. These names are used only to describe which game data this program is compatible with.
+*Eye of the Beholder*, *Eye of the Beholder II*, *Dungeons & Dragons*, *Forgotten Realms* and related names and logos are trademarks of their respective owners, including Wizards of the Coast LLC. Both original games were developed by Westwood Associates and published by Strategic Simulations, Inc. These names are used only to describe which game data this program is compatible with.
 
 DeepCrawlerForge is an unofficial, non-commercial fan project. It is not affiliated with, sponsored by or endorsed by any of these companies.
 

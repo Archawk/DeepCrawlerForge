@@ -1,6 +1,8 @@
 # Tested game files
 
-This public build was verified against the following original DOS file set. Only names, sizes and SHA-256 hashes are listed; no game content is included in this repository.
+This public build was verified against the following original DOS file sets, one for each game. Only names, sizes and SHA-256 hashes are listed; no game content is included in this repository.
+
+## The first game
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
@@ -25,3 +27,14 @@ This public build was verified against the following original DOS file set. Only
 ZIP used for verification: SHA-256 `12c59bd92ab8d10f6c79cdf4db558bb66e835bc54c58eab318b5dd7842d2a728`. Your own ZIP does not need to be byte-identical; only the files inside matter.
 
 The clean audit also checked 1 further archive(s) of the same game (SHA-256 `d959df7853a29b0ddad4a810946254b5a47b62b5ec3e9b2e8635b27634e0aead`).
+
+## The second game
+
+One complete game folder with 251 files was tried. The files are not listed one by one, because many of their names say what the game holds; the table gives the archive and its main program.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| The archive (ZIP) | 3048919 | `ae6fb51bbb16c37fb7dc3cdf0c80bcb22dead403af24b2c829ddcc8027962819` |
+| `START.EXE` (the main program) | 333328 | `6214257563d7d74edca4088843c8d25850c445995a5c686f80f5379e5640af61` |
+
+Your own ZIP does not need to be byte-identical; only the files inside matter.

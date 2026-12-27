@@ -2,9 +2,9 @@
 
 ## 1. Get the game files
 
-You need the files from the original **DOS** release of *Eye of the Beholder* (1991). You can use your original floppies or CD, or a digital re-release that contains the DOS files. DeepCrawlerForge does not provide these files. Please don't ask for them in issues.
+You need the files from the original **DOS** release of *Eye of the Beholder* (1991), of *Eye of the Beholder II* (1991), or of both: each game plays by itself, and a party can go on from the first into the second. You can use your original floppies or CD, or a digital re-release that contains the DOS files. DeepCrawlerForge does not provide these files. Please don't ask for them in issues.
 
-The game folder normally contains files like these:
+The first game's folder normally contains files like these:
 
 ```
 EOB.EXE        INTRO.EXE      EOBDATA.SAV    LEVELS.TMP
@@ -13,7 +13,9 @@ CGA.OVL  EGA.OVL  MCGA.OVL  TGA.OVL
 FONT6.FNT  FONT8.FNT
 ```
 
-[TESTED-GAME-FILES.md](TESTED-GAME-FILES.md) lists the exact file set this release was verified against, as names, sizes and SHA-256 hashes (no content). Other versions or languages of the DOS game may work. The engine discovers data structures from your files instead of assuming fixed offsets. However, only the listed set is verified.
+The second game's folder looks different: some two hundred single files, among them its program, `LEVEL1.INF` and the other levels, and many pictures (`.CPS`).
+
+[TESTED-GAME-FILES.md](TESTED-GAME-FILES.md) lists the exact file set of each game that this release was verified against, as names, sizes and SHA-256 hashes (no content). For the second game it gives the archive and the main program only, because many of its files' names give away what is in the game. Other versions or languages of the DOS game may work. The engine discovers data structures from your files instead of assuming fixed offsets. However, only the listed set is verified.
 
 ## 2. Make a ZIP
 
@@ -23,13 +25,15 @@ FONT6.FNT  FONT8.FNT
 - **macOS:** right-click the game folder → *Compress*.
 - **Linux:** `zip -r eob1.zip EOB`
 
-The game needs these files (the page names any that are missing when you drop the ZIP):
+The first game needs these files (the page names any that are missing when you drop the ZIP):
 
 <!-- c224-needed -->
 `EOB.EXE`, `EOBDATA.SAV`, `EOBDATA1.PAK`, `EOBDATA3.PAK`, `EOBDATA4.PAK`, `EOBDATA5.PAK`, `EOBDATA6.PAK`, `FONT8.FNT`, `INTRO.EXE`, `MCGA.OVL`
 <!-- /c224-needed -->
 
-Every release checks this list by dropping a ZIP without each file of the tested set and starting a game. A player reports that a ZIP of the GOG release's installation folder works too, and so does one of the original DOS files (the GOG release is not part of the tested set yet).
+The second game needs nearly every file of its folder, so ZIP it whole. The page reads from the levels and the program which files belong to it, and names what is missing. Not needed are saved games, the setup program and the files for other screens and sound cards (`.EGA`, `.SND`, `.OVL`).
+
+Every release checks this list by dropping a ZIP without each file of the tested set and starting a game. A player of the first game reports that a ZIP of the GOG release's installation folder works too, and so does one of the original DOS files (the GOG release is not part of the tested set yet).
 
 The original files are only read. The ZIP is opened in your browser's memory and never modified or uploaded.
 
@@ -50,9 +54,8 @@ On the start screen, choose **AUTHENTIC** (the original experience) or **ENHANCE
 |---|---|
 | "This ZIP is missing files the game needs" | ZIP the whole game folder: the named files must be in it (a sub-folder in the ZIP is fine). |
 | "This ZIP does not hold the game's files" | The ZIP holds no file of the list above. ZIP the game folder of the original DOS game. |
+| "The second game cannot begin with the files of this ZIP" | Its files are there, but its program is another version than the one DeepCrawlerForge knows, or a file is damaged. ZIP the game folder again. If it stays so, please open an issue with the words in brackets. |
 | Nothing happens after dropping the ZIP | Use a standard (non-ZIP64) ZIP. |
-| "The way on is sealed in this preview." | You reached the certification frontier of this public build. See [CERTIFICATION.md](CERTIFICATION.md). |
-| A save won't load | Saves from beyond the playable level range are refused in the public build. |
 | Sound doesn't start | Browsers only allow audio after a click or key press. Click the game screen once. |
 
 If a problem remains, please open an issue (see [CONTRIBUTING.md](../CONTRIBUTING.md)).

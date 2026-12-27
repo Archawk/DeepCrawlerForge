@@ -1,10 +1,10 @@
 {
   "schema": "dcf-public-build-info-v1",
   "status": "RELEASE",
-  "release": "1.2.0",
-  "version": "1.2.0",
-  "releaseDate": "2026-12-24",
-  "buildId": "1.2.0",
+  "release": "2.0.0",
+  "version": "2.0.0",
+  "releaseDate": "2026-12-27",
+  "buildId": "2.0.0",
   "edition": "public",
   "profiles": [
     "authentic",
@@ -33,12 +33,24 @@
     "frontierLevelNotice": "Level {level} is still being certified."
   },
   "identity": {
-    "masterHtmlSha256": "e6b8e548120015b884d68765384bd6dc989bab9be834dcdd3a1efbfd49be9149",
-    "indexHtmlSha256": "1fe1ae4536e607e48df9a858d61e3b47ccf3f5fe9469b42a6cd5fb001618cec8",
+    "masterHtmlSha256": "b13e987fb02f49536bc171ff854c85cb361eb185a44cb2a0e81484b1c905bde0",
+    "sourceHtmlSha256": "b3c67b310e837eb55436250687b59d58679d0749d76897a69a10ce0bd0ad8319",
+    "indexHtmlSha256": "ba6008756d5b9c4252261dd86737b48433d1c62b3b59ea4262a918ea06079a32",
     "transform": "legacy-anchored-v1"
   },
+  "lightStep": {
+    "source": "source/DeepCrawlerForge.html",
+    "scripts": 1089,
+    "tokens": 4013952,
+    "nodes": 3078746,
+    "bytes": {
+      "source": 14641512,
+      "index": 11957596
+    },
+    "parser": "acorn 8.18.0"
+  },
   "verification": {
-    "fullRegression": "3952 tests: 3076 pass, 0 fail, 876 skipped",
+    "fullRegression": "5680 tests: 4786 pass, 0 fail, 894 skipped",
     "mountedStartup": "5/5 PASS",
     "publicSmoke": "PASS",
     "cleanAudit": {
@@ -46,7 +58,7 @@
       "prohibitedPayloads": 0,
       "exactHashCollisions": 0,
       "verbatimSourceText": {
-        "accepted": 10,
+        "accepted": 47,
         "debt": 0
       }
     },
@@ -77,17 +89,17 @@
     }
   },
   "packager": {
-    "revision": "dcf-public-repo-packager-v6",
-    "sha256": "9d1bb10dfeeb51801ffacec95d0ac3a2d5906b7382de0e09e300398d51a69779",
+    "revision": "dcf-public-repo-packager-v8",
+    "sha256": "064658e0528c9b5c1f76481d4e7a5fce8ff8d1127b69f1d219dfe7fd2449fedf",
     "baseSha256": "0024f867daf9341b8bc81bd33386e781134f7c787ec1117d201cb06139bf1ac6",
-    "templateDigest": "8cc4ac8b887e636c463055a868cff57b1421304bb704a2cc180c82f5cd3fea19"
+    "templateDigest": "afce904b3753e21ad48b61f919be924530e55620b4ec880f3f28f178d658b1aa"
   },
   "publicStrip": {
-    "category": "dos-tools+eob2",
-    "removedStatements": 276,
-    "removedChars": 643325,
-    "removedNames": 223,
-    "planSha256": "e1443cc03b728a3b79bb34ce8f8061df0710c5928e715b69ac0ec8dd31d4f8e8"
+    "category": "dos-tools",
+    "removedStatements": 258,
+    "removedChars": 212813,
+    "removedNames": 219,
+    "planSha256": "e2f7cbe454f6cdc40698cfa7ece9be2a33ba79b9907641c8683552b281be3a7c"
   },
   "gameDataIncluded": false
 }

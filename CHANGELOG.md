@@ -7,6 +7,98 @@ Public releases of DeepCrawlerForge. Each entry is written for players. The deve
 <!-- Release sessions: add the new entry at the top. The heading MUST contain the development
      release id (e.g. Dev95RG-Candidate176); the packager refuses a final build otherwise. -->
 
+## 2.0.0
+- **The second game.** DeepCrawlerForge now also plays *Eye of the Beholder II*: all sixteen levels, from the start menu to the ending, with its
+  opening and its ending film, its own making of a party, camp, spells, talks and sounds. Like the first game it is read from your own files.
+  ZIP the game's folder and drop it onto the page; if files are missing, the page names them. `docs/CERTIFICATION.md` says what was compared with
+  the running original and what was not.
+- **From the first game into the second.** When the first game is finished, its end menu goes on into the second one and straight to the choice
+  of the four members who come along, with their levels, experience and most of their things, as in the original. In Enhanced a game from
+  before can be given as a save file, or as a timeline or a save that DeepCrawlerForge has written, without the first game's files. The restored
+  spells and scrolls and the prize of the restored ending come along too, and a caster without a spell book or a holy symbol gets one.
+- **Both games in one page.** One ZIP may hold both folders: the page asks which game to start. Dropping the other game's ZIP while a game runs
+  asks before anything is closed. Each game keeps its own saved games; the second one has six with names in its camp, in either mode.
+- **The first question looks like the game.** Authentic or Enhanced is asked in the main menu of the game you mounted, no longer on a page of
+  DCF's own. The arrow keys and Enter choose there as in the other menus. Between the menu and the game the screen is black, as in the originals.
+- **Enhanced in the second game.** 46 options of the first game work in it as well, among them the timeline, the automap, turn-based play,
+  autosave, monster hit points, Attack All and the modern keyboard. 16 are its own, each with its switch:
+  - *Bug fixes:* arrows and spells can strike the fifth member too (Fifth member can be aimed at); each blow is weighed against the armour of
+    the member it strikes (Struck member's own armour counts); a party is lost only when nobody is conscious any more (Paralysed party is not
+    defeated); mages learn their higher spells in the time the rules give (Mages learn at the right pace); an arrow does the damage of its
+    bow and a stone that of its sling, not one point (Bows and slings do their own damage); a ray that never worked turns members to stone
+    (Stone ray works); six lines that could never come up are said (Lost lines); a trap that fired inside the wall fires out of it (Walled-in
+    trap fires); a companion who slips away in the night with some of your things helps you much later, as the game means it, and not only those
+    who turned this companion away (Runaway companion helps later).
+  - *Restored content:* the stone mouths' quest gets its missing end; two lost texts are shown; the fourth portal leads back from a level that
+    had no way out; the restored spells of the first game come along.
+  - *Extended content:* three people whom the original lets go can join the party (More companions); mirror shields protect whoever holds
+    them; a second altar raises the dead; Attack All shoots with bows and slings as
+    well, as it always does in the first game.
+- **The racial bonuses of the manuals** are four options with names alike now (Enhanced, under Bug fixes, each on in a new game). Two are new:
+  *Racial bonus: halflings with slings* in both games and *Racial bonus: gnomes against kobolds* in the first, each +1 to hit, which the manuals
+  promise and the originals never add. The other two are those of before: elves with bows and swords, and the Constitution bonus to saving
+  throws of dwarves, gnomes and halflings. A game in progress has the two new ones off until you switch them on there. In the first game the
+  elves' bonus has counted for swords only until now; it counts for bows too, also in a saved game once you load it.
+- **Glowing hands do not run out** (Enhanced, a bug fix in both games, on in a new game). The originals make a real thing of the glowing hand of
+  Shocking Grasp and Vampiric Touch and forget to free its place after a hit. In the second game the spell fails for good from the sixth time on.
+  In the first, the seventh hit writes over the pattern of a key, and a niche on level 9 gives a glowing hand instead of it. With the fix neither
+  happens. A game in progress goes on as it was.
+- **Two small things of the second game are as in the original now**, in new games; a game in progress goes on as it was. What a thief takes out of a
+  pack keeps its line in the game's table of things, so no new thing gets its number. And in the last fight the hand that strikes the blow at which
+  the foe changes its shape rests from the end of that scene on, 1.8 seconds longer than before.
+- **Balanced Stoneskin is on in a new Enhanced game** of either game. Stoneskin then lasts ten minutes per caster level instead of until monsters
+  have knocked it off. A game in progress keeps its own rule, and an option you have set yourself stays as you set it.
+- **Live play keeps the original's pace, whatever you press.** In both games the world now goes by the clock on the wall, as in the originals: what
+  the party does takes none of its time. Until now every stroke, turn and step moved the world a little on top of that, so a fight ran one and a
+  half to two times as fast while you struck, and up to three times while you turned. What you press while a monster's blow is shown is done after
+  it, one key after the other, as the originals do it. Turn-based play and recorded games are as before. In Enhanced, *Quick live play* (off)
+  brings the quicker way of 1.2.0 back.
+- **The first game: more of the original's rules, and its words and sounds.** All of this was found beside the running original after 1.2.0. A
+  saved game takes the rules when you load it; a timeline of an earlier version replays as it was recorded.
+  - Inscriptions that only a dwarf, a gnome or an elf can read are read when one of them is in the party. Until now nobody could read any of
+    them: 46 places on six levels. (With Fallen members don't count, somebody who is dead or unconscious does not read.)
+  - A step against a wall and a blow from behind are heard, and so is the burst of a spell in the air. What a monster does by magic has a sound
+    of its own.
+  - The message window keeps its lines when two members change places.
+  - A blow that misses writes nothing any more: the hand shows it. The two sentences that say why a blow is not possible stay in Enhanced only,
+    because they help; the original has them for spells alone. A spell that strikes by touch says why it did not strike.
+  - A rest tells each prayer, each learned spell and each healing when it happens. Spells that end are called by their names in the program, the
+    end of a slowed poison is told, and behind the question for whom a spell is cast stands the name of whom you choose. In Authentic the window
+    is empty after a rest, as in the original.
+  - What is in the air when the party leaves a level comes down there and lies on the floor when you come back. Until now it was gone.
+  - A mage learns new spells in a rest only with a spell book among their own things, and the rest does not wait for one who has none.
+  - A thrown thing that is no weapon does one point of harm. Until now it did one or two.
+  - Through some doors and grates a hand reaches the floor of the square ahead.
+  - A burst that comes with a step of the party is seen from the square before the step.
+  - A hit with Shocking Grasp or Vampiric Touch uses up one of six places, and from the seventh on it writes over another thing: a niche on level 9
+    then gives a glowing hand instead of the jewelled key, and one of four locked doors stays shut. The game can still be won. (In Enhanced,
+    Glowing hands do not run out keeps the key right.)
+  - Four more that hardly anybody will see: the hour of a rest that a question has cut in two is one hour for the monsters; hunger that is due
+    at the very end of an action waits for the next one; every monster in a cone throws for its resistance; the number over a hurt member counts
+    among that member's timers.
+- **On a phone:** held sideways the whole picture is seen, names can be typed in full screen too, a long press no longer also picks up the
+  weapon, and the timeline's slider no longer catches a finger that scrolls the page.
+- **Horizon, the automatic player** (the campaign runner, off by default), plays the second game too: from a new party to the ending, in 41,896 steps in the certified run.
+  An open page of a member is shut when it begins to play. New in both games:
+  - A walk to a square picked on the map used to end at the first monster, at a barred way and at a door that needs more than a push. With the
+    campaign runner on, Horizon now goes on to the same square by itself.
+  - When it stops, for whatever reason, the game is in turn-based mode (where that option is on), so nothing goes on while you look at the map.
+  - Its choice of armour counts enchantments and curses everywhere. Until now two sets of armour could change places again and again.
+  - What it puts away goes into the free places of a pack first, and into a hand only when there is no other.
+  - A step that is refused again and again no longer ends its game: it lets that step go for a turn and does something else.
+  In the second game:
+  - Before a rest a mage who knows the spell for it identifies the party's magical items, one after another, what is worn or held first.
+  - It does its thinking beside the page, for every single step, so the picture goes on moving while it plans.
+  In the first game:
+  - At the end of a game it goes down to the last level without detours. Until now it could pass one portal some 190 times first (seen in two games).
+  - Where it had no next step on the last level it goes back to the last monster, if that is all that is left.
+  - It steps out of the way of a spell in the air when standing there would cost hit points, and leaves a switch alone that only shoots.
+  - It gives a mage the spell book back when somebody else carries it.
+  - On Level 12 its decisions take less than half the time they took in 1.2.0 (measured in three games on desktop computers).
+- **Below the picture** the line of what is explored marks the level the party is on.
+- **A lighter page.** `index.html` is about a fifth smaller than it would be: its scripts are printed without comments and spacing. The same page with all of them is in the repository, in `source/`.
+- **The Enhanced guide** says for every option which game has it. In the page it shows what goes for the game that is loaded.
+
 ## 1.2.0
 - **New Game+** (Enhanced): when a game ends with every level's special quest done, the end menu offers NEW GAME+. The
   members you created start again, healed, with their level, experience, abilities and known spells. Their equipment and

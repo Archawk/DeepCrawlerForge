@@ -6,6 +6,8 @@ This is a technical overview of the DeepCrawlerForge engine as shipped in `index
 
 The whole program is one self-contained HTML document: markup, styles and many `<script>` blocks. Development proceeds in numbered *candidates*. Each candidate adds or corrects a scoped behaviour, usually as a new script block that wraps the previous owner of a function. The public build is the same code with the development workbench locked away (see §7). There are no dependencies, bundlers, CDNs or network calls.
 
+Both games run on one engine. Where the second game's program does something in another way, a module of its own answers instead of the first game's reading; the program that is mounted decides which one is asked. What was read from one game's files is never used for the other.
+
 ## 2. Zero embedding: runtime harvesting
 
 Nothing from the original game is stored in the program. When you drop your ZIP:
@@ -55,7 +57,7 @@ Enhanced features that affect gameplay are recorded as timeline state. A replay 
 
 ## 6. Certification (development side)
 
-Correctness is established by comparing against the original DOS program, which runs in development as an **oracle/validator only**. Oracle observations are evidence: they decide pass or fail, but they never become production values or mappings. An automated planner explores the dungeon, and each new kind of interaction must pass a validator comparison before a certificate is recorded in a single certification ledger. Progress stops at the first interaction that is not yet certified. That stopping point is the **certification frontier** ([CERTIFICATION.md](CERTIFICATION.md)).
+Correctness is established by comparing against the original DOS programs, which run in development as **oracles/validators only**. Oracle observations are evidence: they decide pass or fail, but they never become production values or mappings. An automated planner explores the dungeon, and each new kind of interaction must pass a validator comparison before a certificate is recorded in a single certification ledger. Progress stops at the first interaction that is not yet certified. That stopping point is the **certification frontier** ([CERTIFICATION.md](CERTIFICATION.md)).
 
 This tooling, the ledger and the evidence are not part of the public repository.
 
@@ -64,10 +66,11 @@ This tooling, the ledger and the evidence are not part of the public repository.
 The public `index.html` is produced mechanically from the development build of the same release ([RELEASES.md](RELEASES.md)):
 
 - The default profile is Authentic. The Forge selector is removed, and a stored Forge preference is ignored.
-- A small edition gate refuses to enter any level beyond the frontier. For stairs and other source transitions, the refusal happens *before* any state changes (the same fail-closed path the engine already uses for a missing level file). Other loaders, such as imports and restores, fail closed before loading. The gate adds no timer, RNG or gameplay state.
+- A small edition gate refuses to enter any level of the first game beyond the frontier. The second game's levels are all open. For stairs and other source transitions, the refusal happens *before* any state changes (the same fail-closed path the engine already uses for a missing level file). Other loaders, such as imports and restores, fail closed before loading. The gate adds no timer, RNG or gameplay state.
 - External web fonts are removed, so the page makes no network requests.
 - A credit line under the game shows the copyright, the licence and an *unofficial fan project, not affiliated* disclaimer.
-- Gameplay code is otherwise byte-for-byte the development build. `BUILD-INFO.json` records the SHA-256 of both builds.
+- As the last step the scripts are printed without their comments and spacing, so that the page loads faster. The page as it stood before is its source: [`source/DeepCrawlerForge.html`](../source/README.md).
+- Gameplay code is otherwise byte-for-byte the development build in the source page, and the same code token by token in `index.html`. `BUILD-INFO.json` records the SHA-256 of all three.
 
 ## 8. Known limits
 
