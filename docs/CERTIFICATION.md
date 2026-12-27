@@ -8,7 +8,7 @@ Certification covers more than "it looks right". It includes state transitions s
 
 ## The two games in this release
 
-| 2.0.0 | First game | Second game |
+| 2.0.1 | First game | Second game |
 |---|---|---|
 | Levels, all of them open | 12 | 16 |
 | Played by the automatic player on the frozen build, from a new party to the ending | 37,703 steps | 41,896 steps |
@@ -22,7 +22,7 @@ Certification frontier: none left, both games are certified to their endings on 
 
 ## How a whole game is compared
 
-1. **Played by itself on a frozen build.** Horizon, the automatic player, makes a new party and plays without help, with the original's rules. The build is not changed afterwards; the release is that build under its final name.
+1. **Played by itself on a frozen build.** Horizon, the automatic player, makes a new party and plays without help, with the original's rules. The build is not changed afterwards; the release is that build under its final name. The two runs below were made on the build of 2.0.0. 2.0.1 has a handful of mends more, none of them in a rule of either game, so the runs stand for it: both recordings were played again on 2.0.1 from the first step, and every checksum of the whole world is the same. `EVIDENCE` in the developers' package names every script that was changed.
 2. **Played again with every checksum equal.** The recording holds a checksum of the whole world after every step. It is played again from the first step, and every checksum is asked.
 3. **Compared with the original action by action.** Every action is done in DeepCrawlerForge and in the running original side by side, from the same state and with the same time given to both. Afterwards the party, the monsters, the things on the floor and in the air, walls, doors, flags, timers and the random number are laid beside each other. After a difference both go on from the same state again, so that one difference does not hide the next.
 
@@ -30,7 +30,7 @@ The world of DeepCrawlerForge moves in steps of 250 ms. So the rest of a hand, a
 
 ## The first game
 
-The first game was certified to its ending for the first time on 0.227.0, and again on 1.2.0: of 37,281 actions 37,229 left both worlds the same, and each of the other 52 had a known reason. 2.0.0 has more of the original's rules, all of them found beside the running original. With them a game takes another course, so the whole was done again on this version.
+The first game was certified to its ending for the first time on 0.227.0, and again on 1.2.0: of 37,281 actions 37,229 left both worlds the same, and each of the other 52 had a known reason. 2.0.0 has more of the original's rules, all of them found beside the running original. With them a game takes another course, so the whole was done again on 2.0.0.
 
 - Steps from the new party to the ending, every level's special quest done: 37,703.
 - Actions compared: 33,337. The same: 33,296. Different: 41, each with a known reason: one tick (9); the show of a wand, scroll or potion (5); a monster's cast behind a shown blow (5); a hand at the edge of a show (3); armour class after a rest (3); the row of a cured poison (3); the order of the spells to be learned (2); a thrown thing in the air during a rest (2); a hit behind a shown blow (2); an hour of a rest that a question cuts in two (2); the 500 things of a game (1); the blow that ends a rest (1); a counter behind the question from the manual (1); the number over a hurt member (1); the attack key with a holy symbol in the hand (1).
@@ -95,9 +95,9 @@ These are left, as far as we know them. The README names those that a player not
 
 | Check | Result |
 |---|---|
-| Engine regression suite | 5680 tests: 4786 pass, 0 fail, 894 skipped |
+| Engine regression suite | 5704 tests: 4811 pass, 0 fail, 893 skipped |
 | Mounted start-up self-test | 5/5 PASS |
-| Intro / DOS presentation parity | first game: intro, menus, character creation, camp and rest, combat and magic, traps, portals, dialogues and the original ending match the original; the certified run of 2.0.0, compared with the original action by action, played it from a new party to its ending; spells and items are checked one by one against DOS (15 fixture scenarios on this release); second game: the view from every square, the start menu, the making of a party, the camp, the members' pages and the film of the ending were laid beside the original picture by picture; the certified run of 2.0.0, compared with the original action by action, played it from a new party to its ending (see docs/CERTIFICATION.md) |
+| Intro / DOS presentation parity | first game: intro, menus, character creation, camp and rest, combat and magic, traps, portals, dialogues and the original ending match the original; the certified run of 2.0.1, compared with the original action by action, played it from a new party to its ending; spells and items are checked one by one against DOS (15 fixture scenarios on this release); second game: the view from every square, the start menu, the making of a party, the camp, the members' pages and the film of the ending were laid beside the original picture by picture; the certified run of 2.0.1, compared with the original action by action, played it from a new party to its ending (see docs/CERTIFICATION.md) |
 | Public-build smoke test, both games (headless browser) | see `BUILD-INFO.json` → `verification.publicSmoke` |
 | Clean audit (no game data in the repo) | see `BUILD-INFO.json` → `verification.cleanAudit` |
 

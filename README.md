@@ -6,7 +6,7 @@ DeepCrawlerForge is a single HTML file. Open it in a modern browser and give it 
 
 It includes **no game data**. Graphics, text, levels, fonts, sound and even the screen layout are read from your files, in your browser, every time the game starts. Nothing is uploaded.
 
-> **DeepCrawlerForge 2.0.0** (released 2026-12-27). Both games are open from their first level to their ending. See [Certification status](#certification-status).
+> **DeepCrawlerForge 2.0.1** (released 2026-12-28). Both games are open from their first level to their ending. See [Certification status](#certification-status).
 
 ---
 
@@ -57,9 +57,9 @@ DeepCrawlerForge is developed against the original games. During development, th
 | | This release |
 |---|---|
 | Certification frontier | none left, both games are certified to their endings on this version |
-| Engine regression suite | 5680 tests: 4786 pass, 0 fail, 894 skipped |
+| Engine regression suite | 5704 tests: 4811 pass, 0 fail, 893 skipped |
 | Mounted start-up self-test | 5/5 PASS |
-| Intro / DOS presentation parity | first game: intro, menus, character creation, camp and rest, combat and magic, traps, portals, dialogues and the original ending match the original; the certified run of 2.0.0, compared with the original action by action, played it from a new party to its ending; spells and items are checked one by one against DOS (15 fixture scenarios on this release); second game: the view from every square, the start menu, the making of a party, the camp, the members' pages and the film of the ending were laid beside the original picture by picture; the certified run of 2.0.0, compared with the original action by action, played it from a new party to its ending (see docs/CERTIFICATION.md) |
+| Intro / DOS presentation parity | first game: intro, menus, character creation, camp and rest, combat and magic, traps, portals, dialogues and the original ending match the original; the certified run of 2.0.1, compared with the original action by action, played it from a new party to its ending; spells and items are checked one by one against DOS (15 fixture scenarios on this release); second game: the view from every square, the start menu, the making of a party, the camp, the members' pages and the film of the ending were laid beside the original picture by picture; the certified run of 2.0.1, compared with the original action by action, played it from a new party to its ending (see docs/CERTIFICATION.md) |
 
 [docs/CERTIFICATION.md](docs/CERTIFICATION.md) explains what "certified" means, and says for the second game what has been compared with the original and what has not.
 

@@ -45,7 +45,7 @@ know for that it reads from the programs of the levels:
 
 ## How well it plays
 Measured on 2.0.0 with 24 new games, each with a party and a seed of its own, played with the original's rules and without
-help. All of them are counted. After they had been played, three faults were repaired: in the second game, a member who carried a thing that a level had made with a picture of its own could not be sent away to make room for somebody else, and nobody could take such a thing up from the floor; in the second game, the mark that the party is given on the ninth level was not drawn in the palm of an empty first hand; in the second game, Horizon could come to a stand or go to and fro: before a passage that looks shut from one square and open from the next, before a stuck door that had not given way at the first try, before a foe in the only way that it had once found too dear, between two things thrown to hold a room open, and with a wand and a weapon that changed places in one hand; and in a fight it did not take a closed door beside the party as a way out. All 24 were then played again on the released page from their first step, and every checksum came out the same.
+help. All of them are counted. After they had been played, six faults were repaired: three lines of the first game stood in the page itself, in other letters, and come out of the player's files now; an archive of the first game without its launching program was taken for one of the second game; in the second game, a member who carried a thing that a level had made with a picture of its own could not be sent away to make room for somebody else, and nobody could take such a thing up from the floor; in the second game, the mark that the party is given on the ninth level was not drawn in the palm of an empty first hand; in the second game, Horizon could come to a stand or go to and fro: before a passage that looks shut from one square and open from the next, before a stuck door that had not given way at the first try, before a foe in the only way that it had once found too dear, between two things thrown to hold a room open, and with a wand and a weapon that changed places in one hand; and in a fight it did not take a closed door beside the party as a way out; near a trap that shoots the automatic player could go to and fro on its way back to an earlier level. All 24 were then played again on the released page from their first step, and every checksum came out the same.
 
 | | |
 |---|---|
@@ -66,7 +66,7 @@ a window that is covered or minimised, everything takes longer in proportion. In
 These games had the original's rules. With the bug fixes and the added content of Enhanced switched on, no batch of its own was measured for this version.
 
 **The second game** was measured on this version with 24 new games of its own, each with a party and a seed of its own, played with the original's rules and without
-help. All of them are counted.
+help. All of them are counted. After they had been played, three faults were repaired: three lines of the first game stood in the page itself, in other letters, and come out of the player's files now; an archive of the first game without its launching program was taken for one of the second game; near a trap that shoots the automatic player could go to and fro on its way back to an earlier level. All 24 were then played again on the released page from their first step, and every checksum came out the same.
 
 | | |
 |---|---|

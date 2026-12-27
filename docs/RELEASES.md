@@ -8,7 +8,7 @@ Development happens in a private workspace that holds the full engine for both g
 4. the certification checkpoint
 5. **this public repository**, as a ZIP
 
-Since 1.0.0 there is no certification checkpoint any more (4). The runner timeline (2) is the recording of a certified run; 2.0.0 has two of them, one of each game.
+Since 1.0.0 there is no certification checkpoint any more (4). The runner timeline (2) is the recording of a certified run; 2.0.1 has two of them, one of each game.
 
 Package 5 is generated mechanically from package 3 by a packager that lives in the master handover. It is never edited by hand. Each build:
 

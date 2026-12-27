@@ -16,7 +16,7 @@
    non-player profile so the engine's own startup restore cannot select the Forge workbench.
    No gameplay state, clock, timer or RNG is touched. */
 (()=>{'use strict';
-  const CONFIG={"schema":"dcf-public-edition-runtime-config-v1","release":"2.0.0","buildId":"2.0.0","profiles":["authentic","enhanced"],"defaultProfile":"authentic","frontier":{"policy":"certified-only","certifiedLevels":[1,2,3,4,5,6,7,8,9,10,11,12],"frontierLevel":12,"maxPlayableLevel":12,"refusedMessage":"The way on is sealed in this preview.","refusedImportMessage":"That save is past this preview (max level {max}).","frontierLevelNotice":"Level {level} is still being certified."}};
+  const CONFIG={"schema":"dcf-public-edition-runtime-config-v1","release":"2.0.1","buildId":"2.0.1","profiles":["authentic","enhanced"],"defaultProfile":"authentic","frontier":{"policy":"certified-only","certifiedLevels":[1,2,3,4,5,6,7,8,9,10,11,12],"frontierLevel":12,"maxPlayableLevel":12,"refusedMessage":"The way on is sealed in this preview.","refusedImportMessage":"That save is past this preview (max level {max}).","frontierLevelNotice":"Level {level} is still being certified."}};
   try{Object.defineProperty(globalThis,'DCF_PUBLIC_EDITION_CONFIG',{value:Object.freeze(CONFIG),writable:false,configurable:false});}catch(_){}
   try{
     const allowed=new Set((CONFIG&&CONFIG.profiles)||['authentic','enhanced']);
@@ -29,8 +29,8 @@
 <style id="dcf-public-edition-style">.forge-only,[data-prof-btn="forge"]{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>DeepCrawlerForge</title>
-<meta name="dcf-build" content="2.0.0" />
-<meta name="dcf-version" content="2.0.0" />
+<meta name="dcf-build" content="2.0.1" />
+<meta name="dcf-version" content="2.0.1" />
 <style>
   :root{ --iron:#14110e; --iron-2:#1d1813; --iron-3:#251e17; --line:#3a2f25; --bone:#e8ddc9; --muted:#8a7a64; --ember:#ff6a2b; --ember-d:#b8431a; --temper:#4fd6a8; --fail:#ff5168; --door:#ffb454; --stair:#4fd6a8; --tele:#b98cff; }
   *{ box-sizing:border-box; }
@@ -7216,7 +7216,7 @@ function advanceWorld(a){
     if(!sourceDoorOwner&&!sourceDoorSurfaceUse&&!sourceDoorControlUse){
       if(frontFace&&frontFace.knob){ toggleDoorBlk(frontDoor.block,frontKey); did=true; }
       else if(farFace&&farFace.knob){ toggleDoorBlk(farDoor.block,farKey); did=true; }
-      else if(frontDoor||farDoor){ if(!QUIET) setMessage("NO ONE IS ABLE TO PRY THIS DOOR OPEN."); did=true; }
+      else if(frontDoor||farDoor){ if(!QUIET) setMessage(dcfProgramSays('doorPryImpossible')); did=true; }
     }
     if(nicheInteract()) { renderFPV(); return; }                   // alcove take/put (wall flag 0x80) happens before special-wall dispatch
     const leverBlk=sourceDoorControlUse?((sourceDoorControlUse.block|0)&0x3ff):specialWallAction(sourceDoorSurfaceUse);             // source local-button direct owner, door-surface pry/force, or wall control
@@ -7240,7 +7240,7 @@ function advanceWorld(a){
   if(ST._blockedByMon){ if(!QUIET) setMessage("something blocks your way."); delete ST._blockedByMon; }
   if(ST.pos!==prev){ if(!QUIET) setMessage(""); fireRoutine(prev,"leave"); fireRoutine(ST.pos,"enter");   /* Candidate185: step-off event */if(SOURCE_DIALOGUE){SOURCE_DIALOGUE.deferredCompletion="postStepPositionSet";return;}if(SOURCE_ENDING){SOURCE_ENDING.deferredCompletion="postStepPositionSet";return;} }
   if(relocated)dcfPositionSetComplete(prev,'step');   /* Candidate200: the second sweep and the count follow the programs */
-  else if((a==="Forward"||a==="Back"||a==="StrafeL"||a==="StrafeR") && !QUIET){ setMessage("YOU CAN'T GO THAT WAY."); }
+  else if((a==="Forward"||a==="Back"||a==="StrafeL"||a==="StrafeR") && !QUIET){ setMessage(dcfProgramSays('movementBlocked')); }
   commitSimulationTick("step",false);
 }
 /* Candidate200 — the original's party position set (DOS-proven, engine rule "position-set-nesting").
@@ -8710,7 +8710,7 @@ function drawSpellMenu(o,SX,SY){                                 // the original
 function memPickCharacter(ci){
   const c=ST.party[ci];
   const fits=c&&c.hp>0&&casterSlots(c)&&(MEM_KIND==="mem"?c.cls==="Mage":c.cls!=="Mage");
-  if(!fits){ setMessage(`${c?c.name:"that one"} cannot ${MEM_KIND==="mem"?"memorize spells":"pray for spells"}.`); return; }
+  if(!fits){ setMessage(`${c?c.name:"that one"} has no spells to choose.`); return; }
   MEM_PICK=false; MEM_CI=ci; MEM_OPEN=true; MEM_LVL=1;
   c.memPlan=c.memPlan||{};
   renderAuthentic();
@@ -8719,7 +8719,7 @@ function drawMemPick(o,SX,SY){                                   // image 2: the
   const V=AUTH_VIEW||{x:0,y:0,w:176,h:120}, F=FONT6;
   o.fillStyle="#8a8ede"; o.fillRect(V.x*SX,V.y*SY,V.w*SX,V.h*SY);
   MEM_ROWS=[];
-  const lines=["SELECT A CHARACTER","FROM YOUR PARTY",`WHO WOULD LIKE TO`, MEM_KIND==="mem"?"MEMORIZE SPELLS.":"PRAY FOR SPELLS."];
+  const lines=["WHOSE SPELLS","ARE TO BE CHOSEN?"];
   lines.forEach((t,i)=>fntText(o,F,t, V.x+8, V.y+18+i*10, "#f0f0ff", SX,SY));
   const ex={x:V.x+V.w-40,y:V.y+V.h-14,w:36,h:10},hot=AUTH_HOVER.kind==="mempick"&&AUTH_HOVER.index===0;
   o.fillStyle="#6a6ac0"; o.fillRect(ex.x*SX,ex.y*SY,ex.w*SX,ex.h*SY);
@@ -8734,7 +8734,7 @@ function drawMemMenu(o,SX,SY){                                   // source-style
   MEM_ROWS=[];
   const plan=c.memPlan||{};
   const usedAt=li=>Object.entries(plan).reduce((a,[id,n])=>a+((((SPELLS[id]||{}).lvl||1)-1)===li?n:0),0);
-  fntText(o,F,"SPELLS AVAILABLE:", V.x+4, V.y+4, "#7ae0e8", SX,SY);
+  fntText(o,F,"TO CHOOSE FROM:", V.x+4, V.y+4, "#7ae0e8", SX,SY);
   for(let l=1;l<=5;l++){
     const x=V.x+4+(l-1)*26, y=V.y+13, has=l<=slots.length, hot=AUTH_HOVER.kind==="mem"&&AUTH_HOVER.index===MEM_ROWS.length;
     o.fillStyle="#9a9ae2"; o.fillRect(x*SX,y*SY,20*SX,13*SY);
@@ -8820,11 +8820,13 @@ function authArrowHitRects(){
   return out.map(r=>({x:Math.max(0,r.x),y:Math.max(0,r.y),w:Math.max(1,r.w),h:Math.max(1,r.h)}));
 }
 function restPanelRect(){const V=AUTH_VIEW||{x:0,y:0,w:176,h:120};return {x:V.x,y:V.y||0,w:V.w,h:V.h};}
-function restFinalText(rs){if(!rs)return "";if(rs.reason==="monster")return "REST INTERRUPTED.";if(rs.reason==="food")return "THE PARTY NEEDS FOOD.";if(rs.reason==="manual")return "REST ABORTED.";if(rs.reason==="death")return "THE PARTY CANNOT CONTINUE RESTING.";if(rs.reason==="limit")return "REST ENDED.";return "ALL CHARACTERS ARE FULLY RESTED.";}
+/* (edit E341z23) a line of the mounted program, by what it is for: another game's own reading of it, or the page's (dev82b finds them by their neighbours) */
+function dcfProgramSays(k){const G=typeof dcfSecondReading==='function'?dcfSecondReading('base','programSays'):null,own=G?G(k):null;if(own)return own;const D=globalThis.DCF_DEV82B,r=D&&typeof D.compile==='function'?D.compile().recipes[k]:null;return r?String(r.text):'';}
+function restFinalText(rs){if(!rs)return "";if(rs.reason==="monster")return "REST INTERRUPTED.";if(rs.reason==="food")return "THE PARTY NEEDS FOOD.";if(rs.reason==="manual")return "REST ABORTED.";if(rs.reason==="death")return "THE PARTY CANNOT CONTINUE RESTING.";if(rs.reason==="limit")return "REST ENDED.";return dcfProgramSays('fullyRested');}
 function drawRestScreen(o,SX,SY){
   const rs=ST&&ST.restSession;if(!rs)return;const p=restPanelRect(),F=FONT8||FONT6,S=FONT6||FONT8;
   o.fillStyle="#777bbb";o.fillRect(p.x*SX,p.y*SY,p.w*SX,p.h*SY);
-  if(F)fntText(o,F,"Resting party.",p.x+5,p.y+5,"#55e5e5",SX,SY);
+  if(F)fntText(o,F,"At rest",p.x+5,p.y+5,"#55e5e5",SX,SY);
   if(rs.active){
     if(F)fntText(o,F,`Hours rested: ${rs.hours|0}`,p.x+5,p.y+27,"#f4f0e8",SX,SY);
   }else{
@@ -19521,7 +19523,7 @@ function lockLanguageEvidence(){
 function clwEvidence(){
  let row=null;try{const reg=ACTIVE_CONTENT_PACK&&ACTIVE_CONTENT_PACK.definitions&&ACTIVE_CONTENT_PACK.definitions.spells&&ACTIVE_CONTENT_PACK.definitions.spells.registry;row=(reg&&reg.rows||[]).find(x=>/cure light wounds/i.test(String(x.name||'')))||null;}catch(_){}
  const h=row&&row.handler||row&&row.primaryHandler||null;
- return {status:row&&h&&!row.secondaryHandler&&!row.cleanupHandler?'closed-no-distinct-particle-consumer':'mount-required',spell:row&&row.name||'Cure Light Wounds',primaryHandler:h||null,secondaryHandler:row&&row.secondaryHandler||null,cleanupHandler:row&&row.cleanupHandler||null,runtimePolicy:'healing changes HP only; legacy authored portrait sparkle remains disabled in both modes',modeParity:true};
+ return {status:row&&h&&!row.secondaryHandler&&!row.cleanupHandler?'closed-no-distinct-particle-consumer':'mount-required',spell:row&&row.name||'',primaryHandler:h||null,secondaryHandler:row&&row.secondaryHandler||null,cleanupHandler:row&&row.cleanupHandler||null,runtimePolicy:'healing changes HP only; legacy authored portrait sparkle remains disabled in both modes',modeParity:true};
 }
 function initMaintenanceScheduler(){
  if(!ST||!LEVEL_DATA)return null;
@@ -26602,7 +26604,7 @@ try{syncPrecedence();}catch(_){}
 </script>
 <script id="dev95se-candidate200-horizon-poison-rest">
 /* Candidate200 — Horizon: no rest while a party member is poisoned and nothing can cure it.
-   The original asks before a rest with a poisoned member ("Poisoned party members will die! Rest anyway?"), and it means it:
+   The original asks before a rest with a poisoned member (it warns that he will not live, and asks whether to rest all the same), and it means it:
    the rest kills the member within its first hour (a Slow Poison only delays that by a few hours; see the Candidate200
    notes). The recovery layer wanted a rest for the party's wounds, found no choice of that prompt that leads to a rest
    session without a further prompt, and stopped Horizon (Level 4, turn 5956, after a poisonous bite: the campaign loop's
@@ -38650,8 +38652,8 @@ globalThis.DCF_DEV95RW_HAND_USE=Object.freeze({revision:REV,harvest,report,isWan
      food ....... writes the food field;
      effect bit . the same effect-word bit the Invisibility spell sets;
      spell routine the routine the Neutralize Poison spell calls;
-     nothing .... only the presentation (an original bug: that potion - Speed - has no effect; its message still says
-                  "fast and agile"). Enhanced bug fix "Potion of Speed works" (fixSpeedPotion, Bug fixes, on by default):
+     nothing .... only the presentation (an original bug: that potion - Speed - has no effect, though its message still
+                  says how quick one feels). Enhanced bug fix "Potion of Speed works" (fixSpeedPotion, Bug fixes, on by default):
                   the drinker gets the buff of the spell whose DCF program hastes (Haste), for that character only.
    Then "<name> feels <n-th adjective>!" unless the poison took. No hand timer. DOS oracle: c192-potion-dos-oracle.js.
    Also: the condition routine prints "<name> is <label>!" with its own format; DCF had bridged "is poisoned!" / "is
@@ -51242,6 +51244,8 @@ const isDosMz=b=>!!b&&b.length>=28&&b[0]===0x4d&&b[1]===0x5a&&!newFormat(b);
 // DOS 8.3 file names stored NUL-terminated inside a program (a format fact of DOS paths, nothing game-specific)
 function dosNames(b){const out=new Set();let s='';for(let i=0;i<b.length;i++){const c=b[i];if(c>=0x21&&c<0x7f&&s.length<13){s+=String.fromCharCode(c);continue;}if(c===0&&/^[A-Za-z0-9_$~!#%&'(){}@^`-]{1,8}\.[A-Za-z0-9_$~!#%&'(){}@^`-]{1,3}$/.test(s))out.add(s.toUpperCase());s='';}return out;}
 let PROGRAMS=null;
+  /* (edit E2G-201) the main program of the first game's folder is never this start-up's, not even when the program that launches it is missing in the archive: the check of the archive says then which file is missing (c224-game-zip) */
+  const listedForTheFirst=n=>{const Z=globalThis.DCF_C224_GAME_ZIP;return !!Z&&Z.files().needed.includes(String(n).toUpperCase());};
 function programs(){const v=typeof VFS!=='undefined'?VFS:null,n=v&&v.size|0;if(PROGRAMS&&PROGRAMS.vfs===v&&PROGRAMS.size===n)return PROGRAMS.value;
  const main=typeof dcfMainProgramByStructure==='function'?dcfMainProgramByStructure():null;let setup=null,setupRule=null,candidates=0,launchedBy=[];
  if(main){const mb=vfsBytesOf(main),mnames=dosNames(mb),progs=new Set(),rows=[];
@@ -51254,7 +51258,7 @@ function programs(){const v=typeof VFS!=='undefined'?VFS:null,n=v&&v.size|0;if(P
   // the main program is its own entry point when no other mounted program names it (nothing launches it); a game whose main
   // program is launched by another program (the first game: its presentation program starts it) keeps its own start-up chain
   launchedBy=named.filter(r=>r.names.has(String(main).toUpperCase())).map(r=>r.name).sort();}
- const value={main,mainIsEntryPoint:!!main&&launchedBy.length===0,launchedBy,setup,setupCandidates:candidates,setupRule};PROGRAMS={vfs:v,size:n,value};return value;}
+ const value={main,mainIsEntryPoint:!!main&&launchedBy.length===0&&!listedForTheFirst(main),launchedBy,setup,setupCandidates:candidates,setupRule};PROGRAMS={vfs:v,size:n,value};return value;}
 
 /* ---- generic PC answers the second game's programs ask for ------------------------------------------------------- */
 // DOS functions that take a path in DS:DX (PC fact): make/remove/change directory, create, open, delete, attributes, exec, find first, create new
@@ -57540,7 +57544,7 @@ function enter(r,{hunger=1}={}){if(typeof ST==='undefined'||!ST)fail('no world h
  for(const V of [globalThis.DCF_E2G_TOUCH,globalThis.DCF_E2G_FLIGHTS])if(V&&typeof V.report==='function')V.report();   /* the view's fields and pictures are read from the program now, so that the first press does not wait for them */
  if(globalThis.DCF_E2G_RESTORED)DCF_E2G_RESTORED.entered();   /* what DCF brings into a world comes when that of the file stands (eob2-restored.js) */
  return {ground:(ST.ground||[]).length,held:!!HELD_ITEM,levels:w?Object.keys(w.levels).map(Number):[]};}
-/* (edit g1-25) What a program makes can have a picture of its own, or a name. The list of all things kept the pattern's for it, and by that difference the engine took it for another thing: it had no number. Whoever carried it could not be sent away (the talk closed, and nobody had gone or come), and nobody could take it up from the floor.
+/* (edit E2G-25) What a program makes can have a picture of its own, or a name. The list of all things kept the pattern's for it, and by that difference the engine took it for another thing: it had no number. Whoever carried it could not be sent away (the talk closed, and nobody had gone or come), and nobody could take it up from the floor.
    The number of a thing, for this game's own places: a thing of the kind that the list has under its number is that thing, and the list gets its picture and its name. So a game that was played before is right too */
 function listedAs(it){const G=globalThis.DCF_DEV92G;if(!it||!G||typeof G.identity!=='function')return null;const n=G.identity(it);if(n!=null||typeof G.stateView!=='function')return n;const k=Number.isInteger(it.sourceSaveItemIndex)?it.sourceSaveItemIndex:it.idx,L=G.stateView(),r=L&&Array.isArray(L.records)?L.records[k]:null;
  if(!r||(r.type|0)!==(it.type|0))return n;const I=itemLayout(),raw=Array.isArray(r.raw)?r.raw.slice():r.raw;if(Array.isArray(raw))for(const [f,at] of [['icon',I.look],['nameUnid',I.plain],['nameId',I.full]])if(at<raw.length)raw[at]=it[f]&255;L.records[k]={...r,icon:it.icon,nameUnid:it.nameUnid,nameId:it.nameId,raw};return G.identity(it);}
@@ -57556,7 +57560,7 @@ function join(n,made=null){const b=program(),R=record(b),T=travellers(b),raw=mad
  named.forEach((t,k)=>{const it=t?newItem(t):null;if(!it)return;if(k===R.quiver){c.quiverItems=[it];c.arrows=1;c.sourceQuiverHead=it.sourceSaveItemIndex|0;}else c.inv[k]=it;});
  c.sourceArmorClass=armourNow(c,b);ST.party.sort((p,q)=>(p.sourceCharacterIndex|0)-(q.sourceCharacterIndex|0));if(was)delete was[slot];if(typeof globalThis.dcfC228TimerOwners==='function')globalThis.dcfC228TimerOwners();return c;}
 /* a member of a full party goes to make room: what they carry falls, and the newcomer takes this very place (nobody moves up, as they do when a member is dropped in the camp) */
-function sendAway(i){const c=(ST.party||[])[i|0];if(!c)fail(`no member ${i} to send away`);for(const it of [...(c.inv||[]),...(c.quiverItems||[])])listedAs(it);   /* (edit g1-25) */return globalThis.DCF_DEV95CK.performRemoval(c.sourceCharacterIndex|0,{replacement:true});}
+function sendAway(i){const c=(ST.party||[])[i|0];if(!c)fail(`no member ${i} to send away`);for(const it of [...(c.inv||[]),...(c.quiverItems||[])])listedAs(it);   /* (edit E2G-25) */return globalThis.DCF_DEV95CK.performRemoval(c.sourceCharacterIndex|0,{replacement:true});}
 /* a dead member lives again: one hit point, and nothing else changes */
 function revive(i){const c=(ST.party||[])[i|0];if(!c)fail(`no member ${i}`);c.hp=1;return c;}
 /* What is left of somebody: a thing of its own kind whose value is the number of a traveller, counted from one. The remains the party carries, in the order the program looks for them: member by member through every
@@ -58038,7 +58042,7 @@ function attach(){if(attached)return false;attached=true;const ID='eob2-e2g-touc
 /* what a click on the floor of the party's own square could take now, by the things' numbers: the topmost one of each corner the view has a field for. DCF's option that picks up what was thrown asks
    for it; the engine's own list knows the first game's piles */
 /* E2G-7: the uppermost thing of each corner of the party's own square, before it and behind it */
-/* (edit g1-25) the number of a thing: eob2-party.js */
+/* (edit E2G-25) the number of a thing: eob2-party.js */
 const listedAs=it=>{const F=globalThis.DCF_E2G_PARTY;return F&&typeof F.listedAs==='function'?F.listedAs(it):globalThis.DCF_DEV92G.identity(it);};
 function underfoot(){if(!ST||!MAZE)return [];const V=fields(),here=ST.pos&0x3ff,f=ST.facing&3,out=new Set();for(let k=0;k<4;k++){const t=topAt(here,V.corners[f*4+k]),id=t?listedAs(t):null;if(Number.isInteger(id)&&id>0)out.add(id);}return [...out];}
 function reach(){if(!ST||!MAZE)return [];const V=fields(),here=ST.pos&0x3ff,f=ST.facing&3,out=new Set();for(const g of V.floor)if(g.rank<V.split){const t=topAt(here,V.corners[f*4+g.rank]),id=t?listedAs(t):null;if(Number.isInteger(id)&&id>0)out.add(id);}return [...out];}
@@ -60612,9 +60616,12 @@ function facts(b=LAST_EXE){return RU().tools.kept(b,'sounds',()=>{const {one,uni
    refused: a small routine that prints a line, plays a sound and waits for no answer. A thing that is sent flying: one kind of thing has its own sound, the routine asks for that kind just before; a thing that comes down is heard at the party's square: the one number
    that is asked for there. null: the program has none there, or not exactly one */
 function events(b=LAST_EXE){return RU().tools.kept(b,'sounds-events',()=>{const {uniq,made,callers,routine,num}=RU().tools,R=RU().facts,rows=callers(b,facts(b).plain).map(c=>({id:num(c.v[0]),from:c.from})).filter(r=>r.id>0),only=f=>{try{const l=uniq(f().map(r=>r.id));return l.length===1?l[0]:null;}catch(_){return null;}},inside=f=>only(()=>{const e=f().entry;return rows.filter(r=>r.from===e);});
+  const turned=()=>rows.filter(r=>{const l=made(b,r.from);return routine(b,r.from).ins.length<=16&&l.length===3&&l[0].v.length===2&&num(l[0].v[0])!=null&&!l[2].v.length;});
   return freeze({playerMeleeSwing:only(()=>{const e=R.attack().entry;return rows.filter(r=>made(b,r.from).some(c=>c.to===e));}),partyHit:inside(R.memberHarm),/* a member that dies: the harm hands him over to another routine, and that one sounds */partyDeath:only(()=>{const e=R.memberHarm().entry,to=new Set(made(b,e).map(c=>c.to));return rows.filter(r=>r.from!==e&&to.has(r.from));}),landed:only(()=>callers(b,facts(b).here.at).map(c=>({id:num(c.v[0])})).filter(r=>r.id>0)),launch:(()=>{const out=[];for(const c of callers(b,facts(b).plain)){if(num(c.v[0])!=null)continue;const q=c.r.ins.filter(x=>x.kind==='cmp-imm'&&x.at<c.at&&x.mem&&x.mem.base.join()==='bp').pop(),j=q&&c.r.byAt.get(q.next!=null?q.next:q.at+q.len);
     if(!j||j.kind!=='jcc'||(j.cc!==4&&j.cc!==5)||c.at-q.at>24)continue;const l=[c.r.byAt.get(j.target),c.r.byAt.get(j.next!=null?j.next:j.at+j.len)],[own,other]=j.cc===4?l:l.reverse();   /* 4: equal, 5: not */if(own&&other&&own.kind==='mov-reg-imm'&&other.kind==='mov-reg-imm'&&own.imm>0&&other.imm>0&&own.imm<120&&other.imm<120)out.push({kind:q.imm,own:own.imm,other:other.imm});}return uniq(out.map(x=>JSON.stringify(x))).length===1?freeze(out[0]):null;})(),
-   refused:only(()=>rows.filter(r=>{const l=made(b,r.from);return routine(b,r.from).ins.length<=16&&l.length===3&&l[0].v.length===2&&num(l[0].v[0])!=null&&!l[2].v.length;}))});});}
+   refused:only(turned),/* and the line that it prints: its place */refusedLine:(()=>{try{const l=uniq(turned().map(r=>num(made(b,r.from)[0].v[0])&0xffff));return l.length===1?l[0]:null;}catch(_){return null;}})()});});}
+/* a line of the program for the page's oldest part, by what it is for (edit E2G-202): the refused step's, and the one at a door that nobody can force. null: it is none of these, or not found; the shared reading is asked then */
+function says(k){try{const p=k==='movementBlocked'?events().refusedLine:k==='doorPryImpossible'?RU().facts.pryDoor().text:null;return p==null?null:RU().tools.textAt(LAST_EXE,p&0xffff)||null;}catch(_){return null;}}
 /* the word of the player's settings: 0 no sound, 1 the FM chip, others the speaker. Without the file (the program would not start): the FM chip when a level's file for it is there */
 function chosen(F){const f=VFS.get(F.setting.file);if(f){const q=vfsBytes(f);if(q&&q.length>=F.setting.at+2)return q[F.setting.at]|(q[F.setting.at+1]<<8);}return [...VFS.keys()].some(k=>/\.ADL$/i.test(k))?1:2;}
 /* ---- 2. the program's own driver ------------------------------------------------------------------------------------------------------------------------------- */
@@ -60710,7 +60717,7 @@ if(globalThis.DCF_E2G_READINGS){const D='dev95di-source-positional-audio-level-a
  DCF_E2G_READINGS.add('dcf-studio-intro-script','partyAudioAssignment',what=>{const id=told(what);return id>0?{logicalId:id}:null;});
  DCF_E2G_READINGS.add(H,'playCommonItemLaunchAudio',(it,meta)=>{const l=told('launch');return l?sound(it&&(it.type|0)===l.kind?l.own:l.other,null,{...(meta||{}),semantic:'projectileLaunch'}):{played:false,reason:'no sound read for a throw'};});
  DCF_E2G_READINGS.add(H,'playPhysicalItemReleaseAudio',(f,meta)=>{const id=told('landed');return id?sound(id,ST.pos,{...(meta||{}),semantic:'projectileRelease'}):{played:false,reason:'no sound read for a landing'};});
- DCF_E2G_READINGS.add(D,'playPositionedLogicalSound',(id,block,meta)=>sound(id,block,meta||{}));DCF_E2G_READINGS.add(D,'playMonsterAudio',monster);}
+ DCF_E2G_READINGS.add(D,'playPositionedLogicalSound',(id,block,meta)=>sound(id,block,meta||{}));DCF_E2G_READINGS.add(D,'playMonsterAudio',monster);DCF_E2G_READINGS.add('base','programSays',says);}
 /* ---- 4. the usual sounds, made ready -------------------------------------------------------------------------------------------------------------------------------- */
 /* What sounds for the first time has to go through the driver and the chip once, and a blow would wait for that. So what is usual on a level is made ready ahead, one sound after the other: the party's own
    first, then what is heard at its own square, then the kinds that are there, their steps as loud as from one to five squares away, the noise that comes now and then, and the spells that are ready. eob2-quick.js
@@ -67972,7 +67979,7 @@ function restStep(H){const ms=hostiles(4);if(!ms.length||(G=>!!G&&!G())(typeof d
  rows.sort((x,y)=>y.near-x.near||y.para-x.para||MOVES.indexOf(x.a)-MOVES.indexOf(y.a));   /* E321: equally far, the step that keeps the paralysers farther */for(const r of rows)if(c219Arrives(r.a,r.d))return {a:r.a,near:r.near};STATS.c219RestStepRefused=(STATS.c219RestStepRefused|0)+(rows.length?1:0);return null;}   /* Candidate219 (edit S): the best move that arrives */
 function c121Para(t){try{const F=globalThis.dcfC121ParaFar,r=typeof F==='function'?F(t|0):null;return Number.isFinite(r)?r:8;}catch(_){return 8;}}   /* E321 (8: none near or not known, no preference) */
 function c219Arrives(a,d){const lv=cur();return globalThis.DCF_C110_PROBE.run(()=>{advanceWorld(a);return (ST.pos|0)===(d|0)&&cur()===lv;},{fail:false});}   /* 1.1.0 (edit E60) */
-const goal=q=>{const s=String(q&&q.stopReason||'').replace(/[-:]?\d+/g,'');let t=null;try{t=q&&q.optimization&&q.optimization.frontier&&q.optimization.frontier.target;}catch(_){t=null;}let tb=null;try{const e=q&&q.candidate&&q.candidate.events&&q.candidate.events[0],dd=e&&e.detail;tb=dd&&Number.isInteger(dd.targetTransitionBlock)?dd.targetTransitionBlock|0:null;}catch(_){tb=null;}   /* Candidate218 (edit A): the transition route's target block */
+const goal=q=>{const s=String(q&&q.stopReason||'').replace(/[-:]?\d+/g,'').replace(/-errand-exit$/,'-errand-walk');   /* (edit E341z22) an errand's step into a way out is the end of the same walk */let t=null;try{t=q&&q.optimization&&q.optimization.frontier&&q.optimization.frontier.target;}catch(_){t=null;}let tb=null;try{const e=q&&q.candidate&&q.candidate.events&&q.candidate.events[0],dd=e&&e.detail;tb=dd&&Number.isInteger(dd.targetTransitionBlock)?dd.targetTransitionBlock|0:null;}catch(_){tb=null;}   /* Candidate218 (edit A): the transition route's target block */
  let c218c='';try{const e=q&&q.candidate&&q.candidate.events&&q.candidate.events[0],dd=e&&e.detail;if(dd&&dd.candidate177ControlBeforeReturnTransition)c218c=`!${dd.kind}|${dd.pos|0}|${dd.facing|0}`;}catch(_){c218c='';}   /* Candidate218 (edit X): the control a control-before-return plan walks to */
  let c110f='';try{const e=q&&q.candidate&&q.candidate.events&&q.candidate.events[0],dd=e&&e.detail;if(dd&&dd.candidate193LockKey&&dd.target&&Number.isInteger(dd.target.pos)&&/fresh-route/.test(String(q&&q.stopReason||'')))c110f=`~${dd.target.pos|0}`;}catch(_){c110f='';}   /* 1.1.0 (edit E122): a fresh route's square */
  let c110e='';try{const e=q&&q.candidate&&q.candidate.events&&q.candidate.events[0],dd=e&&e.detail;if(dd&&dd.candidate211ReturnErrand&&typeof dd.errandKey==='string')c110e=`^${dd.errandKey}`;}catch(_){c110e='';}   /* 1.1.0 (edit E158): a return errand's plan, its errand */

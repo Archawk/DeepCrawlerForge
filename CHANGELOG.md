@@ -7,6 +7,20 @@ Public releases of DeepCrawlerForge. Each entry is written for players. The deve
 <!-- Release sessions: add the new entry at the top. The heading MUST contain the development
      release id (e.g. Dev95RG-Candidate176); the packager refuses a final build otherwise. -->
 
+## 2.0.1
+- **The page asks your own files for its last three lines.** What the first game says at a way that is shut, at a door that nobody can force and at
+  the end of a rest stood in the page itself since 1.0.0, in capital letters. Now it comes out of your game files, like everything else that the
+  games say.
+- **Horizon** no longer goes to and fro near a trap that shoots when it is on its way back to an earlier level. One game with Enhanced's options
+  had stopped for that.
+- **A ZIP of the first game without `INTRO.EXE`** is refused, and the page names the file that is missing. Until now it said that the second
+  game's data was mounted.
+- **The recordings and the checks.** The recordings of the two certified runs held some lines that lie packed in the game files, or that the second
+  game shows in small letters. They are references into your files now, like the rest, and every package is searched for such lines, in any
+  letters, before it goes out.
+- No rule of either game has changed. Both certified runs and all 48 counted games of 2.0.0 were played again on this version from their first
+  step, and every checksum of the whole world came out the same.
+
 ## 2.0.0
 - **The second game.** DeepCrawlerForge now also plays *Eye of the Beholder II*: all sixteen levels, from the start menu to the ending, with its
   opening and its ending film, its own making of a party, camp, spells, talks and sounds. Like the first game it is read from your own files.
