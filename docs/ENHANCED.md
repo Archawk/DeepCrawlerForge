@@ -268,7 +268,8 @@ New rules written in the spirit of the original. They change the game's balance,
 - **Speed.** The runner plays at the timeline's speed: one step every quarter of a second at 1x, faster at 2x to 10x. A step
   that takes no game time (a cast's flash, an item moved between hands) follows the step before it at once. The pips under
   the eye show the speed (one for 1x, five for 10x). Right-click the eye (or hold a finger on it) for the next speed, or turn
-  the mouse wheel over it; the timeline's speed button sets the same speed. Click the eye to start or stop the runner.
+  the mouse wheel over it; the timeline's speed button sets the same speed. Click the eye, or AI in the timeline's row, to
+  start or stop the runner.
 
 ## New party
 

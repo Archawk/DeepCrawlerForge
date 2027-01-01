@@ -7,6 +7,48 @@ Public releases of DeepCrawlerForge. Each entry is written for players. The deve
 <!-- Release sessions: add the new entry at the top. The heading MUST contain the development
      release id (e.g. Dev95RG-Candidate176); the packager refuses a final build otherwise. -->
 
+## 2.1.0
+- **The start page says less.** One line says what the page is, a few sentences say what goes into the ZIP. If a file is missing, the page names
+  it, as before. With a game in, the game stands right under the title.
+- **A ZIP of the folder in which both games lie** asks which game to start. So far only a ZIP with the two folders side by side did; with a
+  folder around them the second game started without a question.
+- **Five points closer to the originals**, in Authentic and in Enhanced. A saved game takes them over from where you load it; what is
+  already recorded plays back as it was:
+  - First game: when a rest is over right after a monster's blow, the fight goes on as usual. Until now that monster could strike for the whole
+    hour of the rest at once, some 150 blows, and the party was dead. This was in every version since 1.2.0.
+  - First game: a door that shuts around the party does not hold it any more. The party can leave on either side.
+  - First game: a rest goes on while a mage or a cleric still learns spells. A paladin's own prayers do not keep it going.
+  - First game: when a blow ends a rest in the moment in which a spell runs out, the blow comes first and the spell ends after it.
+  - Second game: when a haste runs out in a rest, the members behind its caster rest their hands as long as in the original.
+- **A wrong file dropped on a running game** does no harm any more: the page says what is wrong with it, and the game goes on.
+- **Six options keep what you chose.** *Cancelled target keeps the spell*, *Recasting renews blessings*, *Keep the last living member* and
+  *HP display: click to switch* were on again whenever the page was opened anew, *Campaign seed* and *Campaign runner* were off again.
+- ***Hit points above 127* holds at a level gain too** (first game). Until now a strong member whose new level took them past 127 hit points died of it,
+  as in the original, although the option was on. A saved game takes it over from where you load it.
+- ***Cancelled target keeps the spell* works** (first game). Until now the spell was spent all the same, and the timeline went wrong behind it:
+  scrubbing back over such a place could end in a slightly different game.
+- **After a defeat the clock stands still**, in both games. Until now time went on being written down behind the defeat although nothing moved any
+  more, and after a few seconds the button *Rewind 40 steps* only led back into that. Now it leads back into the fight.
+- **Small things on the screen**: the white frame around a hand is gone while a page is open that takes the keys (scribing, the questions of a rest);
+  the walker on the button for turn-based play goes grey whenever the clock stands, not only in turn-based play;
+  the spell list shuts when the page of a new level opens; it opens at the first rank at once, as the original's, and no longer shows the rank looked
+  at last for a moment; a game saved by another version is announced once, not twice.
+- **Load Game knows your own games** (first game, Enhanced). Until now it called every one of them a game from another version, and the timeline's
+  window got a line about that at each load. A game of an earlier version now goes on where you left it; until now it stood one step before that,
+  and your next step began a side branch.
+- **Horizon gets stuck less often.** It waits for a web in front of tired hands and then cuts it. On the way home after the last fight it finds the key
+  of a portal, even under other things in a niche. And it no longer makes a camp that would kill more of the party than it saves.
+- **When Horizon stops by itself, it says why in a plain sentence**, for example that it is going in circles. So far the message was made of names
+  out of its own machinery. Those stand in the browser's console now, for whoever reports a fault.
+- **Horizon does not wait for ever** when its planning in the background ends in an error. The page then plans that step itself and names the error
+  in the browser's console.
+- **The AI button in the timeline's row** starts and stops Horizon again, as a click on the eye does, and is lit while Horizon plays. The speed
+  button beside it no longer stops Horizon: it only sets the speed, and the dots under the eye follow at once.
+- **A version of the first game's program that the page cannot read whole** is not started, and the page says so. So far a game began in which
+  some rules were DeepCrawlerForge's own.
+- **A smaller page.** `index.html` is about a quarter smaller than in 2.0.1. Its source has been put in order from the ground up. That changes
+  nothing in play: recorded games of both games run on it with every checksum equal, and the automatic player decides as before.
+
 ## 2.0.1
 - **The page asks your own files for its last three lines.** What the first game says at a way that is shut, at a door that nobody can force and at
   the end of a rest stood in the page itself since 1.0.0, in capital letters. Now it comes out of your game files, like everything else that the

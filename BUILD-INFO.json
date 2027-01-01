@@ -1,105 +1,34 @@
 {
-  "schema": "dcf-public-build-info-v1",
+  "schema": "dcf-public-build-info-v2",
   "status": "RELEASE",
-  "release": "2.0.1",
-  "version": "2.0.1",
-  "releaseDate": "2026-12-28",
-  "buildId": "2.0.1",
-  "edition": "public",
-  "profiles": [
-    "authentic",
-    "enhanced"
-  ],
-  "frontier": {
-    "policy": "certified-only",
-    "certifiedLevels": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "frontierLevel": 12,
-    "maxPlayableLevel": 12,
-    "refusedMessage": "The way on is sealed in this preview.",
-    "refusedImportMessage": "That save is past this preview (max level {max}).",
-    "frontierLevelNotice": "Level {level} is still being certified."
-  },
+  "version": "2.1.0",
+  "releaseDate": "2027-01-01",
+  "buildId": "2.1.0",
   "identity": {
-    "masterHtmlSha256": "15313415555111e23d995a7f842b5012b3338d247a52e92904b213f9d050e621",
-    "sourceHtmlSha256": "fb1f881cd9cac2fb131f5150e11b21bccb31b215aadcb2d89df4302a2558a631",
-    "indexHtmlSha256": "8d4d413d79b5de9d9b6819e61af77f3819902583131860d68ddf87e7e0f2198f",
-    "transform": "legacy-anchored-v1"
+    "indexHtmlSha256": "58c38323e4d7c71cf99271f60b16299169d3f46e60188dbb5d09ff08670ed12d",
+    "sourceHtmlSha256": "da1e2793aa09d6825c15945823822112e3003a07eda2eb8a7ab134dc5197c0cb"
   },
   "lightStep": {
     "source": "source/DeepCrawlerForge.html",
-    "scripts": 1089,
-    "tokens": 4014242,
-    "nodes": 3078961,
+    "scripts": 735,
+    "tokens": 3284446,
+    "nodes": 2515458,
     "bytes": {
-      "source": 14643056,
-      "index": 11958349
+      "source": 11572783,
+      "index": 9102018
     },
     "parser": "acorn 8.18.0"
   },
   "verification": {
-    "fullRegression": "5704 tests: 4811 pass, 0 fail, 893 skipped",
-    "mountedStartup": "5/5 PASS",
-    "publicSmoke": "PASS",
-    "cleanAudit": {
-      "status": "PASS",
-      "prohibitedPayloads": 0,
-      "exactHashCollisions": 0,
-      "verbatimSourceText": {
-        "accepted": 47,
-        "debt": 0
-      }
-    },
-    "provenanceAudit": {
-      "status": "PASS",
-      "claimReady": true,
-      "auditor": "provenance-audit-v2",
-      "registerRevision": "Dev95SF-Candidate201",
-      "registerSha256": "01bea84f86efc3f98c2c78ca99f0abf5f0ad004fd20ca8ab426eedeb598b5607",
-      "open": {
-        "executableFingerprint": 0,
-        "moderateFingerprint": 0,
-        "addressLiteral": 0,
-        "authoredMapping": 0
-      },
-      "unregistered": {
-        "executableFingerprint": 0,
-        "moderateFingerprint": 0,
-        "addressLiteral": 0
-      },
-      "reappeared": {
-        "executableFingerprint": 0,
-        "moderateFingerprint": 0,
-        "addressLiteral": 0
-      },
-      "thirdPartyExpression": 0,
-      "authoredMonsterSchema": 0
-    }
+    "fullRegression": "4480 tests: 4478 pass, 0 fail, 2 skipped",
+    "browserCheck": "PASS",
+    "cleanAudit": "PASS",
+    "provenanceAudit": "PASS"
   },
-  "packager": {
-    "revision": "dcf-public-repo-packager-v8",
-    "sha256": "064658e0528c9b5c1f76481d4e7a5fce8ff8d1127b69f1d219dfe7fd2449fedf",
-    "baseSha256": "0024f867daf9341b8bc81bd33386e781134f7c787ec1117d201cb06139bf1ac6",
-    "templateDigest": "81fc1862ef0370ae29e604336e70dc39278613976629485cddb5b6603dec4095"
-  },
-  "publicStrip": {
-    "category": "dos-tools",
-    "removedStatements": 258,
-    "removedChars": 212813,
-    "removedNames": 219,
-    "planSha256": "4117b297eaa68e2f95f84d438bf259b1ac89ed8241dacaf39c669ee7c1be8c63"
+  "madeWith": {
+    "file": "BUILD/release/public-package.js",
+    "sha256": "e2d5b7383d2e60710a03bb522e02dc195b7ca471c05044a359f6d88305ef962e",
+    "template": "4335684ed3666a13acf196d7dc5840b45598f7dee4a55d4d34c94b2d6f7e2645"
   },
   "gameDataIncluded": false
 }

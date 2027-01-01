@@ -25,6 +25,8 @@ The second game's folder looks different: some two hundred single files, among t
 - **macOS:** right-click the game folder → *Compress*.
 - **Linux:** `zip -r eob1.zip EOB`
 
+With both games, make a ZIP for each, or one ZIP with both folders in it, each game in its own: the page then asks which one to start. Files of both games mixed in one folder do not work, because some have the same name.
+
 The first game needs these files (the page names any that are missing when you drop the ZIP):
 
 <!-- c224-needed -->
@@ -53,8 +55,9 @@ On the start screen, choose **AUTHENTIC** (the original experience) or **ENHANCE
 | Symptom | What to check |
 |---|---|
 | "This ZIP is missing files the game needs" | ZIP the whole game folder: the named files must be in it (a sub-folder in the ZIP is fine). |
-| "This ZIP does not hold the game's files" | The ZIP holds no file of the list above. ZIP the game folder of the original DOS game. |
+| "This ZIP holds neither of the two games" | None of the files above is in it. ZIP the game folder of the original DOS game. |
 | "The second game cannot begin with the files of this ZIP" | Its files are there, but its program is another version than the one DeepCrawlerForge knows, or a file is damaged. ZIP the game folder again. If it stays so, please open an issue with the words in brackets. |
+| "DeepCrawlerForge cannot read this version of the program" | The same for the first game: all files are there, but its program is another version, or a file is damaged. ZIP the game folder again. If it stays so, please open an issue with the words in brackets. |
 | Nothing happens after dropping the ZIP | Use a standard (non-ZIP64) ZIP. |
 | Sound doesn't start | Browsers only allow audio after a click or key press. Click the game screen once. |
 

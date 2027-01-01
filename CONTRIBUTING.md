@@ -6,7 +6,7 @@ Thank you for helping. This repository publishes finished public builds. Develop
 
 Use the *Bug report* issue template and include:
 
-- the `release` and `buildId` values from `BUILD-INFO.json`
+- the `version` and `buildId` values from `BUILD-INFO.json`
 - which of the two games you played
 - browser and operating system
 - mode (Authentic or Enhanced) and any Enhanced options you changed

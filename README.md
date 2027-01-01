@@ -6,7 +6,7 @@ DeepCrawlerForge is a single HTML file. Open it in a modern browser and give it 
 
 It includes **no game data**. Graphics, text, levels, fonts, sound and even the screen layout are read from your files, in your browser, every time the game starts. Nothing is uploaded.
 
-> **DeepCrawlerForge 2.0.1** (released 2026-12-28). Both games are open from their first level to their ending. See [Certification status](#certification-status).
+> **DeepCrawlerForge 2.1.0** (released 2027-01-01). Both games are open from their first level to their ending. See [Certification status](#certification-status).
 
 ---
 
@@ -49,17 +49,15 @@ DeepCrawlerForge is developed against the original games. During development, th
 | | First game | Second game |
 |---|---|---|
 | Levels, all of them open | 12 | 16 |
-| Played by the automatic player from a new party to the ending | 37,703 steps | 41,896 steps |
-| Actions compared with the running original | 33,337 | 29,511 |
-| The same in everything, down to the random number | 33,296 | 29,509 |
-| Different, each with a known cause | 41 | 2 |
+| Played by the automatic player from a new party to the ending | 32,162 steps | 41,894 steps |
+| Actions compared with the running original | 29,109 | 29,513 |
+| The same in everything, down to the random number | 29,039 | 29,512 |
+| Different, each with a known cause | 70 | 1 |
 
 | | This release |
 |---|---|
-| Certification frontier | none left, both games are certified to their endings on this version |
-| Engine regression suite | 5704 tests: 4811 pass, 0 fail, 893 skipped |
-| Mounted start-up self-test | 5/5 PASS |
-| Intro / DOS presentation parity | first game: intro, menus, character creation, camp and rest, combat and magic, traps, portals, dialogues and the original ending match the original; the certified run of 2.0.1, compared with the original action by action, played it from a new party to its ending; spells and items are checked one by one against DOS (15 fixture scenarios on this release); second game: the view from every square, the start menu, the making of a party, the camp, the members' pages and the film of the ending were laid beside the original picture by picture; the certified run of 2.0.1, compared with the original action by action, played it from a new party to its ending (see docs/CERTIFICATION.md) |
+| Engine regression suite | 4480 tests: 4478 pass, 0 fail, 2 skipped |
+| Intro / DOS presentation parity | first game: intro, menus, character creation, camp and rest, combat and magic, traps, portals, dialogues and the original ending match the original; the certified run of 2.1.0, compared with the original action by action, played it from a new party to its ending; spells and items are checked one by one against DOS (15 fixture scenarios on this release); second game: the view from every square, the start menu, the making of a party, the camp, the members' pages and the film of the ending were laid beside the original picture by picture; the certified run of 2.1.0, compared with the original action by action, played it from a new party to its ending (see docs/CERTIFICATION.md) |
 
 [docs/CERTIFICATION.md](docs/CERTIFICATION.md) explains what "certified" means, and says for the second game what has been compared with the original and what has not.
 
@@ -70,7 +68,6 @@ None of them breaks off a game or loses a save.
 - **Time.** The world moves in steps of 250 ms. A hand can be ready up to three ticks of the original's clock (1/6 second) earlier or later.
 - **Reading a page costs no time.** In the second game's original the clock goes on while somebody talks to you. Here it stands still.
 - **First game, armour class.** The original brings it up to date only at certain moments. Here it always follows what is worn and which spells last.
-- **First game, rest.** A rest goes on until a paladin's own healing and prayers are back. In the original they do not keep it going.
 - **First game, holy symbol.** With one in the hand the attack key does nothing in the original. Here the member strikes with the bare fist.
 - **First game, a save written for the original program** does not hold the end of a strength potion, or the mark of a member who died of poison.
 - **Second game, nameless remains.** The original offers them for raising, with an empty button that breaks the game. Here they are not offered.
@@ -90,7 +87,7 @@ Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ```
 index.html            both games (public edition, single file)
 source/               the same page with all its comments, and the tool that prints index.html out of it
-BUILD-INFO.json       exact build identity, frontier and verification summary
+BUILD-INFO.json       checksums of the page and its source, results of the checks
 SHA256SUMS            checksums of every file in this release
 docs/                 player and technical documentation
 CHANGELOG.md          public release history

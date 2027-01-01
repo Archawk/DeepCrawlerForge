@@ -26,8 +26,6 @@ This public build was verified against the following original DOS file sets, one
 
 ZIP used for verification: SHA-256 `12c59bd92ab8d10f6c79cdf4db558bb66e835bc54c58eab318b5dd7842d2a728`. Your own ZIP does not need to be byte-identical; only the files inside matter.
 
-The clean audit also checked 1 further archive(s) of the same game (SHA-256 `d959df7853a29b0ddad4a810946254b5a47b62b5ec3e9b2e8635b27634e0aead`).
-
 ## The second game
 
 One complete game folder with 251 files was tried. The files are not listed one by one, because many of their names say what the game holds; the table gives the archive and its main program.

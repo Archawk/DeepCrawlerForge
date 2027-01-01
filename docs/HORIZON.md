@@ -8,7 +8,8 @@ timeline, so you can rewind it. It follows no recorded path. It reads the rules,
 files, so it knows more of a level than a new player does, and it tries many steps in a copy of the game first.
 
 ## Starting it
-- Click the eye at the top of the view to start or stop it. Right-click the eye for the speed (1x to 10x).
+- Click the eye at the top of the view to start or stop it; the AI button below the view does the same. Right-click the eye
+  for the speed (1x to 10x), or use the speed button beside AI.
 - **Horizon to**, below the screen, sets how far it plays: to the start of a level, or to the ending.
 - On the map, click a square on another level or behind a door, and it takes the party there.
 - Your own key or click stops it at once.
@@ -44,45 +45,41 @@ know for that it reads from the programs of the levels:
 - **The last fight**, in both its forms.
 
 ## How well it plays
-Measured on 2.0.0 with 24 new games, each with a party and a seed of its own, played with the original's rules and without
-help. All of them are counted. After they had been played, six faults were repaired: three lines of the first game stood in the page itself, in other letters, and come out of the player's files now; an archive of the first game without its launching program was taken for one of the second game; in the second game, a member who carried a thing that a level had made with a picture of its own could not be sent away to make room for somebody else, and nobody could take such a thing up from the floor; in the second game, the mark that the party is given on the ninth level was not drawn in the palm of an empty first hand; in the second game, Horizon could come to a stand or go to and fro: before a passage that looks shut from one square and open from the next, before a stuck door that had not given way at the first try, before a foe in the only way that it had once found too dear, between two things thrown to hold a room open, and with a wand and a weapon that changed places in one hand; and in a fight it did not take a closed door beside the party as a way out; near a trap that shoots the automatic player could go to and fro on its way back to an earlier level. All 24 were then played again on the released page from their first step, and every checksum came out the same.
+Measured on 2.1.0 with 48 new games, 24 of each game. Every one had a party and a seed of its own and was played with the original's rules
+and without help, and all of them are counted.
 
-| | |
-|---|---|
-| Reached the end with every special quest done | 23 of 24 |
-| Reached the end with a quest missing | 0 |
-| Lost the party | 1 (Level 6) |
-| Stopped by itself | none |
-| Steps in a finished game | 28,200 to 57,857 |
-| Half of the decisions took at most | 179 ms |
-| 95 in 100 took at most | 774 ms |
-| The same two, game by game | 96 to 257 ms and 342 to 1,028 ms |
-| The slowest level, on average | 499 ms a step |
-| Measured on | desktop computers |
+| | First game | Second game |
+|---|---|---|
+| Reached the end | 23 of 24, each with every special quest done | 22 of 24 |
+| Lost the party | 1 (Level 8) | 1 (Level 14) |
+| Did not get on any more | none | 1 (ended by hand, see below) |
+| Stopped by a fault of the program | none | none |
+| Steps in a finished game | 32,162 to 47,008 | 37,153 to 50,708 |
+| Half of the decisions took at most | 97 ms | 59 ms |
+| 95 in 100 took at most | 359 ms | 387 ms |
+| The slowest level, on average | 225 ms a step | 170 ms a step |
+| Measured on | desktop computers | desktop computers |
 
 A decision is one step of the plan, without the first ones on a new level, when it reads the level. On a slower computer, or in
-a window that is covered or minimised, everything takes longer in proportion. In one of the games the 95 in 100 took up to 1,028 ms.
+a window that is covered or minimised, everything takes longer in proportion.
 
-These games had the original's rules. With the bug fixes and the added content of Enhanced switched on, no batch of its own was measured for this version.
+After the games had been played, five things were mended that no move of theirs had asked for: Load Game called your own games ones from
+another version; the line under the game did not say in plain words why Horizon had stopped; the second thread of the page reported an error
+when it started; *Hit points above 127* did not hold when a level was gained; and the walker on the button for turn-based play was not grey
+whenever the clock stood. All 48 games were then played again on the released page from their first step, and every checksum came out the
+same.
 
-**The second game** was measured on this version with 24 new games of its own, each with a party and a seed of its own, played with the original's rules and without
-help. All of them are counted. After they had been played, three faults were repaired: three lines of the first game stood in the page itself, in other letters, and come out of the player's files now; an archive of the first game without its launching program was taken for one of the second game; near a trap that shoots the automatic player could go to and fro on its way back to an earlier level. All 24 were then played again on the released page from their first step, and every checksum came out the same.
-
-| | |
-|---|---|
-| Reached the ending | 24 of 24 |
-| Lost the party | none |
-| Stopped by itself | none |
-| Steps in a finished game | 40,013 to 60,882 |
-| Half of the decisions took at most | 83 ms |
-| 95 in 100 took at most | 519 ms |
-| The slowest level, on average | 250 ms a step |
+These games had the original's rules. With the bug fixes and the added content of Enhanced switched on, no batch of its own was measured
+for this version. One game of that kind, in the second game, is known to have stopped: on Level 1 it had shut itself in between two webs.
 
 ## Where it still fails
-- It can lose the party. In the builds before this one most losses were on Level 11, to monsters that paralyse several members at once.
-- It can stop: it finds no useful step even after it has gone to every square of the level it had not seen, or turns in a circle and notices
-  it. The line under the game says so. Take over for a
-  few steps and start it again; it then plans anew.
+- **It can lose the party.** In the first game the worst place is the foot of a stair on Level 8, between two groups of monsters that cast.
+  In the builds before this one most losses were on Level 11, to monsters that paralyse several members at once. In the second game it was the
+  great fights of the deep levels.
+- **It can stop, or go on without getting anywhere.** It finds no useful step even after it has gone to every square of the level it had not
+  seen, or goes in a circle and notices it; the line under the game says so. One game of the second kind had left a key behind on Level 13;
+  it went to and fro between ten levels for 60,000 steps without noticing it, and was ended by hand. Take over for a few steps and start it
+  again; it then plans anew.
 - Some single decisions take seconds, most of them on the deep levels: a long chain of locks, or a fight with many choices.
 - It takes detours. A finished game has more steps than a good player needs.
 

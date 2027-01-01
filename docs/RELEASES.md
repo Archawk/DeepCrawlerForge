@@ -1,33 +1,33 @@
 # How public releases are produced
 
-Development happens in a private workspace that holds the full engine for both games (including the Forge workbench), the certification tooling, the ledger and the evidence. Every development release produces five packages:
+The public page is made from the same source as the developers' page. That source, the tests, the tools that compare the engine with the original programs, and the evidence lie in a private repository. A release has these parts:
 
-1. the current development HTML
-2. the runner timeline
-3. the full standalone master handover
-4. the certification checkpoint
-5. **this public repository**, as a ZIP
+1. **this public repository**, as a ZIP
+2. the developers' package: their repository as it stands, both pages and the receipts of all checks
+3. the recordings of the certified runs, one of each game ([CERTIFICATION.md](CERTIFICATION.md))
 
-Since 1.0.0 there is no certification checkpoint any more (4). The runner timeline (2) is the recording of a certified run; 2.0.1 has two of them, one of each game.
+One set of steps makes all of it, in this order. Each step writes a receipt, and the first one that does not pass stops the release.
 
-Package 5 is generated mechanically from package 3 by a packager that lives in the master handover. It is never edited by hand. Each build:
+1. **The pages.** The developers' page and the public page are built twice from the source, both times with the same bytes, and frozen: from here on every check names them by their SHA-256. The public page is the same page without the developers' tools. Nothing is cut out of a finished page, and nothing is put in.
+2. **The tests**, and a look through the pages for words, bytes and addresses of the games.
+3. **Both pages side by side.** They play recorded games of both games and have to agree in every checksum, and in what the automatic player decides.
+4. **Checks in a browser and beside the original programs:** the start, making a party, the camp, saving and loading, the screens.
+5. **The automatic player.** New games are played on the page and counted, won or lost ([HORIZON.md](HORIZON.md)). If something is mended after that, the page's record names each script that changed, and every counted game is played again on the final page: each checksum has to come out the same.
+6. **Games of the release before.** A saved game, a game kept by the page itself and an exported timeline are made with the last release, loaded on this one and played on.
+7. **The certified runs** are played again on both pages with every checksum equal.
+8. **The public package.** `index.html` is the public page printed without the comments and the spacing of its scripts. Every token stays as it is and in its order; the step reads the printed scripts again and compares every token and every node of the syntax tree, or it stops. The page as it stood before goes into the repository as [`source/DeepCrawlerForge.html`](../source/README.md), with the small tool that makes `index.html` out of it, byte for byte. The documents are filled in from the release's own receipts; a place that stays empty stops the package.
+9. **The clean audit** against the tested archives of both games: no game file, no run of bytes of one, no unreviewed text of a game. The list of the tested files ([TESTED-GAME-FILES.md](TESTED-GAME-FILES.md)) is made from the same archives.
+10. **The smoke test.** The exact `index.html` runs in a headless browser. In the first game it starts a campaign, and in the second it starts from the menu, walks, saves and loads on three levels and looks for the saved games after a reload. In both it checks that the page has no errors, shows none of the developers' tools and asks nothing of another host.
 
-1. **Verifies identity.** The development HTML must match the hash recorded for the release.
-2. **Leaves the DOS tools out.** The development HTML carries the tools that run the original DOS programs beside the engine and compare them (validators, traces, probes, audits). A plan made for the exact release build lists each piece of that code, and the packager checks it against the build before cutting it. The plan was proved against every script of the build: nothing that stays refers to, reads, or depends on what is cut. After the cut, no removed name may still be referenced, or the build stops. The second game's own modules stay: the plan has to say so, and the packager stops when the plan and the page do not agree. The intro, setup, character creation and music still run the original's own routines from your files, so the small processor model they use stays.
-3. **Derives the public HTML.** It locks the profiles to Authentic/Enhanced, removes the Forge selector, installs the frontier gate (for the first game), opens the second game, removes external fonts and tidies the page head. Every edit is anchored, and a missing or duplicated anchor stops the build.
-4. **Prints the page.** As the last step the page's scripts are printed without their comments and spacing: that is `index.html`. Every token stays as it is and in its order; the packager reads the printed scripts again and compares every token and every node of the syntax tree, or it stops. The page as it stood before this step goes into the repository as [`source/DeepCrawlerForge.html`](../source/README.md), with the small tool that makes `index.html` out of it, byte for byte.
-5. **Renders the documents** from templates, using the release's own status values. An unresolved placeholder stops the build.
-6. **Runs the clean audit** against the tested archives of both games: no game-data file types, no byte-identical files, no unreviewed verbatim game text. The list of the tested files ([TESTED-GAME-FILES.md](TESTED-GAME-FILES.md)) is made from the same archives.
-7. **Runs the smoke test.** The exact `index.html` runs in a headless browser. With the first game's files the test confirms that Forge can't be reached, boots a game, and checks that the frontier gate refuses the next level without changing the world. With the second game's files it starts a game from the menu, walks, saves and loads on the first level, on a second one and on the highest one, and looks for the saved games after a reload. In both it checks that the page has no errors and makes no network requests.
-8. **Writes `BUILD-INFO.json` and `SHA256SUMS`.** `BUILD-INFO.json` also records what the strip removed, and the checksums of the development build, the source page and `index.html`. The ZIP is built deterministically, so rebuilding the same inputs produces an identical ZIP.
+`BUILD-INFO.json` holds the checksums of the pages and the results, `SHA256SUMS` those of every file. The ZIP is built deterministically: the same inputs give an identical ZIP.
 
 ## Studio intro
 
-When enabled in the release config, the packager places the Archawk Games intro directly after `<body>`. Its text is drawn as outlines, so no font ships with it, and the packager stops if a font is embedded. The smoke test checks that the intro finishes by itself, can be skipped with a key, and leaves the page usable.
+The public page begins with the Archawk Games intro. Its text is drawn as outlines, so no font ships with it, and the package stops if a font is embedded. The smoke test checks that the intro finishes by itself, can be skipped with a key, and leaves the page usable.
 
-## Licence notices in the build
+## Licence notices
 
-The packager writes the copyright, GPL and attribution notice into the head of `index.html`, below it a line that says where the source page is and gives its checksum, and adds a small credit line under the game ("Appropriate Legal Notices" in GPL terms) that links to the licence. Neither touches the game screen or its behaviour.
+The page carries the copyright, GPL and attribution notice in its head, and a small credit line under the game ("Appropriate Legal Notices" in GPL terms) that links to the licence. When `index.html` is printed it also gets a line that says where its source page is and gives that page's checksum. None of this touches the game screen or its behaviour.
 
 ## Versioning
 
@@ -41,4 +41,4 @@ The 0.x versions were previews. 1.0.0 was the first full release of the first ga
 sha256sum -c SHA256SUMS
 ```
 
-`BUILD-INFO.json` lists the development build hash (`identity.masterHtmlSha256`) the public file was derived from.
+`BUILD-INFO.json` has the SHA-256 of `index.html` and of the source page it was printed from (`identity`).
